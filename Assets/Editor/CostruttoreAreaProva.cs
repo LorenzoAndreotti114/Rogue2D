@@ -7,13 +7,13 @@ using UnityEngine.Tilemaps;
 /// <summary>
 /// Ricostruisce l'area di prova nella scena aperta: menu Rogue2D > Ricostruisci area di prova.
 /// Il terreno è fatto di blocchi da 1 unità: il blocco (x, y) va da x a x+1 e da y a y+1.
-/// Tessere, collider, spuntoni e palle chiodate si generano da qui; ciò che si aggiunge a mano dentro "AreaProva" va perso.
+/// Tessere, collider, spuntoni e guardie si generano da qui; ciò che si aggiunge a mano dentro "AreaProva" va perso.
 /// </summary>
 public static class CostruttoreAreaProva
 {
     const string Radice = "AreaProva";
     const int LivelloTerreno = 6;
-    const int XMin = -30, XMax = 180, YMin = -24, YMax = 40;
+    const int XMin = -30, XMax = 70, YMin = -24, YMax = 40;
 
     static readonly bool[,] pieni = new bool[XMax - XMin, YMax - YMin];
 
@@ -40,82 +40,29 @@ public static class CostruttoreAreaProva
 
     static void DisegnaTerreno()
     {
-        Riempi(-22, 172, -16, 0);           // suolo
+        Riempi(-22, 58, -16, 0);            // suolo
         Riempi(-22, -10, 0, 24);            // muro iniziale
 
         // 1. Partenza: spazio libero col manichino.
 
-        // 2. Gradoni e piattaforma sospesa.
-        Riempi(14, 17, 0, 2);
-        Riempi(20, 23, 0, 4);
-        Riempi(26, 29, 0, 6);
-        Riempi(32, 35, 8, 9);
+        // 2. Due fosse con gli spuntoni: una da salto, una da doppio salto.
+        Scava(12, 15, -3, 0);
+        Scava(19, 25, -3, 0);
 
-        // 3. Fosse: salto, doppio salto, pilastrini.
-        Scava(34, 37, -3, 0);
-        Scava(41, 47, -3, 0);
-        Riempi(53, 55, 1, 2);
-        Riempi(58, 60, 3, 4);
-
-        // Galleria sotto terra: si entra cadendo dai pilastrini, si esce dal pozzetto col salto a muro.
-        Scava(50, 63, -5, 0);
-        Scava(50, 88, -10, -5);
-        Scava(84, 88, -5, 0);
-
-        // 4. Corridoio delle palle chiodate; sopra il tetto c'è una strada più lunga.
-        Riempi(65, 82, 4, 6);
-
-        // 5. Prima arena.
-        Riempi(92, 96, 4, 5);
-        Riempi(100, 104, 6, 7);
-
-        // 6. Pozzo da risalire col salto a muro, con uscita in alto a destra.
-        Riempi(109, 111, 3, 18);
-        Riempi(115, 117, 0, 13);
-
-        // 7. Piattaforme alte; chi cade continua sotto, tra gli spuntoni.
-        Riempi(121, 124, 12, 13);
-        Riempi(128, 130, 14, 15);
-        Riempi(134, 137, 11, 12);
-
-        // 8. Pilastri: uno da scalare, uno sospeso, uno basso.
-        Riempi(141, 143, 0, 7);
-        Riempi(146, 147, 4, 13);
-        Riempi(150, 152, 0, 4);
-
-        // 9. Arena finale e muro di chiusura.
-        Riempi(155, 158, 4, 5);
-        Riempi(162, 172, 0, 24);
+        // 3. Arena delle guardie e muro di chiusura.
+        Riempi(48, 58, 0, 24);
     }
 
     static void CreaPericoli(Transform padre)
     {
-        Spuntoni(padre, 34, 37, -3);
-        Spuntoni(padre, 41, 47, -3);
-        Spuntoni(padre, 66, 68, -10);
-        Spuntoni(padre, 73, 76, -10);
-        Spuntoni(padre, 121, 123, 0);
-        Spuntoni(padre, 127, 130, 0);
-        Spuntoni(padre, 134, 136, 0);
-        Spuntoni(padre, 144, 149, 0);
-
-        // Corridoio: salgono e scendono fuori tempo tra loro.
-        Palla(padre, new Vector2(69f, 0.8f), new Vector2(0f, 2.4f), 2f, 0f);
-        Palla(padre, new Vector2(73.5f, 0.8f), new Vector2(0f, 2.4f), 2f, 0.33f);
-        Palla(padre, new Vector2(78f, 0.8f), new Vector2(0f, 2.4f), 2f, 0.66f);
-        // Galleria.
-        Palla(padre, new Vector2(70.5f, -9.2f), new Vector2(0f, 3.4f), 2.4f, 0f);
-        Palla(padre, new Vector2(80f, -9.2f), new Vector2(0f, 3.4f), 1.8f, 0.5f);
-        // Tra le piattaforme alte.
-        Palla(padre, new Vector2(126f, 12f), new Vector2(0f, 5f), 2.6f, 0f);
-        Palla(padre, new Vector2(132f, 11f), new Vector2(0f, 5f), 2.6f, 0.5f);
+        Spuntoni(padre, 12, 15, -3);
+        Spuntoni(padre, 19, 25, -3);
     }
 
     static void CreaNemici(Transform padre)
     {
-        Guardia(padre, 95f);
-        Guardia(padre, 104f);
-        Guardia(padre, 157f);
+        Guardia(padre, 34f);
+        Guardia(padre, 42f);
     }
 
     static void Guardia(Transform padre, float x)
@@ -232,23 +179,6 @@ public static class CostruttoreAreaProva
         scatola.offset = new Vector2(0f, -0.2f);
         scatola.size = new Vector2(x1 - x0 - 0.4f, 0.6f);
         oggetto.AddComponent<FerisceAlContatto>();
-    }
-
-    static void Palla(Transform padre, Vector2 posizione, Vector2 spostamento, float durata, float fase)
-    {
-        var oggetto = Pericolo("PallaChiodata", "Prova_PallaChiodata", padre, posizione);
-        var cerchio = oggetto.AddComponent<CircleCollider2D>();
-        cerchio.isTrigger = true;
-        cerchio.radius = 0.55f;
-        oggetto.AddComponent<FerisceAlContatto>();
-        var corpo = oggetto.AddComponent<Rigidbody2D>();
-        corpo.bodyType = RigidbodyType2D.Kinematic;
-        corpo.interpolation = RigidbodyInterpolation2D.Interpolate;
-        var dati = new SerializedObject(oggetto.AddComponent<OstacoloMobile>());
-        dati.FindProperty("spostamento").vector2Value = spostamento;
-        dati.FindProperty("durata").floatValue = durata;
-        dati.FindProperty("fase").floatValue = fase;
-        dati.ApplyModifiedPropertiesWithoutUndo();
     }
 
     static GameObject Pericolo(string nome, string sprite, Transform padre, Vector2 posizione)

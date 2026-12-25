@@ -90,3 +90,9 @@ Tra le tre versioni: quella in ginocchio (la 1), anche a sinistra, da inserire i
 ## 2026-12-25: area di prova più grande
 
 Rendere l'area di prova molto più grande e piena di altri ostacoli: all'inizio un manichino e più avanti 2 o 3 nemici, dopo averli generati. Sarà comunque un'area di test, quindi ci si può sbizzarrire.
+
+## 2026-12-25: area di prova più corta
+
+La mappa è troppo grande: accorciarla molto. Togliere che il manichino fa danni a contatto, lasciare delle spike da saltare e lasciare anche 2 guardie.
+
+I danni da contatto vanno tolti solo al manichino, non a tutti i nemici: le guardie li fanno.

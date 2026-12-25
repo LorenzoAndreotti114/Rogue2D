@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7858469397475165046}
   - component: {fileID: 1214007636017414371}
   - component: {fileID: 5861708787558159099}
+  - component: {fileID: 3959946918969265592}
   m_Layer: 0
   m_Name: Guardia
   m_TagString: Untagged
@@ -223,6 +224,19 @@ MonoBehaviour:
   terreno:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &3959946918969265592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961358919041646252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16bf930ac92dafc4aafd7e1b0ca18535, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FerisceAlContatto
+  danno: 1
 --- !u!1001 &1595346821360336079
 PrefabInstance:
   m_ObjectHideFlags: 0

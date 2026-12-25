@@ -107,7 +107,9 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Gameplay | Vita del cavaliere mostrata con una barra a tacche: ogni colpo normale toglie una tacca, il cuore in più dei segreti ne aggiunge una | Idea dell'utente (barra della vita); forma a tacche scelta dall'utente tra tre proposte di Claude |
 | 2026-12-25 | Gameplay | Il cavaliere parte con 3 tacche di vita: muore al terzo colpo | Proposta di Claude, scelta dall'utente |
 | 2026-12-25 | Arte | Aspetto della barra della vita: riquadro con l'elmo del cavaliere e tacche rosse, in alto a sinistra, `Assets/Sprites/BarraVita_*.png`; la tacca persa lampeggia di bianco e si svuota, l'ultima rimasta pulsa | Scelta dell'utente tra due versioni di Claude (l'altra aveva un cuore) |
-| 2026-12-25 | Gameplay | Toccando il manichino il cavaliere perde una tacca di vita | Richiesta dell'utente |
+| 2026-12-25 | Gameplay | Il manichino non fa danni a contatto | Richiesta dell'utente; sostituisce la scelta precedente "toccando il manichino il cavaliere perde una tacca di vita" |
+| 2026-12-25 | Gameplay | Toccando una guardia viva il cavaliere perde una tacca di vita | Richiesta dell'utente |
+| 2026-12-25 | Gameplay | Area di prova corta: manichino, spuntoni da saltare e 2 guardie | Richiesta dell'utente: quella grande era troppo grande |
 | 2026-12-25 | Gameplay | Colpo subito: spinta indietro di 1,5 unità, 0,3 secondi senza controllo, poi lampeggia; in tutto 1 secondo in cui non può essere ferito | Proposta di Claude, scelta dall'utente |
 | 2026-12-25 | Gameplay | Durante la capriola non si subiscono danni e si attraversano i nemici | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo, re cavaliere in due fasi: prima fendenti lenti e carica; a metà vita anche salti e un'onda a terra da evitare col doppio salto | Proposta di Claude, approvata dall'utente |
