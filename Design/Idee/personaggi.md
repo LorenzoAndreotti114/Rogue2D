@@ -45,3 +45,15 @@ L'ultima versione dell'attacco in salto andava bene, ma la spada non va bene per
 Dopo la correzione della sola spada: la spada non mi piace ancora, rigenerarla da capo.
 
 Tra le due versioni rigenerate ho scelto la 1. Inserirla in Unity senza cambiare l'area colpita.
+
+## 2026-12-25: capriola al posto dello scatto
+
+Per l'animazione del dash: più che un dash, forse è meglio fare tipo una capriola in avanti.
+
+Intanto generare la capriola a terra; a quella in aria ci pensiamo dopo.
+
+Tra le due versioni a terra: la 1 (si tuffa dalla corsa) credo vada bene, ma vorrei coprisse più distanza.
+
+Vorrei che fosse una capriola con tuffo, un po' alla Dark Souls.
+
+Scelto il tuffo corto: 6 unità in 0,60 s, anche verso sinistra, tasto K, solo a terra.

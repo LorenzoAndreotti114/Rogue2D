@@ -466,6 +466,7 @@ GameObject:
   - component: {fileID: 745998545}
   - component: {fileID: 745998546}
   - component: {fileID: 745998547}
+  - component: {fileID: 745998548}
   m_Layer: 0
   m_Name: Cavaliere
   m_TagString: Untagged
@@ -608,6 +609,14 @@ MonoBehaviour:
     dimensioni: {x: 2.6, y: 0.9}
     direzione: {x: 1, y: 0.15}
     avanzamento: 0.6
+  fendenteInSalto:
+    centro: {x: 0.25, y: 1.375}
+    raggio: 2.125
+    spessore: 0.96
+    margine: 0.2
+    inclinazione: 10
+    apertura: 85
+    direzione: {x: 1, y: -0.4}
   attesaCombo: 0.25
   fermoImpatto: 0.06
 --- !u!114 &745998547
@@ -631,6 +640,22 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   larghezzaPiedi: 0.8
+--- !u!114 &745998548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 745998541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6043c5c1443c5540ace1333df9a5745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CapriolaCavaliere
+  distanza: 6
+  durata: 0.6
+  slancio: 0.25
+  memoriaTasto: 0.1
 --- !u!1 &1217602314
 GameObject:
   m_ObjectHideFlags: 0

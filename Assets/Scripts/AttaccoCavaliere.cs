@@ -10,6 +10,7 @@ using UnityEngine.InputSystem;
 /// I tempi sono scritti nelle clip, con gli eventi EventoColpo, EventoRecupero ed EventoFine.
 /// </summary>
 [RequireComponent(typeof(Animator), typeof(MovimentoCavaliere), typeof(SaltoCavaliere))]
+[RequireComponent(typeof(CapriolaCavaliere))]
 public class AttaccoCavaliere : MonoBehaviour
 {
     [Serializable]
@@ -79,6 +80,7 @@ public class AttaccoCavaliere : MonoBehaviour
     Animator animator;
     MovimentoCavaliere movimento;
     SaltoCavaliere salto;
+    CapriolaCavaliere capriola;
     InputAction attacca;
 
     int corrente = -1;      // colpo in corso, -1 se non attacca
@@ -98,6 +100,7 @@ public class AttaccoCavaliere : MonoBehaviour
         animator = GetComponent<Animator>();
         movimento = GetComponent<MovimentoCavaliere>();
         salto = GetComponent<SaltoCavaliere>();
+        capriola = GetComponent<CapriolaCavaliere>();
         attacca = InputSystem.actions.FindAction("Player/Attack", throwIfNotFound: true);
     }
 
@@ -125,6 +128,10 @@ public class AttaccoCavaliere : MonoBehaviour
         if (salto.ATerra)
             saltoConsumato = false;
 
+        // Premuto durante la capriola: il colpo parte appena ci si rialza.
+        if (capriola.InCorso)
+            return;
+
         Avanza();
 
         if (inSalto)
@@ -147,7 +154,7 @@ public class AttaccoCavaliere : MonoBehaviour
         {
             if (prenotato)
                 Inizia(prossimo);
-            else if (movimento.Direzione != 0f || salto.Richiesto)
+            else if (movimento.Direzione != 0f || salto.Richiesto || capriola.Richiesta)
                 Termina();
         }
     }

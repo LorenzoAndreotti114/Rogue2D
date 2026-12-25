@@ -38,6 +38,8 @@ Proposte concrete in attesa di un sì o di un no.
 | Data | Area | Proposta | Di chi | Note |
 |---|---|---|---|---|
 | 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude |  |
+| 2026-12-25 | Gameplay | Capriola in aria: una per salto, senza perdere quota, così il fossato si supera ancora | Proposta di Claude | Rimandata dall'utente: prima quella a terra |
+| 2026-12-25 | Gameplay | Durante la capriola non si subiscono danni e si attraversano i nemici | Proposta di Claude | Da confermare quando ci saranno nemici che feriscono |
 
 ## 3. Decise
 
@@ -58,7 +60,9 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Personaggi | Animazione dell'attacco in salto: `Assets/Sprites/Cavaliere_AttaccoSalto_Destra.png` e `_Sinistra.png`, 8 fotogrammi da 96x96, circa 0,36 secondi; spada caricata dietro la testa, giro completo davanti, lama che finisce bassa dietro | Versione 1 della quinta prova, scelta dall'utente. L'area colpita resta quella già approvata: non segue più di preciso la scia disegnata |
 | 2026-12-25 | Personaggi | Animazioni dei tre colpi: `Assets/Sprites/Cavaliere_Attacco1/2/3_Destra.png` e `_Sinistra.png`, fotogrammi da 96x96. Fendente dall'alto, fendente dal basso, affondo; circa 0,7 secondi l'uno | Approvate dall'utente, che le ha volute più lente della prima versione (0,5 secondi) |
 | 2026-12-25 | Arte | Sangue a particelle in Unity, quadratini da 1 a 3 pixel che seguono la direzione del colpo e restano a terra 4-7 secondi | Proposta di Claude, approvata dall'utente per la prova |
-| 2026-12-25 | Gameplay | Abilità: scatto, doppio salto, salto a muro |  |
+| 2026-12-25 | Gameplay | Abilità: capriola con tuffo, doppio salto, salto a muro | La capriola sostituisce lo scatto, scelta dell'utente. Dove più sotto si parla di scatto si intende la capriola; il fossato dipende dalla capriola in aria, ancora da decidere |
+| 2026-12-25 | Gameplay | Capriola: tasto K, 6 unità in 0,60 secondi, solo a terra, nei due versi | Scelta dell'utente |
+| 2026-12-25 | Personaggi | Animazione della capriola: tuffo corto un po' alla Dark Souls, `Assets/Sprites/Cavaliere_Capriola_Destra.png` e `_Sinistra.png`, 15 fotogrammi da 96x96; la sinistra è la destra specchiata | Scelta dell'utente |
 | 2026-12-25 | Personaggi | Protagonista: un cavaliere in armatura con spada | Personaggio semplice |
 | 2026-12-25 | Personaggi | Aspetto del protagonista: versione A2 della prova in Pixellab, `Riferimenti/cavaliere_A2.png` (armatura d'acciaio, elmo chiuso, mantello rosso), così com'è, alta 38 pixel | Scelta dell'utente; il mantello è il segno distintivo |
 | 2026-12-25 | Personaggi | Animazioni del cavaliere: idle, camminata, attacco e salto, fatte con Pixellab una alla volta, verso destra e verso sinistra | Idea dell'utente |
