@@ -19,3 +19,8 @@ Dopo la prova in Pixellab: la variante A del cavaliere va benone, ma vorrei aves
 ## 2026-12-25: la A2 è la migliore
 
 Provate anche versioni più dritte, più basse e più massicce: non mi piacciono, la A2 resta la migliore. Lasciarla di quella altezza (38 pixel) e basarsi su quella per tutto il resto.
+
+## 2026-12-25: animazioni del cavaliere
+
+Generare con Pixellab le animazioni di idle, camminata, attacco e salto, una alla volta, anche per quando il cavaliere è girato a sinistra e non solo a destra.
+Idle: mi piace il mantello mosso, ma calmo e con un movimento fluido, e con il respiro. La versione finale è perfetta.
