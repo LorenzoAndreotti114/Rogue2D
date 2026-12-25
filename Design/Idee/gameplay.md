@@ -54,3 +54,11 @@ L'area colpita va bene, ma l'animazione non mi piace: voglio un movimento più d
 Non voglio si possa usare il dash in aria: ci inventeremo qualcos'altro per superare il ponte (vedi `nemici-e-oggetti.md`). Per ora concentriamoci sul doppio salto.
 
 Dopo la prova: mi piace così, non fare altre animazioni.
+
+## 2026-12-25: salto a muro
+
+Aggiungere prima su Unity un paio di muri e piattaforme su cui saltare, per poterlo testare. Saltando sul muro il personaggio ci rimane attaccato, iniziando piano piano a scivolare verso il basso. Se si preme invece per saltare, salta dal muro per poi potersi appendere a un altro, e così via.
+
+Dopo la prova: con i comandi va bene. L'animazione non mi piace, va rifatta: cambia troppo il personaggio.
+
+Della seconda versione: il piede è staccato dal muro, non mi piace. La terza, col piede appoggiato, va inserita in Unity.

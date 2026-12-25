@@ -22,7 +22,7 @@ Domande ancora aperte.
 ### Gameplay
 - [ ] Qual è il genere preciso (roguelike, roguelite, altro)?
 - [ ] Quando si muore, cosa si conserva?
-- [ ] Demo, giardini: come si passa il ponte (prima fossato) per entrare nel castello? Idea dell'utente, non ancora decisa: un nemico di guardia che senza la capriola non si può sconfiggere
+- [ ] Demo, castello: la guardia con scudo ora sta al ponte dei giardini. Nel castello resta anche lì o ci va un nemico diverso?
 
 ### Arte e audio
 - [ ] Quale stile grafico?
@@ -40,6 +40,9 @@ Proposte concrete in attesa di un sì o di un no.
 |---|---|---|---|---|
 | 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude |  |
 | 2026-12-25 | Gameplay | Durante la capriola non si subiscono danni e si attraversano i nemici | Proposta di Claude | Da confermare quando ci saranno nemici che feriscono |
+| 2026-12-25 | Gameplay | Nemico con lo scudo: para tutti i colpi frontali e si gira lentamente; dopo la capriola si ha circa un secondo per colpirlo alle spalle | Proposta di Claude |  |
+| 2026-12-25 | Gameplay | Nemico con lo scudo: se si prova a saltarlo alza lo scudo e respinge indietro il cavaliere, anche col doppio salto | Proposta di Claude |  |
+| 2026-12-25 | Gameplay | La leva sta dietro il nemico e resta bloccata finché non è sconfitto | Proposta di Claude |  |
 
 ## 3. Decise
 
@@ -65,8 +68,14 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Gameplay | Doppio salto: di nuovo barra spaziatrice in aria, uno per volta in aria, si ricarica toccando terra; vale anche cadendo da un bordo | Proposta di Claude, approvata dall'utente dopo la prova |
 | 2026-12-25 | Gameplay | Il secondo salto è alto 2,5 unità (il primo 3): premuto nel punto più alto si arriva a 5,5 unità | Proposta di Claude, approvata dall'utente dopo la prova |
 | 2026-12-25 | Gameplay | Il fendente in salto resta uno solo anche col doppio salto; il doppio salto si può fare durante il fendente senza interromperlo | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-25 | Gameplay | Salto a muro: ci si attacca spingendo contro il muro in aria; si resta fermi 0,25 secondi, poi si scivola accelerando fino a 2,5 unità al secondo | Idea dell'utente; valori proposti da Claude e approvati dopo la prova |
+| 2026-12-25 | Gameplay | Salto a muro: barra spaziatrice per staccarsi, salto alto 3 unità verso il lato opposto; lo slancio continua finché non si preme una direzione | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-25 | Gameplay | Salto a muro: tenendo la direzione opposta per 0,15 secondi ci si lascia cadere | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-25 | Gameplay | Salto a muro: si può risalire anche un muro solo, tornandoci sopra dopo il salto | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-25 | Gameplay | Salto a muro: attaccandosi si ricaricano il doppio salto e il fendente in salto; da appesi non si attacca | Proposta di Claude, approvata dall'utente dopo la prova |
 | 2026-12-25 | Personaggi | Il doppio salto usa la stessa animazione del salto, senza animazioni nuove | Scelta dell'utente dopo la prova |
 | 2026-12-25 | Personaggi | Animazione della capriola: tuffo corto un po' alla Dark Souls, `Assets/Sprites/Cavaliere_Capriola_Destra.png` e `_Sinistra.png`, 15 fotogrammi da 96x96; la sinistra è la destra specchiata | Scelta dell'utente |
+| 2026-12-25 | Personaggi | Animazione sul muro: `Assets/Sprites/Cavaliere_Muro_Destra.png` e `_Sinistra.png`, 9 fotogrammi da 64x64; corpo del salto con mano e stivale appoggiati al muro, mantello che si solleva mentre scivola. Lo stacco dal muro usa l'animazione del salto | Scelta dell'utente alla terza versione |
 | 2026-12-25 | Personaggi | Protagonista: un cavaliere in armatura con spada | Personaggio semplice |
 | 2026-12-25 | Personaggi | Aspetto del protagonista: versione A2 della prova in Pixellab, `Riferimenti/cavaliere_A2.png` (armatura d'acciaio, elmo chiuso, mantello rosso), così com'è, alta 38 pixel | Scelta dell'utente; il mantello è il segno distintivo |
 | 2026-12-25 | Personaggi | Animazioni del cavaliere: idle, camminata, attacco e salto, fatte con Pixellab una alla volta, verso destra e verso sinistra | Idea dell'utente |
@@ -77,7 +86,8 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Storia | Demo: un cavaliere entra in un castello per salvare una principessa | Classico e semplice, per testare |
 | 2026-12-25 | Personaggi | Demo: il nemico da sconfiggere è il re cavaliere malvagio | Classico e semplice, per testare |
 | 2026-12-25 | Mondo | Demo: una zona divisa in 3 micro aree, nell'ordine giardini, castello, torre |  |
-| 2026-12-25 | Gameplay | Demo, giardini: guardia che cammina avanti e indietro; si ottiene lo scatto, che fa superare il fossato ed entrare nel castello | Proposta di Claude, approvata dall'utente. Il modo di superare il fossato non vale più, perché la capriola è solo a terra: vedi Da scegliere |
+| 2026-12-25 | Gameplay | Demo, giardini: guardia che cammina avanti e indietro; si ottiene lo scatto, che fa superare il fossato ed entrare nel castello | Proposta di Claude, approvata dall'utente. Il modo di superare il fossato non vale più: vale la riga sul ponte qui sotto |
+| 2026-12-25 | Gameplay | Demo, giardini: davanti al ponte c'è un nemico con lo scudo; per sconfiggerlo serve la capriola, che lo sorpassa, e non si può superare saltandolo. Una volta sconfitto si aziona una leva che abbassa il ponte e si entra nel castello | Idea dell'utente |
 | 2026-12-25 | Gameplay | Demo, castello: guardia con scudo, da aggirare con lo scatto; si ottiene il salto a muro, che fa risalire il pozzo verso la torre | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo, torre: gargoyle volante; si ottiene il doppio salto, che fa raggiungere la cima e il re | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Una specie di metroidvania molto semplice | Idea dell'utente |
@@ -100,3 +110,4 @@ Per non riproporle.
 |---|---|---|---|
 | 2026-12-25 | Gameplay | Capriola (o scatto) in aria | L'utente non vuole che si possa usare in aria |
 | 2026-12-25 | Personaggi | Animazione apposta per il doppio salto (colpo di mantello con sbuffo sotto i piedi) | All'utente piace con l'animazione del salto |
+| 2026-12-25 | Personaggi | Prima versione dell'animazione sul muro (posa ridisegnata da Pixellab, braccio alzato) | All'utente non piace: cambia troppo il personaggio |

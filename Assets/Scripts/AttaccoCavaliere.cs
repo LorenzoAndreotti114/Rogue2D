@@ -128,6 +128,14 @@ public class AttaccoCavaliere : MonoBehaviour
         if (salto.ATerra)
             saltoConsumato = false;
 
+        // Appesi a un muro non si attacca; staccandosi si ha di nuovo il fendente in salto.
+        if (salto.SulMuro)
+        {
+            prenotato = false;
+            saltoConsumato = false;
+            return;
+        }
+
         // Premuto durante la capriola: il colpo parte appena ci si rialza.
         if (capriola.InCorso)
             return;
@@ -257,7 +265,7 @@ public class AttaccoCavaliere : MonoBehaviour
             return;
         float passo = Mathf.Min(avanzamentoResiduo, colpi[corrente].avanzamento / DurataAvanzamento * Time.deltaTime);
         avanzamentoResiduo -= passo;
-        transform.Translate(movimento.VersoSinistra ? -passo : passo, 0f, 0f, Space.World);
+        movimento.Sposta(movimento.VersoSinistra ? -passo : passo);
     }
 
     // Chiamato dalla clip nel fotogramma in cui la lama colpisce.

@@ -96,7 +96,7 @@ public class CapriolaCavaliere : MonoBehaviour
         float prima = Percorso(avanzamento);
         avanzamento = Mathf.Min(1f, avanzamento + Time.deltaTime / durata);
         float passo = (Percorso(avanzamento) - prima) * distanza;
-        transform.Translate(movimento.VersoSinistra ? -passo : passo, 0f, 0f, Space.World);
+        movimento.Sposta(movimento.VersoSinistra ? -passo : passo);
 
         if (avanzamento >= 1f)
             Termina();

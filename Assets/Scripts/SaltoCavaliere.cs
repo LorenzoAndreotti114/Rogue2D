@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Salto e doppio salto con l'azione Player/Jump, gravità e atterraggio sul livello Terreno.
+/// Se c'è SaltoMuroCavaliere attivo, in aria ci si può appendere ai muri.
 /// In aria il fotogramma dipende dalla velocità verticale, così l'animazione segue salti e cadute di ogni durata.
 /// </summary>
 [RequireComponent(typeof(Animator), typeof(MovimentoCavaliere))]
@@ -39,9 +40,12 @@ public class SaltoCavaliere : MonoBehaviour
     const float AltezzaControllo = 0.5f;
     const float SpessoreControllo = 0.1f;
     const float Tolleranza = 0.03f;
+    // Altezza della testa sopra i piedi, per fermarsi contro i soffitti.
+    const float AltezzaTesta = 2.3f;
 
     Animator animator;
     MovimentoCavaliere movimento;
+    SaltoMuroCavaliere muro;
     InputAction salta;
 
     float velocitaVerticale;
@@ -55,6 +59,9 @@ public class SaltoCavaliere : MonoBehaviour
     /// <summary>Vero dal piegamento sulle gambe fino all'atterraggio.</summary>
     public bool InCorso => inStacco || !ATerra;
 
+    /// <summary>Vero mentre è appeso a un muro o ci scivola sopra.</summary>
+    public bool SulMuro => muro != null && muro.Attaccato;
+
     /// <summary>Il salto è stato premuto da poco e aspetta di partire.</summary>
     public bool Richiesto => Time.time <= scadenzaTasto;
 
@@ -66,6 +73,7 @@ public class SaltoCavaliere : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         movimento = GetComponent<MovimentoCavaliere>();
+        muro = GetComponent<SaltoMuroCavaliere>();
         salta = InputSystem.actions.FindAction("Player/Jump", throwIfNotFound: true);
     }
 
@@ -125,6 +133,27 @@ public class SaltoCavaliere : MonoBehaviour
 
     void AggiornaInAria()
     {
+        if (SulMuro)
+        {
+            if (!Richiesto)
+            {
+                Scivola();
+                return;
+            }
+            scadenzaTasto = float.NegativeInfinity;
+            velocitaVerticale = Mathf.Sqrt(2f * Gravita * muro.AltezzaSalto);
+            muro.Salta();
+        }
+        else if (muro != null && muro.ProvaPresa(velocitaVerticale) && !TrovaTerreno(muro.DistanzaDaTerra, out _))
+        {
+            muro.Attacca();
+            velocitaVerticale = 0f;
+            doppioUsato = false;
+            return;
+        }
+
+        movimento.SpingiFuori();
+
         // Se si cade durante un attacco da terra si aspetta la fine del colpo; il fendente in salto invece non lo impedisce.
         if (Richiesto && !doppioUsato && !movimento.Bloccato)
             ProvaDoppioSalto();
@@ -138,9 +167,26 @@ public class SaltoCavaliere : MonoBehaviour
             Atterra(quota);
             return;
         }
+        if (spostamento > 0f && TrovaSoffitto(spostamento, out float spazio))
+        {
+            spostamento = spazio;
+            velocitaVerticale = 0f;
+        }
 
         transform.Translate(0f, spostamento, 0f, Space.World);
         MostraAria();
+    }
+
+    void Scivola()
+    {
+        float discesa = muro.Scivola();
+        if (TrovaTerreno(discesa, out float quota))
+        {
+            muro.Stacca();
+            Atterra(quota);
+            return;
+        }
+        transform.Translate(0f, -discesa, 0f, Space.World);
     }
 
     void ProvaDoppioSalto()
@@ -179,6 +225,7 @@ public class SaltoCavaliere : MonoBehaviour
         velocitaVerticale = 0f;
         ATerra = true;
         doppioUsato = false;
+        movimento.DirezioneForzata = 0f;
 
         if (movimento.Bloccato)
             return;
@@ -193,6 +240,17 @@ public class SaltoCavaliere : MonoBehaviour
         RaycastHit2D colpito = Physics2D.BoxCast(origine, new Vector2(larghezzaPiedi, SpessoreControllo), 0f,
             Vector2.down, AltezzaControllo + distanza, terreno);
         quota = colpito.point.y;
+        return colpito.collider != null;
+    }
+
+    bool TrovaSoffitto(float distanza, out float spazio)
+    {
+        // Parte da metà del corpo, così non può cominciare già dentro il soffitto.
+        float partenza = AltezzaTesta * 0.5f;
+        var origine = (Vector2)transform.position + Vector2.up * (partenza - SpessoreControllo * 0.5f);
+        RaycastHit2D colpito = Physics2D.BoxCast(origine, new Vector2(larghezzaPiedi, SpessoreControllo), 0f,
+            Vector2.up, partenza + distanza, terreno);
+        spazio = Mathf.Max(0f, colpito.distance - partenza);
         return colpito.collider != null;
     }
 }
