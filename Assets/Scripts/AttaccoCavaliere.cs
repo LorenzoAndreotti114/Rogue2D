@@ -82,6 +82,7 @@ public class AttaccoCavaliere : MonoBehaviour
     SaltoCavaliere salto;
     CapriolaCavaliere capriola;
     DannoCavaliere danno;
+    MorteCavaliere morte;
     InputAction attacca;
 
     int corrente = -1;      // colpo in corso, -1 se non attacca
@@ -103,6 +104,7 @@ public class AttaccoCavaliere : MonoBehaviour
         salto = GetComponent<SaltoCavaliere>();
         capriola = GetComponent<CapriolaCavaliere>();
         danno = GetComponent<DannoCavaliere>();
+        morte = GetComponent<MorteCavaliere>();
         attacca = InputSystem.actions.FindAction("Player/Attack", throwIfNotFound: true);
     }
 
@@ -133,8 +135,8 @@ public class AttaccoCavaliere : MonoBehaviour
         if (salto.ATerra)
             saltoConsumato = false;
 
-        // Finché è stordito da un colpo subito i tasti premuti non contano.
-        if (danno != null && danno.InCorso)
+        // Finché è stordito da un colpo subito, o morto, i tasti premuti non contano.
+        if ((danno != null && danno.InCorso) || (morte != null && morte.InCorso))
         {
             prenotato = false;
             return;

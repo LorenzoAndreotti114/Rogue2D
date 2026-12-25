@@ -1928,6 +1928,7 @@ GameObject:
   - component: {fileID: 745998550}
   - component: {fileID: 745998551}
   - component: {fileID: 745998552}
+  - component: {fileID: 745998553}
   m_Layer: 0
   m_Name: Cavaliere
   m_TagString: Untagged
@@ -2186,6 +2187,19 @@ MonoBehaviour:
   dimensioniCorpo: {x: 0.9, y: 2.1}
   ritmo: 0.08
   trasparenza: 0.35
+--- !u!114 &745998553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 745998541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ebfcbd7e76818d46806551949bc9f6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MorteCavaliere
+  attesa: 1
 --- !u!1 &799002053
 GameObject:
   m_ObjectHideFlags: 0

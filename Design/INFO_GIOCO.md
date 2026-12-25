@@ -42,6 +42,7 @@ Proposte concrete in attesa di un sì o di un no.
 | 2026-12-25 | Gameplay | Nemico con lo scudo: para tutti i colpi frontali e si gira lentamente; dopo la capriola si ha circa un secondo per colpirlo alle spalle | Proposta di Claude |  |
 | 2026-12-25 | Gameplay | Nemico con lo scudo: se si prova a saltarlo alza lo scudo e respinge indietro il cavaliere, anche col doppio salto | Proposta di Claude |  |
 | 2026-12-25 | Gameplay | La leva sta dietro il nemico e resta bloccata finché non è sconfitto | Proposta di Claude |  |
+| 2026-12-25 | Gameplay | Morte: resta a terra 1 secondo, poi ricomincia dal punto di partenza con la vita piena; se muore in aria prima cade a terra e poi parte l'animazione | Proposta di Claude | Già in Unity per la prova. Per ora il punto di partenza è quello della scena di prova, poi sarà l'inizio della micro area |
 
 ## 3. Decise
 
@@ -76,6 +77,7 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Personaggi | Animazione della capriola: tuffo corto un po' alla Dark Souls, `Assets/Sprites/Cavaliere_Capriola_Destra.png` e `_Sinistra.png`, 15 fotogrammi da 96x96; la sinistra è la destra specchiata | Scelta dell'utente |
 | 2026-12-25 | Personaggi | Animazione sul muro: `Assets/Sprites/Cavaliere_Muro_Destra.png` e `_Sinistra.png`, 9 fotogrammi da 64x64; corpo del salto con la mano al muro, ginocchio davanti piegato e stivale piccolo con la suola contro il muro, gamba dietro come nel salto, mantello che si solleva mentre scivola. Lo stacco dal muro usa l'animazione del salto | Scelta dell'utente alla quarta versione |
 | 2026-12-25 | Personaggi | Animazione del danno subito: `Assets/Sprites/Cavaliere_Danno_Destra.png` e `_Sinistra.png`, 6 fotogrammi da 64x64, 0,3 secondi; busto all'indietro, una gamba che si alza per il contraccolpo, spada bassa; la sinistra è la destra specchiata | Versione 1, scelta dall'utente tra due |
+| 2026-12-25 | Personaggi | Animazione della morte: `Assets/Sprites/Cavaliere_Morte_Destra.png` e `_Sinistra.png`, 12 fotogrammi da 96x96, circa 1,3 secondi; barcolla, crolla in ginocchio, resta lì un attimo e cade in avanti a faccia in giù, col mantello che si posa sulla schiena; la sinistra è la destra specchiata | Versione 1, scelta dall'utente tra tre |
 | 2026-12-25 | Personaggi | Protagonista: un cavaliere in armatura con spada | Personaggio semplice |
 | 2026-12-25 | Personaggi | Aspetto del protagonista: versione A2 della prova in Pixellab, `Riferimenti/cavaliere_A2.png` (armatura d'acciaio, elmo chiuso, mantello rosso), così com'è, alta 38 pixel | Scelta dell'utente; il mantello è il segno distintivo |
 | 2026-12-25 | Personaggi | Animazioni del cavaliere: idle, camminata, attacco e salto, fatte con Pixellab una alla volta, verso destra e verso sinistra | Idea dell'utente |

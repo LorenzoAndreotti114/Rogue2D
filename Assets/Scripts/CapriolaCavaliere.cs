@@ -49,7 +49,10 @@ public class CapriolaCavaliere : MonoBehaviour
 
     void OnEnable() => capriola.Enable();
 
-    void OnDisable()
+    void OnDisable() => Interrompi();
+
+    /// <summary>Annulla la capriola in corso e quella prenotata.</summary>
+    public void Interrompi()
     {
         scadenzaTasto = float.NegativeInfinity;
         if (InCorso)

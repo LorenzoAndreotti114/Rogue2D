@@ -80,3 +80,9 @@ Tra le due versioni disegnate: quella con l'elmo, col riquadro dell'elmo al post
 Fare in modo che al contatto con il manichino il player prenda danni; da lì creiamo l'animazione dei danni subiti.
 
 Tra le due versioni dell'animazione: la 1, specchiata a sinistra.
+
+## 2026-12-25: animazione della morte
+
+Creare l'animazione della morte.
+
+Tra le tre versioni: quella in ginocchio (la 1), anche a sinistra, da inserire in Unity.
