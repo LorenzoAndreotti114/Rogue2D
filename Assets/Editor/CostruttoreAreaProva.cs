@@ -13,7 +13,7 @@ public static class CostruttoreAreaProva
 {
     const string Radice = "AreaProva";
     const int LivelloTerreno = 6;
-    const int XMin = -30, XMax = 70, YMin = -24, YMax = 40;
+    const int XMin = -30, XMax = 90, YMin = -24, YMax = 40;
 
     static readonly bool[,] pieni = new bool[XMax - XMin, YMax - YMin];
 
@@ -40,7 +40,7 @@ public static class CostruttoreAreaProva
 
     static void DisegnaTerreno()
     {
-        Riempi(-22, 58, -16, 0);            // suolo
+        Riempi(-22, 74, -16, 0);            // suolo
         Riempi(-22, -10, 0, 24);            // muro iniziale
 
         // 1. Partenza: spazio libero col manichino.
@@ -49,8 +49,8 @@ public static class CostruttoreAreaProva
         Scava(12, 15, -3, 0);
         Scava(19, 25, -3, 0);
 
-        // 3. Arena delle guardie e muro di chiusura.
-        Riempi(48, 58, 0, 24);
+        // 3. Arena delle guardie, poi la guardia con lo scudo e il muro di chiusura.
+        Riempi(64, 74, 0, 24);
     }
 
     static void CreaPericoli(Transform padre)
@@ -61,13 +61,14 @@ public static class CostruttoreAreaProva
 
     static void CreaNemici(Transform padre)
     {
-        Guardia(padre, 34f);
-        Guardia(padre, 42f);
+        Guardia("Guardia", padre, 34f);
+        Guardia("Guardia", padre, 42f);
+        Guardia("GuardiaScudo", padre, 55f);
     }
 
-    static void Guardia(Transform padre, float x)
+    static void Guardia(string nome, Transform padre, float x)
     {
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Guardia.prefab");
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/" + nome + ".prefab");
         var guardia = (GameObject)PrefabUtility.InstantiatePrefab(prefab, padre);
         guardia.transform.position = new Vector3(x, 0f);
         // Guarda verso sinistra, da dove arriva il cavaliere.

@@ -47,6 +47,9 @@ public class DannoCavaliere : MonoBehaviour
 
     float tempo = float.PositiveInfinity;   // dall'ultimo colpo subito
     float verso;                            // lato verso cui viene spinto
+    float distanza;                         // di quanto viene spinto questa volta
+    float ripresa;                          // valore di tempo da rimettere dopo una spinta senza danno
+    bool soloSpinta;
 
     /// <summary>Vero finché è stordito dal colpo e non risponde ai comandi.</summary>
     public bool InCorso { get; private set; }
@@ -119,16 +122,42 @@ public class DannoCavaliere : MonoBehaviour
         attacco.Interrompi();
         salto.Interrompi();
 
-        InCorso = true;
-        tempo = 0f;
-        verso = transform.position.x < origine ? -1f : 1f;
-        // Guarda chi l'ha ferito, così la spinta è sempre all'indietro.
-        movimento.Gira(verso > 0f);
+        soloSpinta = false;
+        Spingi(transform.position.x < origine ? -1f : 1f, spinta);
 
         vita.Togli(danno);
         // Era l'ultima tacca: la spinta resta, animazione e comandi li gestisce MorteCavaliere.
-        if (Morto)
+        if (!Morto)
+            Stordisci();
+    }
+
+    /// <summary>Spinge via il cavaliere senza ferirlo, per esempio con uno scudo. Vale anche mentre lampeggia.</summary>
+    /// <param name="lato">Verso della spinta: -1 o 1.</param>
+    public void Respingi(float lato, float quanto)
+    {
+        if (InCorso || Morto || capriola.InCorso)
             return;
+
+        attacco.Interrompi();
+        salto.Interrompi();
+        soloSpinta = true;
+        ripresa = tempo;
+        Spingi(lato, quanto);
+        Stordisci();
+    }
+
+    void Spingi(float lato, float quanto)
+    {
+        InCorso = true;
+        tempo = 0f;
+        verso = lato;
+        distanza = quanto;
+        // Guarda chi l'ha colpito, così la spinta è sempre all'indietro.
+        movimento.Gira(verso > 0f);
+    }
+
+    void Stordisci()
+    {
         movimento.Bloccato = true;
         animator.speed = DurataClip / stordimento;
         animator.Play(movimento.VersoSinistra ? "Danno_Sinistra" : "Danno_Destra", 0, 0f);
@@ -138,7 +167,7 @@ public class DannoCavaliere : MonoBehaviour
     {
         float prima = Percorso(tempo);
         tempo += Time.deltaTime;
-        movimento.Sposta(verso * spinta * (Percorso(tempo) - prima));
+        movimento.Sposta(verso * distanza * (Percorso(tempo) - prima));
         if (tempo >= stordimento)
             Termina();
     }
@@ -161,6 +190,9 @@ public class DannoCavaliere : MonoBehaviour
 
     void Termina()
     {
+        // Senza danno non lampeggia: riprende la protezione che aveva prima, se ne aveva.
+        if (soloSpinta)
+            tempo = ripresa;
         Libera();
         // In aria l'animazione la sceglie SaltoCavaliere.
         if (Morto || !salto.ATerra)

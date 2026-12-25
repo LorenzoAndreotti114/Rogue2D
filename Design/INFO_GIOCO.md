@@ -39,9 +39,7 @@ Proposte concrete in attesa di un sì o di un no.
 | Data | Area | Proposta | Di chi | Note |
 |---|---|---|---|---|
 | 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude |  |
-| 2026-12-25 | Gameplay | Nemico con lo scudo: para tutti i colpi frontali e si gira lentamente; dopo la capriola si ha circa un secondo per colpirlo alle spalle | Proposta di Claude |  |
-| 2026-12-25 | Gameplay | Nemico con lo scudo: se si prova a saltarlo alza lo scudo e respinge indietro il cavaliere, anche col doppio salto | Proposta di Claude |  |
-| 2026-12-25 | Gameplay | La leva sta dietro il nemico e resta bloccata finché non è sconfitto | Proposta di Claude |  |
+| 2026-12-25 | Gameplay | Nemico con lo scudo, valori da provare: avanza a 1,2 unità al secondo fino a 4 unità dal suo posto; respinge chi salta di 2,5 unità senza togliere vita; toccarlo toglie una tacca come per le guardie; dopo la capriola si gira in 1-1,5 secondi; ferito, si rigira in fretta e fino ad allora non prende altri colpi | Proposta di Claude | Già montati nell'area di prova |
 
 ## 3. Decise
 
@@ -85,6 +83,9 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Personaggi | Salto del cavaliere: versione 1, col ginocchio alzato, `Assets/Sprites/Cavaliere_Salto_Destra.png` e `Cavaliere_Salto_Sinistra.png`, 18 fotogrammi da 64x64 (2 di stacco, 11 in aria, 5 di atterraggio); in aria il fotogramma segue la velocità verticale | Scelta dell'utente tra tre versioni |
 | 2026-12-25 | Personaggi | Aspetto della guardia dei giardini: guardia 2, `Riferimenti/guardia_2.png` (elmo di ferro con cresta, viso coperto con occhi che brillano, imbottitura verde con cinghie incrociate, alabarda con ascia grande) | Scelta dell'utente tra quattro varianti di Claude |
 | 2026-12-25 | Personaggi | Animazioni della guardia: `Assets/Sprites/Guardia_Idle/Camminata/Attacco/Danno/Morte.png`, fotogrammi da 96x96, verso destra; la sinistra si ottiene specchiando in Unity. Attacco: fendente dall'alto con affondo, circa 1,2 secondi; danno: sbalzata all'indietro con l'alabarda in mano davanti al petto | Approvate dall'utente, che ha fatto rifare attacco e danno |
+| 2026-12-25 | Personaggi | Aspetto del nemico con lo scudo: variante 2, `Riferimenti/guardia_scudo_2.png` (elmo chiuso di ferro con occhi che brillano, imbottitura verde, grande scudo d'acciaio graffiato, mazza corta) | Scelta dell'utente tra quattro varianti di Claude |
+| 2026-12-25 | Personaggi | Prime animazioni del nemico con lo scudo: `Assets/Sprites/GuardiaScudo_Idle.png` (8 fotogrammi, 1,2 secondi), `_Camminata.png` (10 fotogrammi, 1 secondo), `_ScudoAlzato.png` (9 fotogrammi, circa 0,6 secondi), fotogrammi da 96x96 verso destra; la sinistra si ottiene specchiando | Approvate dall'utente |
+| 2026-12-25 | Personaggi | Altre animazioni del nemico con lo scudo: `Assets/Sprites/GuardiaScudo_Attacco.png` (13 fotogrammi, circa 1 secondo), `_Parata.png` (5, 0,3 secondi), `_Giro.png` (9, circa 1 secondo), `_Danno.png` (6, 0,4 secondi), `_Morte.png` (16, 1,4 secondi) | Approvate dall'utente |
 | 2026-12-25 | Gameplay | Guardia: cammina avanti e indietro; se vede il cavaliere si avvicina, alza l'alabarda per circa mezzo secondo e colpisce, togliendo una tacca; muore dopo 3 colpi di spada | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Arte | La A2 è il riferimento di stile per tutto il resto della grafica | Scelta dell'utente |
 | 2026-12-25 | Storia | Demo: un cavaliere entra in un castello per salvare una principessa | Classico e semplice, per testare |
@@ -92,6 +93,11 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Mondo | Demo: una zona divisa in 3 micro aree, nell'ordine giardini, castello, torre |  |
 | 2026-12-25 | Gameplay | Demo, giardini: guardia che cammina avanti e indietro; si ottiene lo scatto, che fa superare il fossato ed entrare nel castello | Proposta di Claude, approvata dall'utente. Il modo di superare il fossato non vale più: vale la riga sul ponte qui sotto |
 | 2026-12-25 | Gameplay | Demo, giardini: davanti al ponte c'è un nemico con lo scudo; per sconfiggerlo serve la capriola, che lo sorpassa, e non si può superare saltandolo. Una volta sconfitto si aziona una leva che abbassa il ponte e si entra nel castello | Idea dell'utente |
+| 2026-12-25 | Gameplay | Nemico con lo scudo: para tutti i colpi frontali e si gira lentamente; dopo la capriola si ha circa un secondo per colpirlo alle spalle | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Nemico con lo scudo: se si prova a saltarlo col salto normale alza lo scudo e respinge indietro il cavaliere; col doppio salto invece si può superare | Scelta dell'utente: il nemico compare prima che si abbia il doppio salto, più avanti sarà più facile affrontarlo. Sostituisce "respinge anche col doppio salto" |
+| 2026-12-25 | Gameplay | Nemico con lo scudo, attacco: alza la mazza per circa mezzo secondo e colpisce dall'alto, togliendo una tacca; lo scudo resta davanti mentre colpisce | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Nemico con lo scudo: muore dopo 3 colpi alle spalle; dopo ogni colpo si rigira, quindi serve più di una capriola | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | La leva sta dietro il nemico e resta bloccata finché non è sconfitto | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo, castello: guardia con scudo, da aggirare con lo scatto; si ottiene il salto a muro, che fa risalire il pozzo verso la torre | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo, torre: gargoyle volante; si ottiene il doppio salto, che fa raggiungere la cima e il re | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Una specie di metroidvania molto semplice | Idea dell'utente |

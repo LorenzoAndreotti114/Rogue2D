@@ -59,6 +59,9 @@ public class SaltoCavaliere : MonoBehaviour
     /// <summary>Vero dal piegamento sulle gambe fino all'atterraggio.</summary>
     public bool InCorso => inStacco || !ATerra;
 
+    /// <summary>Vero dal secondo salto finché non tocca terra o un muro.</summary>
+    public bool InDoppioSalto => doppioUsato && !ATerra;
+
     /// <summary>Vero mentre è appeso a un muro o ci scivola sopra.</summary>
     public bool SulMuro => muro != null && muro.Attaccato;
 

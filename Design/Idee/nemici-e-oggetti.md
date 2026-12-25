@@ -21,3 +21,11 @@ Dopo aver visto le animazioni: rifare l'attacco e la presa di danno. Nell'attacc
 Del danno rifatto, versione 1 (sbalzato all'indietro): l'alabarda fa molto strano, si bugga dietro; rifarla.
 
 Con il danno rifatto va bene: inserire le tre guardie nell'area di prova, con le animazioni e il comportamento proposti.
+
+## 2026-12-25: aspetto del nemico con lo scudo
+
+Tra le quattro varianti disegnate: la 2 mi piace (elmo chiuso e scudo d'acciaio).
+
+## 2026-12-25: il nemico con lo scudo e il doppio salto
+
+Il nemico con lo scudo comparirà prima che il player abbia il doppio salto, quindi va bene se all'inizio lo blocca alzando lo scudo quando salta. Successivamente sarà più facile affrontarlo e si potrà superare col doppio salto.
