@@ -88,6 +88,17 @@ public class SaltoCavaliere : MonoBehaviour
         scadenzaTasto = float.NegativeInfinity;
     }
 
+    /// <summary>Annulla la presa al muro, il piegamento o la salita in corso: se è in aria comincia a cadere.</summary>
+    public void Interrompi()
+    {
+        if (SulMuro)
+            muro.Stacca();
+        inStacco = false;
+        velocitaVerticale = Mathf.Min(velocitaVerticale, 0f);
+        scadenzaTasto = float.NegativeInfinity;
+        movimento.DirezioneForzata = 0f;
+    }
+
     void Update()
     {
         if (salta.WasPressedThisFrame())

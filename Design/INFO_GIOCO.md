@@ -39,7 +39,6 @@ Proposte concrete in attesa di un sì o di un no.
 | Data | Area | Proposta | Di chi | Note |
 |---|---|---|---|---|
 | 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude |  |
-| 2026-12-25 | Gameplay | Durante la capriola non si subiscono danni e si attraversano i nemici | Proposta di Claude | Da confermare quando ci saranno nemici che feriscono |
 | 2026-12-25 | Gameplay | Nemico con lo scudo: para tutti i colpi frontali e si gira lentamente; dopo la capriola si ha circa un secondo per colpirlo alle spalle | Proposta di Claude |  |
 | 2026-12-25 | Gameplay | Nemico con lo scudo: se si prova a saltarlo alza lo scudo e respinge indietro il cavaliere, anche col doppio salto | Proposta di Claude |  |
 | 2026-12-25 | Gameplay | La leva sta dietro il nemico e resta bloccata finché non è sconfitto | Proposta di Claude |  |
@@ -76,6 +75,7 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Personaggi | Il doppio salto usa la stessa animazione del salto, senza animazioni nuove | Scelta dell'utente dopo la prova |
 | 2026-12-25 | Personaggi | Animazione della capriola: tuffo corto un po' alla Dark Souls, `Assets/Sprites/Cavaliere_Capriola_Destra.png` e `_Sinistra.png`, 15 fotogrammi da 96x96; la sinistra è la destra specchiata | Scelta dell'utente |
 | 2026-12-25 | Personaggi | Animazione sul muro: `Assets/Sprites/Cavaliere_Muro_Destra.png` e `_Sinistra.png`, 9 fotogrammi da 64x64; corpo del salto con la mano al muro, ginocchio davanti piegato e stivale piccolo con la suola contro il muro, gamba dietro come nel salto, mantello che si solleva mentre scivola. Lo stacco dal muro usa l'animazione del salto | Scelta dell'utente alla quarta versione |
+| 2026-12-25 | Personaggi | Animazione del danno subito: `Assets/Sprites/Cavaliere_Danno_Destra.png` e `_Sinistra.png`, 6 fotogrammi da 64x64, 0,3 secondi; busto all'indietro, una gamba che si alza per il contraccolpo, spada bassa; la sinistra è la destra specchiata | Versione 1, scelta dall'utente tra due |
 | 2026-12-25 | Personaggi | Protagonista: un cavaliere in armatura con spada | Personaggio semplice |
 | 2026-12-25 | Personaggi | Aspetto del protagonista: versione A2 della prova in Pixellab, `Riferimenti/cavaliere_A2.png` (armatura d'acciaio, elmo chiuso, mantello rosso), così com'è, alta 38 pixel | Scelta dell'utente; il mantello è il segno distintivo |
 | 2026-12-25 | Personaggi | Animazioni del cavaliere: idle, camminata, attacco e salto, fatte con Pixellab una alla volta, verso destra e verso sinistra | Idea dell'utente |
@@ -99,6 +99,12 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Arte | Demo, atmosfere: giardini al tramonto, castello con torce, torre di notte col vento | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo: 2-3 segreti nei giardini e nel castello, raggiungibili con le abilità successive, e una scorciatoia dalla torre ai giardini | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo: in ogni segreto un piccolo combattimento per guadagnare un cuore di vita in più | Idea dell'utente |
+| 2026-12-25 | Gameplay | Vita del cavaliere mostrata con una barra a tacche: ogni colpo normale toglie una tacca, il cuore in più dei segreti ne aggiunge una | Idea dell'utente (barra della vita); forma a tacche scelta dall'utente tra tre proposte di Claude |
+| 2026-12-25 | Gameplay | Il cavaliere parte con 3 tacche di vita: muore al terzo colpo | Proposta di Claude, scelta dall'utente |
+| 2026-12-25 | Arte | Aspetto della barra della vita: riquadro con l'elmo del cavaliere e tacche rosse, in alto a sinistra, `Assets/Sprites/BarraVita_*.png`; la tacca persa lampeggia di bianco e si svuota, l'ultima rimasta pulsa | Scelta dell'utente tra due versioni di Claude (l'altra aveva un cuore) |
+| 2026-12-25 | Gameplay | Toccando il manichino il cavaliere perde una tacca di vita | Richiesta dell'utente |
+| 2026-12-25 | Gameplay | Colpo subito: spinta indietro di 1,5 unità, 0,3 secondi senza controllo, poi lampeggia; in tutto 1 secondo in cui non può essere ferito | Proposta di Claude, scelta dall'utente |
+| 2026-12-25 | Gameplay | Durante la capriola non si subiscono danni e si attraversano i nemici | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo, re cavaliere in due fasi: prima fendenti lenti e carica; a metà vita anche salti e un'onda a terra da evitare col doppio salto | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo: circa 3 stanze per area più quella del boss, 10-15 minuti di gioco (stima a occhio) | Proposta di Claude, approvata dall'utente |
 

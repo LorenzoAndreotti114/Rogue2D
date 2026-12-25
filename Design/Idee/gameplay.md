@@ -66,3 +66,17 @@ Della seconda versione: il piede è staccato dal muro, non mi piace. La terza, c
 Della terza, dopo averla vista (2026-12-25): non mi piace la scivolata a muro, il piede è troppo grande e sembra deformato, rifacciamola.
 
 Della quarta, col piede piccolo e il ginocchio piegato: va benone, sostituirla in Unity.
+
+## 2026-12-25: barra della vita
+
+Iniziamo dal creare una barra della vita.
+
+Tra le forme proposte: barra a tacche, con 3 colpi all'inizio.
+
+Tra le due versioni disegnate: quella con l'elmo, col riquadro dell'elmo al posto del cuore.
+
+## 2026-12-25: danni dal manichino
+
+Fare in modo che al contatto con il manichino il player prenda danni; da lì creiamo l'animazione dei danni subiti.
+
+Tra le due versioni dell'animazione: la 1, specchiata a sinistra.

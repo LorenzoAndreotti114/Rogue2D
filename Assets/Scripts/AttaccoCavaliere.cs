@@ -81,6 +81,7 @@ public class AttaccoCavaliere : MonoBehaviour
     MovimentoCavaliere movimento;
     SaltoCavaliere salto;
     CapriolaCavaliere capriola;
+    DannoCavaliere danno;
     InputAction attacca;
 
     int corrente = -1;      // colpo in corso, -1 se non attacca
@@ -101,12 +102,16 @@ public class AttaccoCavaliere : MonoBehaviour
         movimento = GetComponent<MovimentoCavaliere>();
         salto = GetComponent<SaltoCavaliere>();
         capriola = GetComponent<CapriolaCavaliere>();
+        danno = GetComponent<DannoCavaliere>();
         attacca = InputSystem.actions.FindAction("Player/Attack", throwIfNotFound: true);
     }
 
     void OnEnable() => attacca.Enable();
 
-    void OnDisable()
+    void OnDisable() => Interrompi();
+
+    /// <summary>Annulla il colpo in corso e quello prenotato, e lascia libero il movimento.</summary>
+    public void Interrompi()
     {
         StopAllCoroutines();
         animator.speed = 1f;
@@ -127,6 +132,13 @@ public class AttaccoCavaliere : MonoBehaviour
 
         if (salto.ATerra)
             saltoConsumato = false;
+
+        // Finché è stordito da un colpo subito i tasti premuti non contano.
+        if (danno != null && danno.InCorso)
+        {
+            prenotato = false;
+            return;
+        }
 
         // Appesi a un muro non si attacca; staccandosi si ha di nuovo il fendente in salto.
         if (salto.SulMuro)

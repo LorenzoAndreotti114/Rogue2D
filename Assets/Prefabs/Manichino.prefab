@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1204701647050818816}
   - component: {fileID: 3507106741735532434}
   - component: {fileID: 2679873689731785103}
+  - component: {fileID: 5095906578426767690}
   m_Layer: 0
   m_Name: Manichino
   m_TagString: Untagged
@@ -157,6 +158,19 @@ MonoBehaviour:
   oscillazione: 7
   durata: 0.5
   coloreColpito: {r: 1, g: 0.45, b: 0.45, a: 1}
+--- !u!114 &5095906578426767690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5086378102130658158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16bf930ac92dafc4aafd7e1b0ca18535, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FerisceAlContatto
+  danno: 1
 --- !u!1001 &2778776335120238459
 PrefabInstance:
   m_ObjectHideFlags: 0
