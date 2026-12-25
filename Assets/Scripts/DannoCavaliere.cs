@@ -103,6 +103,13 @@ public class DannoCavaliere : MonoBehaviour
         }
     }
 
+    /// <summary>Vero se il corpo che può essere ferito tocca quest'area, in coordinate mondo.</summary>
+    public bool CorpoTocca(Rect area)
+    {
+        Vector2 minimo = (Vector2)transform.position + centroCorpo - dimensioniCorpo * 0.5f;
+        return area.Overlaps(new Rect(minimo, dimensioniCorpo));
+    }
+
     /// <param name="origine">Posizione orizzontale di chi ferisce: il cavaliere viene spinto dal lato opposto.</param>
     public void Subisci(int danno, float origine)
     {

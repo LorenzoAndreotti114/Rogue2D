@@ -9,3 +9,15 @@ Formato: `## AAAA-MM-GG: titolo`, poi l'idea. Lo stato di ogni scelta è in `../
 Per superare il ponte, magari un nemico a guardia che senza la capriola non può essere sconfitto.
 
 Deciso così: devi sconfiggere un nemico con uno scudo; per farlo ti serve la capriola che lo sorpassa, non puoi passarlo saltandolo. Una volta sconfitto puoi azionare una leva per abbassare il ponte ed entrare nel castello.
+
+## 2026-12-25: primo nemico
+
+Pensiamo a generare un nemico adesso. Dopo averlo generato, metterne 2 o 3 nell'area di prova, più avanti del manichino (vedi `gameplay.md`).
+
+Tra le quattro guardie disegnate: la 2, elmo con cresta e ascia grande.
+
+Dopo aver visto le animazioni: rifare l'attacco e la presa di danno. Nell'attacco l'alabarda non va bene, è storta e strana; quando prende danno si muove a malapena.
+
+Del danno rifatto, versione 1 (sbalzato all'indietro): l'alabarda fa molto strano, si bugga dietro; rifarla.
+
+Con il danno rifatto va bene: inserire le tre guardie nell'area di prova, con le animazioni e il comportamento proposti.

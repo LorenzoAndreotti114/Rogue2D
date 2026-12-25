@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -28,6 +29,9 @@ public class MorteCavaliere : MonoBehaviour
 
     /// <summary>Vero da quando la vita finisce a quando si ricomincia.</summary>
     public bool InCorso { get; private set; }
+
+    /// <summary>Scatta quando si ricomincia: i nemici tornano al loro posto.</summary>
+    public event Action Ricominciato;
 
     void Awake()
     {
@@ -97,6 +101,7 @@ public class MorteCavaliere : MonoBehaviour
         movimento.Gira(false);
         vita.RiempiTutta();
         Mostra("Idle");
+        Ricominciato?.Invoke();
     }
 
     void Mostra(string stato) => animator.Play($"{stato}_{(movimento.VersoSinistra ? "Sinistra" : "Destra")}", 0, 0f);

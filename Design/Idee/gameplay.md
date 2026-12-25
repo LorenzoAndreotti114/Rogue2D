@@ -86,3 +86,7 @@ Tra le due versioni dell'animazione: la 1, specchiata a sinistra.
 Creare l'animazione della morte.
 
 Tra le tre versioni: quella in ginocchio (la 1), anche a sinistra, da inserire in Unity.
+
+## 2026-12-25: area di prova più grande
+
+Rendere l'area di prova molto più grande e piena di altri ostacoli: all'inizio un manichino e più avanti 2 o 3 nemici, dopo averli generati. Sarà comunque un'area di test, quindi ci si può sbizzarrire.
