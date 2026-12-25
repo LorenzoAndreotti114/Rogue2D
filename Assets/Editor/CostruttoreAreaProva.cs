@@ -91,7 +91,8 @@ public static class CostruttoreAreaProva
     static bool Pieno(int x, int y) =>
         x >= XMin && x < XMax && y >= YMin && y < YMax && pieni[x - XMin, y - YMin];
 
-    internal static Tilemap CreaTerreno(Transform padre)
+    // Dalla colonna inizioCastello in poi il terreno è di pietra, prima è quello dei giardini.
+    internal static Tilemap CreaTerreno(Transform padre, int inizioCastello = XMin)
     {
         var oggetto = new GameObject("Terreno", typeof(Grid)) { layer = LivelloTerreno };
         oggetto.transform.SetParent(padre);
@@ -99,7 +100,8 @@ public static class CostruttoreAreaProva
         mappa.transform.SetParent(oggetto.transform);
         // Ogni tessera sta sull'incrocio di quattro blocchi, quindi la griglia è spostata di mezza unità.
         mappa.transform.localPosition = new Vector3(-0.5f, -0.5f);
-        var tessere = CaricaTessere();
+        var castello = CaricaTessere("Pavimento_", "Pavimento_Castello");
+        var giardini = inizioCastello > XMin ? CaricaTessere("Giardini_", "Giardini_Terreno") : castello;
         var tilemap = mappa.GetComponent<Tilemap>();
         for (int x = XMin; x < XMax; x++)
             for (int y = YMin; y < YMax; y++)
@@ -107,7 +109,7 @@ public static class CostruttoreAreaProva
                 int angoli = (Pieno(x - 1, y) ? 1 : 0) | (Pieno(x, y) ? 2 : 0)
                     | (Pieno(x - 1, y - 1) ? 4 : 0) | (Pieno(x, y - 1) ? 8 : 0);
                 if (Tessere[angoli] >= 0)
-                    tilemap.SetTile(new Vector3Int(x, y, 0), tessere[Tessere[angoli]]);
+                    tilemap.SetTile(new Vector3Int(x, y, 0), (x < inizioCastello ? giardini : castello)[Tessere[angoli]]);
             }
         CreaCollider(oggetto);
         return tilemap;
@@ -148,9 +150,9 @@ public static class CostruttoreAreaProva
         }
     }
 
-    static Dictionary<int, Tile> CaricaTessere()
+    static Dictionary<int, Tile> CaricaTessere(string prefisso, string immagine)
     {
-        const string cartella = "Assets/Tiles/Pavimento_";
+        string cartella = "Assets/Tiles/" + prefisso;
         var tessere = new Dictionary<int, Tile>();
         for (int i = 0; i < 16; i++)
         {
@@ -162,8 +164,8 @@ public static class CostruttoreAreaProva
             {
                 tessera = ScriptableObject.CreateInstance<Tile>();
                 tessera.colliderType = Tile.ColliderType.None;
-                foreach (Object sprite in AssetDatabase.LoadAllAssetsAtPath("Assets/Sprites/Pavimento_Castello.png"))
-                    if (sprite is Sprite && sprite.name == "Pavimento_Castello_" + i)
+                foreach (Object sprite in AssetDatabase.LoadAllAssetsAtPath("Assets/Sprites/" + immagine + ".png"))
+                    if (sprite is Sprite && sprite.name == immagine + "_" + i)
                         tessera.sprite = (Sprite)sprite;
                 AssetDatabase.CreateAsset(tessera, percorso);
             }

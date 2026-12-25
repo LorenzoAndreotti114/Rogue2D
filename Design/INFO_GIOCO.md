@@ -25,7 +25,6 @@ Domande ancora aperte.
 - [ ] Demo, castello: la guardia con scudo ora sta al ponte dei giardini. Nel castello resta anche lì o ci va un nemico diverso?
 
 ### Arte e audio
-- [ ] Giardini: che aspetto ha l'oggetto che dà la capriola? (ora c'è un segnaposto)
 - [ ] Inquadratura: quanto si vede attorno al cavaliere? Da scegliere provando i giardini grezzi
 - [ ] Quale stile grafico?
 - [ ] Quale atmosfera per musica e suoni?
@@ -42,7 +41,6 @@ Proposte concrete in attesa di un sì o di un no.
 |---|---|---|---|---|
 | 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude |  |
 | 2026-12-25 | Gameplay | Nemico con lo scudo, valori da provare: avanza a 1,2 unità al secondo fino a 4 unità dal suo posto; respinge chi salta di 2,5 unità senza togliere vita; toccarlo toglie una tacca come per le guardie; dopo la capriola si gira in 1-1,5 secondi; ferito, si rigira in fretta e fino ad allora non prende altri colpi | Proposta di Claude | Già montati nell'area di prova |
-
 
 ## 3. Decise
 
@@ -132,9 +130,14 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Gameplay | Cadere nel fossato del ponte non fa danni: si risale da un gradino | Proposta di Claude, approvata dall'utente dopo la prova |
 | 2026-12-25 | Gameplay | Giardini, dopo il primo sottopassaggio: viale tranquillo, una guardia con l'alabarda, un secondo passaggio basso sotto una siepe, uno spiazzo vuoto e solo dopo il nemico con lo scudo (circa 35 unità in più) | Richiesta dell'utente di far arrivare più tardi il nemico con lo scudo; disposizione proposta da Claude e approvata |
 | 2026-12-25 | Arte | Giardini: erba, siepi, alberi, fiori, fontana e sfondo al tramonto fatti con Pixellab; nello sfondo non c'è il castello in lontananza | Richiesta dell'utente: al castello ci si sta andando ora |
-| 2026-12-26 | Arte | Sfondo dei giardini: `Riferimenti/giardini_sfondo.png`, 512x216 (cielo dorato con nuvole, sole basso, alberi tondi, ciliegi, siepi e fiori). Da dividere in livelli che scorrono; sfondo più basso per nascondere i gradini d'erba, cielo quasi fermo per non vedere due soli | Seconda versione, approvata dall'utente |
-| 2026-12-26 | Arte | Terreno dei giardini: `Riferimenti/giardini_terreno.png`, 16 tessere da 16x16 nello stesso ordine di `Pavimento_Castello.png`, terra scura con erba dal verde smorzato. Anteprima in `Riferimenti/giardini_anteprima.png` | Approvato dall'utente. Non ancora in Unity |
+| 2026-12-26 | Arte | Sfondo dei giardini: `Riferimenti/giardini_sfondo.png`, 512x216 (cielo dorato con nuvole, sole basso, alberi tondi, ciliegi, siepi e fiori). Da dividere in livelli che scorrono; sfondo più basso per nascondere i gradini d'erba, cielo quasi fermo per non vedere due soli | Seconda versione, approvata dall'utente. Inserito in Unity il 2026-12-26 come immagine unica quasi ferma, non ancora diviso in livelli |
+| 2026-12-26 | Arte | Terreno dei giardini: `Riferimenti/giardini_terreno.png`, 16 tessere da 16x16 nello stesso ordine di `Pavimento_Castello.png`, terra scura con erba dal verde smorzato. Anteprima in `Riferimenti/giardini_anteprima.png` | Approvato dall'utente. Inserito in Unity il 2026-12-26 |
 | 2026-12-26 | Progetto | Grafica dei giardini, passi rimasti: dividere lo sfondo in livelli (75 token), poi alberi, siepi, fiori, fontana, ponte, leva e oggetto della capriola (circa 100). Tetto di 300 token in tutto, 45 già usati | Stima di Claude, approvata dall'utente, che ha chiesto di fermarsi qui per ora |
+| 2026-12-26 | Arte | Nei giardini gli spuntoni sono rovi: `Assets/Sprites/Giardini_Rovi.png` e `_RoviCorti.png`, con una parete di terra scura dietro | Richiesta dell'utente; disegno e parete di Claude |
+| 2026-12-26 | Arte | Oggetto che dà la capriola: medaglione dorato a spirale, `Assets/Sprites/Giardini_Medaglione.png` | Proposta di Claude, approvata dall'utente |
+| 2026-12-26 | Arte | Siepi, ponte, acqua, alberi, fiori, lampione e panchina dei giardini: `Assets/Sprites/Giardini_*.png`, inseriti in Unity | Proposta di Claude; l'utente ha fatto rifare solo fontana e leva |
+| 2026-12-26 | Arte | Fontana e leva dei giardini: fontana A a vasca liscia (`Assets/Sprites/Giardini_Fontana.png`) e leva B col pomello rosso (`Giardini_LevaBase.png` e `_LevaManico.png`), inserite in Unity. Scelte in `Riferimenti/giardini_fontana_leva.png` | Seconda versione, approvata dall'utente: la prima fontana sembrava volare, la prima leva era troppo complicata |
+| 2026-12-26 | Progetto | Grafica dei giardini, a che punto siamo: usati 95 token su 300; resta da dividere lo sfondo in livelli (75 token) | Aggiorna la stima precedente |
 
 ## Scartate
 

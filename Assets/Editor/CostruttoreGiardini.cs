@@ -1,4 +1,3 @@
-using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -14,8 +13,9 @@ using static CostruttoreAreaProva;
 public static class CostruttoreGiardini
 {
     const string NomeScena = "Giardini";
-    const string Segnaposto = "Assets/Sprites/Prova_Blocco.png";
     const int LivelloTerreno = 6;
+    // Le decorazioni entrano di 2 pixel nel suolo, dietro l'erba, così non sembrano sospese.
+    const float Affondo = 0.125f;
 
     // Passaggio basso: 2 unità di altezza, ci si passa solo con la capriola.
     const int PassaggioInizio = 86, PassaggioFine = 90;
@@ -23,13 +23,6 @@ public static class CostruttoreGiardini
     const int ArcoInizio = 114, ArcoFine = 118;
     // Fossato davanti al castello, largo quanto il ponte.
     const int FossatoInizio = 155, FossatoFine = 165, FossatoFondo = -4;
-
-    static readonly Color Siepe = new Color(0.25f, 0.5f, 0.25f);
-    static readonly Color Acqua = new Color(0.25f, 0.5f, 0.8f, 0.55f);
-    static readonly Color Pietra = new Color(0.6f, 0.62f, 0.68f);
-    static readonly Color PietraScura = new Color(0.36f, 0.37f, 0.41f);
-    static readonly Color Legno = new Color(0.55f, 0.36f, 0.2f);
-    static readonly Color Oro = new Color(1f, 0.82f, 0.25f);
 
     [MenuItem("Rogue2D/Ricostruisci giardini")]
     public static void Ricostruisci()
@@ -43,19 +36,35 @@ public static class CostruttoreGiardini
         var vecchia = GameObject.Find(NomeScena);
         if (vecchia != null)
             Object.DestroyImmediate(vecchia);
-        CreaSegnaposto();
 
         Svuota();
         DisegnaTerreno();
 
         var radice = new GameObject(NomeScena).transform;
-        CopiaDavanti(CreaTerreno(radice));
+        CopiaDavanti(CreaTerreno(radice, FossatoFine));
+        Sfondo(radice);
         Ingresso(Figlio("1_Ingresso", radice));
         Cortile(Figlio("2_Cortile", radice));
         Viale(Figlio("3_Viale", radice));
         Ponte(Figlio("4_Ponte", radice));
+        Decorazioni(Figlio("Decorazioni", radice));
 
         EditorSceneManager.MarkSceneDirty(radice.gameObject.scene);
+    }
+
+    static void Sfondo(Transform padre)
+    {
+        var sfondo = Segno("Sfondo", padre, Vector2.zero).gameObject;
+        var disegno = sfondo.AddComponent<SpriteRenderer>();
+        disegno.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Giardini_Sfondo.png");
+        disegno.sortingOrder = -100;
+        sfondo.AddComponent<SfondoLontano>();
+
+        // Sopra lo sfondo il cielo continua con lo stesso colore della sua prima riga.
+        var telecamera = Camera.main;
+        telecamera.clearFlags = CameraClearFlags.SolidColor;
+        telecamera.backgroundColor = new Color32(0xFE, 0xB1, 0x65, 0xFF);
+        EditorUtility.SetDirty(telecamera);
     }
 
     static void DisegnaTerreno()
@@ -95,18 +104,14 @@ public static class CostruttoreGiardini
 
     static void Cortile(Transform padre)
     {
-        Spuntoni(padre, 38, 41, -2);
+        Rovi(padre, 38, 41, -2, "RoviCorti");
         Guardia("Guardia", padre, 47f);
-        Spuntoni(padre, 59, 65, -2);
+        Rovi(padre, 59, 65, -2, "Rovi");
 
-        // Fontana: solo sfondo.
-        var fontana = Figlio("Fontana", padre);
-        Blocco("Vasca", fontana, new Rect(69f, 0f, 6f, 1f), PietraScura, -2);
-        Blocco("Colonna", fontana, new Rect(71.5f, 1f, 1f, 2.5f), PietraScura, -2);
-        Blocco("Getto", fontana, new Rect(71.75f, 3.5f, 0.5f, 1f), Acqua, -2);
+        Disegno("Fontana", "Fontana", padre, new Vector2(72f, -0.0625f), -7);    // solo sfondo
         Guardia("Guardia", padre, 71f);
 
-        var capriola = Blocco("OggettoCapriola", padre, new Rect(78.5f, 2.75f, 1f, 1f), Oro, 1);
+        var capriola = Disegno("OggettoCapriola", "Medaglione", padre, new Vector2(79f, 3.25f), 1);
         Imposta(capriola.AddComponent<OggettoAbilita>(), ("abilita", (int)Abilita.Capriola));
     }
 
@@ -117,28 +122,78 @@ public static class CostruttoreGiardini
         Guardia("Guardia", padre, 105f);
         // Troppo alta per scavalcarla; sta davanti al cavaliere come il soffitto del primo passaggio.
         SiepeSolida(padre, new Rect(ArcoInizio, 2f, ArcoFine - ArcoInizio, 5f), 5);
+        Disegno("Tronco", "Tronco", padre, new Vector2(ArcoInizio + 0.4f, -Affondo), -3);
+        Disegno("Tronco", "Tronco", padre, new Vector2(ArcoFine - 0.4f, -Affondo), -3);
     }
 
     // Ostacolo vero: blocca come il terreno.
     static void SiepeSolida(Transform padre, Rect area, int ordine)
     {
-        var siepe = Blocco("Siepe", padre, area, Siepe, ordine);
+        var siepe = Segno("Siepe", padre, area.center).gameObject;
         siepe.layer = LivelloTerreno;
         siepe.AddComponent<BoxCollider2D>().size = area.size;
+        // Le foglie sporgono di un pixel per lato.
+        Disegno("Disegno", area.height > 2f ? "SiepeAlta" : "Siepe", siepe.transform,
+            new Vector2(area.center.x, area.yMin - 0.0625f), ordine);
+    }
+
+    // Fossa di rovi: ferisce come gli spuntoni. I rami sono più larghi della fossa e finiscono dietro la terra.
+    static void Rovi(Transform padre, int x0, int x1, int fondo, string immagine)
+    {
+        TerraScura(padre, new Rect(x0, fondo, x1 - x0, -fondo));
+        var rovi = Disegno("Rovi", immagine, padre, new Vector2((x0 + x1) * 0.5f, fondo - 0.75f), -2);
+        var scatola = rovi.AddComponent<BoxCollider2D>();
+        scatola.isTrigger = true;
+        scatola.offset = new Vector2(0f, 1.05f);
+        scatola.size = new Vector2(x1 - x0 - 0.4f, 0.6f);
+        rovi.AddComponent<FerisceAlContatto>();
+    }
+
+    // Parete in fondo alle fosse: senza, si vedrebbe il giardino lontano.
+    static void TerraScura(Transform padre, Rect area) => Piastrella("TerraScura", "TerraScura", padre, area.center, area.size, -5);
+
+    // Solo da guardare, sempre dietro ai personaggi.
+    static void Decorazioni(Transform padre)
+    {
+        void Metti(string immagine, int ordine, params float[] posti)
+        {
+            foreach (float x in posti)
+                Disegno(immagine, immagine, padre, new Vector2(x, -Affondo), ordine);
+        }
+
+        Metti("Albero", -20, 26f, 83.5f, 109f, 136f);
+        Metti("Ciliegio", -20, 5f, 45f, 98f, 128f);
+        Metti("Lampione", -11, -5f, 52.5f, 92f, 124f);
+        Metti("Panchina", -10, 32f, 101f);
+        Metti("Vaso", -10, 120f, 147f);
+        Metti("Rose", -10, 42.5f, 139f);
+        Metti("RoseRosa", -9, 24f, 112f);
+        Metti("Papaveri", -9, 1.5f, 95f, 153f);
+        Metti("Margherite", -9, 18f, 50f, 122f);
+        Metti("Lavanda", -9, 34.5f, 82f, 126f, 131f);
+        Metti("Tulipani", -9, 84.5f, 141f);
+        Metti("Gialli", -9, -9f, 104f);
+        Metti("Felce", -9, -12.5f, 67f);
+        Metti("Erba", -8, 7.5f, 28.5f, 57.5f, 90.5f, 116f, 133f, 145f);
+        Disegno("RoseRosa", "RoseRosa", padre, new Vector2(14f, 2f - Affondo), -9);
     }
 
     static void Ponte(Transform padre)
     {
         var guardiano = Guardia("GuardiaScudo", padre, 142f).GetComponent<GuardiaScudo>();
 
-        Blocco("Acqua", padre, new Rect(FossatoInizio + 2, FossatoFondo, FossatoFine - FossatoInizio - 2, 1.5f), Acqua, 3);
+        // Un quarto di unità in più: il bordo del muro del castello è in parte trasparente.
+        TerraScura(padre, new Rect(FossatoInizio, FossatoFondo, FossatoFine - FossatoInizio + 0.25f, -FossatoFondo));
+        const float larghezzaAcqua = FossatoFine - FossatoInizio - 2;
+        Piastrella("Acqua", "Acqua", padre, new Vector2(FossatoFine - larghezzaAcqua * 0.5f, FossatoFondo),
+            new Vector2(larghezzaAcqua, 1.5f), 3);
 
         // Cerniera sul bordo del castello; il ponte abbassato va verso sinistra.
         const float lunghezza = FossatoFine - FossatoInizio, spessore = 0.5f;
         var cerniera = Figlio("PonteLevatoio", padre);
         cerniera.position = new Vector3(FossatoFine, 0f);
         cerniera.gameObject.layer = LivelloTerreno;
-        Blocco("Assi", cerniera, new Rect(FossatoInizio, -spessore, lunghezza, spessore), Legno, 2);
+        Disegno("Assi", "Ponte", cerniera, new Vector2(FossatoFine - lunghezza * 0.5f, -spessore), 2);
         var piano = cerniera.gameObject.AddComponent<BoxCollider2D>();
         piano.offset = new Vector2(-lunghezza, -spessore) * 0.5f;
         piano.size = new Vector2(lunghezza, spessore);
@@ -156,9 +211,9 @@ public static class CostruttoreGiardini
         cerniera.rotation = Quaternion.Euler(0f, 0f, -90f);
 
         var leva = Segno("Leva", padre, new Vector2(150f, 0f));
-        Blocco("Base", leva, new Rect(149.5f, 0f, 1f, 0.4f), Pietra, 0);
-        var manico = Segno("Manico", leva, new Vector2(150f, 0.3f));
-        Blocco("Asta", manico, new Rect(149.875f, 0.3f, 0.25f, 1.6f), Oro, -1);
+        Disegno("Base", "LevaBase", leva, new Vector2(150f, -0.0625f), -2);
+        // Si inclina attorno al fondo dell'asta, nascosto dietro la base.
+        var manico = Disegno("Manico", "LevaManico", leva, new Vector2(150f, 0.25f), -3).transform;
         manico.localRotation = Quaternion.Euler(0f, 0f, 35f);
         var bersaglio = leva.gameObject.AddComponent<BoxCollider2D>();
         bersaglio.isTrigger = true;
@@ -180,17 +235,21 @@ public static class CostruttoreGiardini
                 davanti.SetTile(new Vector3Int(x, y, 0), terreno.GetTile(new Vector3Int(x, y, 0)));
     }
 
-    // Rettangolo colorato in coordinate mondo; l'oggetto sta al centro.
-    static GameObject Blocco(string nome, Transform padre, Rect area, Color colore, int ordine)
+    // Sprite Giardini_<immagine>: appoggiato in basso al centro, tranne medaglione e terra scura che sono centrati.
+    static GameObject Disegno(string nome, string immagine, Transform padre, Vector2 posizione, int ordine)
     {
-        var oggetto = Segno(nome, padre, area.center).gameObject;
+        var oggetto = Segno(nome, padre, posizione).gameObject;
         var disegno = oggetto.AddComponent<SpriteRenderer>();
-        disegno.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Segnaposto);
-        disegno.drawMode = SpriteDrawMode.Tiled;
-        disegno.size = area.size;
-        disegno.color = colore;
+        disegno.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Giardini_" + immagine + ".png");
         disegno.sortingOrder = ordine;
         return oggetto;
+    }
+
+    static void Piastrella(string nome, string immagine, Transform padre, Vector2 posizione, Vector2 misura, int ordine)
+    {
+        var disegno = Disegno(nome, immagine, padre, posizione, ordine).GetComponent<SpriteRenderer>();
+        disegno.drawMode = SpriteDrawMode.Tiled;
+        disegno.size = misura;
     }
 
     static Transform Segno(string nome, Transform padre, Vector2 posizione)
@@ -212,32 +271,5 @@ public static class CostruttoreGiardini
                 campo.enumValueIndex = (int)valore;
         }
         dati.ApplyModifiedPropertiesWithoutUndo();
-    }
-
-    // Quadratino chiaro col bordo più scuro, da colorare: sparirà con la grafica vera.
-    static void CreaSegnaposto()
-    {
-        if (File.Exists(Segnaposto))
-            return;
-        const int lato = 16;
-        var immagine = new Texture2D(lato, lato, TextureFormat.RGBA32, false);
-        for (int x = 0; x < lato; x++)
-            for (int y = 0; y < lato; y++)
-                immagine.SetPixel(x, y, x == 0 || y == 0 ? new Color(0.75f, 0.75f, 0.75f) : Color.white);
-        File.WriteAllBytes(Segnaposto, immagine.EncodeToPNG());
-        Object.DestroyImmediate(immagine);
-        AssetDatabase.ImportAsset(Segnaposto);
-
-        var importatore = (TextureImporter)AssetImporter.GetAtPath(Segnaposto);
-        importatore.textureType = TextureImporterType.Sprite;
-        importatore.spritePixelsPerUnit = lato;
-        importatore.filterMode = FilterMode.Point;
-        importatore.textureCompression = TextureImporterCompression.Uncompressed;
-        var impostazioni = new TextureImporterSettings();
-        importatore.ReadTextureSettings(impostazioni);
-        impostazioni.spriteMode = (int)SpriteImportMode.Single;
-        impostazioni.spriteMeshType = SpriteMeshType.FullRect;
-        importatore.SetTextureSettings(impostazioni);
-        importatore.SaveAndReimport();
     }
 }

@@ -29,3 +29,11 @@ Tra le quattro varianti disegnate: la 2 mi piace (elmo chiuso e scudo d'acciaio)
 ## 2026-12-25: il nemico con lo scudo e il doppio salto
 
 Il nemico con lo scudo comparirà prima che il player abbia il doppio salto, quindi va bene se all'inizio lo blocca alzando lo scudo quando salta. Successivamente sarà più facile affrontarlo e si potrà superare col doppio salto.
+
+## 2026-12-26: rovi al posto degli spuntoni
+
+Nei giardini gli spuntoni devono diventare dei rovi: è più naturale.
+
+## 2026-12-26: fontana, leva e medaglione
+
+Il medaglione va bene. La fontana va rifatta, sembra che voli. Anche la leva va rifatta, più semplice.
