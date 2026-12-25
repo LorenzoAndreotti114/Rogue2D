@@ -21,10 +21,7 @@ Domande ancora aperte.
 
 ### Gameplay
 - [ ] Qual è il genere preciso (roguelike, roguelite, altro)?
-- [ ] Visuale dall'alto, laterale o isometrica?
-- [ ] Combattimento in tempo reale o a turni?
-- [ ] Cosa succede quando si muore? Cosa si conserva?
-- [ ] I livelli sono generati casualmente o fatti a mano?
+- [ ] Quando si muore, cosa si conserva?
 
 ### Arte e audio
 - [ ] Quale stile grafico?
@@ -40,6 +37,7 @@ Proposte concrete in attesa di un sì o di un no.
 
 | Data | Area | Proposta | Di chi | Note |
 |---|---|---|---|---|
+| 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude |  |
 
 ## 3. Decise
 
@@ -47,6 +45,27 @@ Scelte confermate dall'utente.
 
 | Data | Area | Decisione | Motivo |
 |---|---|---|---|
+| 2026-12-25 | Progetto | Prima si fa una piccola demo: una zona, qualche nemico, delle abilità e un boss | Iniziare in piccolo |
+| 2026-12-25 | Gameplay | Gli elementi rogue si discutono più avanti, magari dopo la demo |  |
+| 2026-12-25 | Gameplay | Abilità: scatto, doppio salto, salto a muro |  |
+| 2026-12-25 | Personaggi | Protagonista: un cavaliere in armatura con spada | Personaggio semplice |
+| 2026-12-25 | Storia | Demo: un cavaliere entra in un castello per salvare una principessa | Classico e semplice, per testare |
+| 2026-12-25 | Personaggi | Demo: il nemico da sconfiggere è il re cavaliere malvagio | Classico e semplice, per testare |
+| 2026-12-25 | Mondo | Demo: una zona divisa in 3 micro aree, nell'ordine giardini, castello, torre |  |
+| 2026-12-25 | Gameplay | Demo, giardini: guardia che cammina avanti e indietro; si ottiene lo scatto, che fa superare il fossato ed entrare nel castello | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Demo, castello: guardia con scudo, da aggirare con lo scatto; si ottiene il salto a muro, che fa risalire il pozzo verso la torre | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Demo, torre: gargoyle volante; si ottiene il doppio salto, che fa raggiungere la cima e il re | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Una specie di metroidvania molto semplice | Idea dell'utente |
+| 2026-12-25 | Gameplay | Visuale laterale, combattimento in tempo reale | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Arte | Pixel art | Idea dell'utente |
+| 2026-12-25 | Gameplay | Mappa fissa fatta a mano, non casuale | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Alla morte si ricomincia dall'inizio della micro area | Idea dell'utente |
+| 2026-12-25 | Gameplay | C'è un teletrasporto | Idea dell'utente: rende più facile tornare a cercare i segreti |
+| 2026-12-25 | Arte | Demo, atmosfere: giardini al tramonto, castello con torce, torre di notte col vento | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Demo: 2-3 segreti nei giardini e nel castello, raggiungibili con le abilità successive, e una scorciatoia dalla torre ai giardini | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Demo: in ogni segreto un piccolo combattimento per guadagnare un cuore di vita in più | Idea dell'utente |
+| 2026-12-25 | Gameplay | Demo, re cavaliere in due fasi: prima fendenti lenti e carica; a metà vita anche salti e un'onda a terra da evitare col doppio salto | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Demo: circa 3 stanze per area più quella del boss, 10-15 minuti di gioco (stima a occhio) | Proposta di Claude, approvata dall'utente |
 
 ## Scartate
 
