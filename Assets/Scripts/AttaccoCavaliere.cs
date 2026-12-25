@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 /// Combo di spada a tre colpi (due fendenti e un affondo) con l'azione Player/Attack.
 /// I tempi sono scritti nelle clip, con gli eventi EventoColpo, EventoRecupero ed EventoFine.
 /// </summary>
-[RequireComponent(typeof(Animator), typeof(MovimentoCavaliere))]
+[RequireComponent(typeof(Animator), typeof(MovimentoCavaliere), typeof(SaltoCavaliere))]
 public class AttaccoCavaliere : MonoBehaviour
 {
     [Serializable]
@@ -47,6 +47,7 @@ public class AttaccoCavaliere : MonoBehaviour
 
     Animator animator;
     MovimentoCavaliere movimento;
+    SaltoCavaliere salto;
     InputAction attacca;
 
     int corrente = -1;      // colpo in corso, -1 se non attacca
@@ -60,6 +61,7 @@ public class AttaccoCavaliere : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         movimento = GetComponent<MovimentoCavaliere>();
+        salto = GetComponent<SaltoCavaliere>();
         attacca = InputSystem.actions.FindAction("Player/Attack", throwIfNotFound: true);
     }
 
@@ -85,14 +87,17 @@ public class AttaccoCavaliere : MonoBehaviour
 
         if (corrente < 0)
         {
-            if (prenotato)
+            // Per ora si attacca solo da terra.
+            if (salto.InCorso)
+                prenotato = false;
+            else if (prenotato)
                 Inizia(Time.time <= scadenzaCombo ? prossimo : 0);
         }
         else if (inRecupero)
         {
             if (prenotato)
                 Inizia(prossimo);
-            else if (movimento.Direzione != 0f)
+            else if (movimento.Direzione != 0f || salto.Richiesto)
                 Termina();
         }
     }

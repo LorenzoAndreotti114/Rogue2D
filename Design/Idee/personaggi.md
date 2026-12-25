@@ -29,3 +29,7 @@ Idle: mi piace il mantello mosso, ma calmo e con un movimento fluido, e con il r
 
 La camminata deve essere tipo una corsetta: non voglio il personaggio troppo lento.
 Tra le tre versioni provate ho scelto la 2, quella con il mantello al vento.
+
+## 2026-12-25: salto
+
+Tra le tre versioni provate la 1 (ginocchio alzato) mi piace molto. Inserirla su Unity per un test.

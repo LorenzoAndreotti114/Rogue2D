@@ -51,6 +51,9 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Gameplay | Attacco: serie di 3 colpi di spada, due swing e un affondo, con schizzi di sangue | Richiesta dell'utente |
 | 2026-12-25 | Gameplay | Si attacca con J sulla tastiera | Richiesta dell'utente |
 | 2026-12-25 | Gameplay | Durante il colpo il cavaliere è fermo e fa un piccolo passo avanti | Proposta di Claude, approvata dall'utente per la prova |
+| 2026-12-25 | Gameplay | Si salta con la barra spaziatrice | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Salto alto 3 unità (48 pixel), circa 0,7 secondi in aria, altezza fissa; in aria ci si può spostare e girare | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Si attacca solo da terra, non durante il salto | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Personaggi | Animazioni dei tre colpi: `Assets/Sprites/Cavaliere_Attacco1/2/3_Destra.png` e `_Sinistra.png`, fotogrammi da 96x96. Fendente dall'alto, fendente dal basso, affondo; circa 0,7 secondi l'uno | Approvate dall'utente, che le ha volute più lente della prima versione (0,5 secondi) |
 | 2026-12-25 | Arte | Sangue a particelle in Unity, quadratini da 1 a 3 pixel che seguono la direzione del colpo e restano a terra 4-7 secondi | Proposta di Claude, approvata dall'utente per la prova |
 | 2026-12-25 | Gameplay | Abilità: scatto, doppio salto, salto a muro |  |
@@ -59,6 +62,7 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Personaggi | Animazioni del cavaliere: idle, camminata, attacco e salto, fatte con Pixellab una alla volta, verso destra e verso sinistra | Idea dell'utente |
 | 2026-12-25 | Personaggi | Idle del cavaliere: `Assets/Sprites/Cavaliere_Idle_Destra.png` e `Cavaliere_Idle_Sinistra.png`, 11 fotogrammi da 64x64, ciclo di circa 1,65 secondi, mantello calmo e respiro | Approvata dall'utente |
 | 2026-12-25 | Personaggi | Camminata del cavaliere: è una corsetta, `Assets/Sprites/Cavaliere_Corsetta_Destra.png` e `Cavaliere_Corsetta_Sinistra.png`, 11 fotogrammi da 64x64, ciclo di 0,66 secondi, mantello al vento | Scelta dell'utente: non vuole il personaggio troppo lento |
+| 2026-12-25 | Personaggi | Salto del cavaliere: versione 1, col ginocchio alzato, `Assets/Sprites/Cavaliere_Salto_Destra.png` e `Cavaliere_Salto_Sinistra.png`, 18 fotogrammi da 64x64 (2 di stacco, 11 in aria, 5 di atterraggio); in aria il fotogramma segue la velocità verticale | Scelta dell'utente tra tre versioni |
 | 2026-12-25 | Arte | La A2 è il riferimento di stile per tutto il resto della grafica | Scelta dell'utente |
 | 2026-12-25 | Storia | Demo: un cavaliere entra in un castello per salvare una principessa | Classico e semplice, per testare |
 | 2026-12-25 | Personaggi | Demo: il nemico da sconfiggere è il re cavaliere malvagio | Classico e semplice, per testare |
