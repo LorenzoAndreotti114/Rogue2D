@@ -52,6 +52,7 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Personaggi | Aspetto del protagonista: versione A2 della prova in Pixellab, `Riferimenti/cavaliere_A2.png` (armatura d'acciaio, elmo chiuso, mantello rosso), così com'è, alta 38 pixel | Scelta dell'utente; il mantello è il segno distintivo |
 | 2026-12-25 | Personaggi | Animazioni del cavaliere: idle, camminata, attacco e salto, fatte con Pixellab una alla volta, verso destra e verso sinistra | Idea dell'utente |
 | 2026-12-25 | Personaggi | Idle del cavaliere: `Assets/Sprites/Cavaliere_Idle_Destra.png` e `Cavaliere_Idle_Sinistra.png`, 11 fotogrammi da 64x64, ciclo di circa 1,65 secondi, mantello calmo e respiro | Approvata dall'utente |
+| 2026-12-25 | Personaggi | Camminata del cavaliere: è una corsetta, `Assets/Sprites/Cavaliere_Corsetta_Destra.png` e `Cavaliere_Corsetta_Sinistra.png`, 11 fotogrammi da 64x64, ciclo di 0,66 secondi, mantello al vento | Scelta dell'utente: non vuole il personaggio troppo lento |
 | 2026-12-25 | Arte | La A2 è il riferimento di stile per tutto il resto della grafica | Scelta dell'utente |
 | 2026-12-25 | Storia | Demo: un cavaliere entra in un castello per salvare una principessa | Classico e semplice, per testare |
 | 2026-12-25 | Personaggi | Demo: il nemico da sconfiggere è il re cavaliere malvagio | Classico e semplice, per testare |

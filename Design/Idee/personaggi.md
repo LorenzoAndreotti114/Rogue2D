@@ -24,3 +24,8 @@ Provate anche versioni più dritte, più basse e più massicce: non mi piacciono
 
 Generare con Pixellab le animazioni di idle, camminata, attacco e salto, una alla volta, anche per quando il cavaliere è girato a sinistra e non solo a destra.
 Idle: mi piace il mantello mosso, ma calmo e con un movimento fluido, e con il respiro. La versione finale è perfetta.
+
+## 2026-12-25: camminata come una corsetta
+
+La camminata deve essere tipo una corsetta: non voglio il personaggio troppo lento.
+Tra le tre versioni provate ho scelto la 2, quella con il mantello al vento.
