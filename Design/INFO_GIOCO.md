@@ -42,7 +42,6 @@ Proposte concrete in attesa di un sì o di un no.
 | 2026-12-25 | Gameplay | Nemico con lo scudo: para tutti i colpi frontali e si gira lentamente; dopo la capriola si ha circa un secondo per colpirlo alle spalle | Proposta di Claude |  |
 | 2026-12-25 | Gameplay | Nemico con lo scudo: se si prova a saltarlo alza lo scudo e respinge indietro il cavaliere, anche col doppio salto | Proposta di Claude |  |
 | 2026-12-25 | Gameplay | La leva sta dietro il nemico e resta bloccata finché non è sconfitto | Proposta di Claude |  |
-| 2026-12-25 | Gameplay | Morte: resta a terra 1 secondo, poi ricomincia dal punto di partenza con la vita piena; se muore in aria prima cade a terra e poi parte l'animazione | Proposta di Claude | Già in Unity per la prova. Per ora il punto di partenza è quello della scena di prova, poi sarà l'inizio della micro area |
 
 ## 3. Decise
 
@@ -97,6 +96,7 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Arte | Pixel art | Idea dell'utente |
 | 2026-12-25 | Gameplay | Mappa fissa fatta a mano, non casuale | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Alla morte si ricomincia dall'inizio della micro area | Idea dell'utente |
+| 2026-12-25 | Gameplay | Morte: resta a terra 1 secondo, poi ricomincia dal punto di partenza con la vita piena; se muore in aria prima cade a terra e poi parte l'animazione | Proposta di Claude, approvata dall'utente. Per ora il punto di partenza è quello della scena di prova, poi sarà l'inizio della micro area |
 | 2026-12-25 | Gameplay | C'è un teletrasporto | Idea dell'utente: rende più facile tornare a cercare i segreti |
 | 2026-12-25 | Arte | Demo, atmosfere: giardini al tramonto, castello con torce, torre di notte col vento | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo: 2-3 segreti nei giardini e nel castello, raggiungibili con le abilità successive, e una scorciatoia dalla torre ai giardini | Proposta di Claude, approvata dall'utente |
