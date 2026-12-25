@@ -48,6 +48,11 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Progetto | Prima si fa una piccola demo: una zona, qualche nemico, delle abilità e un boss | Iniziare in piccolo |
 | 2026-12-25 | Gameplay | Gli elementi rogue si discutono più avanti, magari dopo la demo |  |
 | 2026-12-25 | Gameplay | Il cavaliere si muove con WASD | Richiesta dell'utente |
+| 2026-12-25 | Gameplay | Attacco: serie di 3 colpi di spada, due swing e un affondo, con schizzi di sangue | Richiesta dell'utente |
+| 2026-12-25 | Gameplay | Si attacca con J sulla tastiera | Richiesta dell'utente |
+| 2026-12-25 | Gameplay | Durante il colpo il cavaliere è fermo e fa un piccolo passo avanti | Proposta di Claude, approvata dall'utente per la prova |
+| 2026-12-25 | Personaggi | Animazioni dei tre colpi: `Assets/Sprites/Cavaliere_Attacco1/2/3_Destra.png` e `_Sinistra.png`, fotogrammi da 96x96. Fendente dall'alto, fendente dal basso, affondo; circa 0,7 secondi l'uno | Approvate dall'utente, che le ha volute più lente della prima versione (0,5 secondi) |
+| 2026-12-25 | Arte | Sangue a particelle in Unity, quadratini da 1 a 3 pixel che seguono la direzione del colpo e restano a terra 4-7 secondi | Proposta di Claude, approvata dall'utente per la prova |
 | 2026-12-25 | Gameplay | Abilità: scatto, doppio salto, salto a muro |  |
 | 2026-12-25 | Personaggi | Protagonista: un cavaliere in armatura con spada | Personaggio semplice |
 | 2026-12-25 | Personaggi | Aspetto del protagonista: versione A2 della prova in Pixellab, `Riferimenti/cavaliere_A2.png` (armatura d'acciaio, elmo chiuso, mantello rosso), così com'è, alta 38 pixel | Scelta dell'utente; il mantello è il segno distintivo |

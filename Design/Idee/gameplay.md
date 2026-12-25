@@ -28,3 +28,15 @@ Magari per ogni segreto un piccolo combattimento, per potersi guadagnare il cuor
 ## 2026-12-25: movimento con WASD
 
 Impostare WASD per il movimento.
+
+## 2026-12-25: attacco in tre colpi
+
+Una serie di 3 colpi con la spada: i primi due sono degli swing di spada, il terzo è un affondo. Voglio anche degli schizzi di sangue.
+
+## 2026-12-25: scena di prova
+
+Nella scena un pavimento e un manichino di prova molto semplice.
+
+## 2026-12-25: attacco più lento e con J
+
+Gli attacchi devono essere più lenti, ma come animazioni sono perfette. Si attacca con J sulla tastiera. Il resto è perfetto così com'è per fare una prova.
