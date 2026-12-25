@@ -62,3 +62,7 @@ Aggiungere prima su Unity un paio di muri e piattaforme su cui saltare, per pote
 Dopo la prova: con i comandi va bene. L'animazione non mi piace, va rifatta: cambia troppo il personaggio.
 
 Della seconda versione: il piede è staccato dal muro, non mi piace. La terza, col piede appoggiato, va inserita in Unity.
+
+Della terza, dopo averla vista (2026-12-25): non mi piace la scivolata a muro, il piede è troppo grande e sembra deformato, rifacciamola.
+
+Della quarta, col piede piccolo e il ginocchio piegato: va benone, sostituirla in Unity.

@@ -75,7 +75,7 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Gameplay | Salto a muro: attaccandosi si ricaricano il doppio salto e il fendente in salto; da appesi non si attacca | Proposta di Claude, approvata dall'utente dopo la prova |
 | 2026-12-25 | Personaggi | Il doppio salto usa la stessa animazione del salto, senza animazioni nuove | Scelta dell'utente dopo la prova |
 | 2026-12-25 | Personaggi | Animazione della capriola: tuffo corto un po' alla Dark Souls, `Assets/Sprites/Cavaliere_Capriola_Destra.png` e `_Sinistra.png`, 15 fotogrammi da 96x96; la sinistra è la destra specchiata | Scelta dell'utente |
-| 2026-12-25 | Personaggi | Animazione sul muro: `Assets/Sprites/Cavaliere_Muro_Destra.png` e `_Sinistra.png`, 9 fotogrammi da 64x64; corpo del salto con mano e stivale appoggiati al muro, mantello che si solleva mentre scivola. Lo stacco dal muro usa l'animazione del salto | Scelta dell'utente alla terza versione |
+| 2026-12-25 | Personaggi | Animazione sul muro: `Assets/Sprites/Cavaliere_Muro_Destra.png` e `_Sinistra.png`, 9 fotogrammi da 64x64; corpo del salto con la mano al muro, ginocchio davanti piegato e stivale piccolo con la suola contro il muro, gamba dietro come nel salto, mantello che si solleva mentre scivola. Lo stacco dal muro usa l'animazione del salto | Scelta dell'utente alla quarta versione |
 | 2026-12-25 | Personaggi | Protagonista: un cavaliere in armatura con spada | Personaggio semplice |
 | 2026-12-25 | Personaggi | Aspetto del protagonista: versione A2 della prova in Pixellab, `Riferimenti/cavaliere_A2.png` (armatura d'acciaio, elmo chiuso, mantello rosso), così com'è, alta 38 pixel | Scelta dell'utente; il mantello è il segno distintivo |
 | 2026-12-25 | Personaggi | Animazioni del cavaliere: idle, camminata, attacco e salto, fatte con Pixellab una alla volta, verso destra e verso sinistra | Idea dell'utente |
@@ -111,3 +111,4 @@ Per non riproporle.
 | 2026-12-25 | Gameplay | Capriola (o scatto) in aria | L'utente non vuole che si possa usare in aria |
 | 2026-12-25 | Personaggi | Animazione apposta per il doppio salto (colpo di mantello con sbuffo sotto i piedi) | All'utente piace con l'animazione del salto |
 | 2026-12-25 | Personaggi | Prima versione dell'animazione sul muro (posa ridisegnata da Pixellab, braccio alzato) | All'utente non piace: cambia troppo il personaggio |
+| 2026-12-25 | Personaggi | Terza versione dell'animazione sul muro (gamba davanti tesa verso il muro) | All'utente non piace: il piede è troppo grande e sembra deformato |
