@@ -47,6 +47,7 @@ Scelte confermate dall'utente.
 |---|---|---|---|
 | 2026-12-25 | Progetto | Prima si fa una piccola demo: una zona, qualche nemico, delle abilità e un boss | Iniziare in piccolo |
 | 2026-12-25 | Gameplay | Gli elementi rogue si discutono più avanti, magari dopo la demo |  |
+| 2026-12-25 | Gameplay | Il cavaliere si muove con WASD | Richiesta dell'utente |
 | 2026-12-25 | Gameplay | Abilità: scatto, doppio salto, salto a muro |  |
 | 2026-12-25 | Personaggi | Protagonista: un cavaliere in armatura con spada | Personaggio semplice |
 | 2026-12-25 | Personaggi | Aspetto del protagonista: versione A2 della prova in Pixellab, `Riferimenti/cavaliere_A2.png` (armatura d'acciaio, elmo chiuso, mantello rosso), così com'è, alta 38 pixel | Scelta dell'utente; il mantello è il segno distintivo |

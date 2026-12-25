@@ -24,3 +24,7 @@ Quando si muore si ricomincia dall'inizio delle micro aree. Implementare anche u
 ## 2026-12-25: combattimento nei segreti
 
 Magari per ogni segreto un piccolo combattimento, per potersi guadagnare il cuore in più.
+
+## 2026-12-25: movimento con WASD
+
+Impostare WASD per il movimento.
