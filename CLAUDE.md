@@ -21,3 +21,5 @@ Lo stato delle scelte sul gioco è qui, leggilo prima di lavorare:
 - Una scelta passa in "Decise" solo quando l'utente la conferma in modo esplicito.
 - Implementa ciò che è in "Decise". Se serve qualcosa di non deciso, chiedi prima.
 - Se una nuova idea contraddice una scelta decisa, segnalalo invece di sovrascriverla.
+- Dopo ogni generazione (Pixellab o simili) fai vedere il risultato all'utente, le animazioni in movimento, e chiedi l'ok. Si inserisce in Unity solo dopo il suo sì, anche quando è la correzione di una versione già vista.
+- Dopo ogni generazione scrivi sempre quanti token (generazioni Pixellab) sono stati usati e quanti ne restano, letti dal saldo.

@@ -40,3 +40,11 @@ Nella scena un pavimento e un manichino di prova molto semplice.
 ## 2026-12-25: attacco più lento e con J
 
 Gli attacchi devono essere più lenti, ma come animazioni sono perfette. Si attacca con J sulla tastiera. Il resto è perfetto così com'è per fare una prova.
+
+## 2026-12-25: attacco in salto
+
+Un attacco in salto: non deve essere una combo, basta un singolo slash della spada, creando tipo una mezzaluna come area colpita.
+
+## 2026-12-25: attacco in salto più dinamico e veloce
+
+L'area colpita va bene, ma l'animazione non mi piace: voglio un movimento più dinamico. In aria attacca troppo lentamente: velocizzare leggermente l'attacco in aria.

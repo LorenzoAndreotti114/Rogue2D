@@ -23,6 +23,9 @@ public class MovimentoCavaliere : MonoBehaviour
     /// <summary>Se è vero il cavaliere non cammina e non si gira (per esempio durante un attacco).</summary>
     public bool Bloccato { get; set; }
 
+    /// <summary>Se è vero il cavaliere cammina ma non si gira (per esempio durante il fendente in salto).</summary>
+    public bool VersoBloccato { get; set; }
+
     /// <summary>Lato chiesto dall'input in questo momento: -1, 0 oppure 1.</summary>
     public float Direzione
     {
@@ -52,7 +55,7 @@ public class MovimentoCavaliere : MonoBehaviour
 
         animator.SetBool(InCorsa, direzione != 0f);
         // Da fermo resta girato dall'ultimo lato.
-        if (direzione != 0f)
+        if (direzione != 0f && !VersoBloccato)
             Gira(direzione < 0f);
     }
 

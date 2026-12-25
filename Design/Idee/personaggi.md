@@ -33,3 +33,15 @@ Tra le tre versioni provate ho scelto la 2, quella con il mantello al vento.
 ## 2026-12-25: salto
 
 Tra le tre versioni provate la 1 (ginocchio alzato) mi piace molto. Inserirla su Unity per un test.
+
+## 2026-12-25: animazione dell'attacco in salto
+
+Tra le tre versioni provate (dal basso, giravolta, capriola) fare la 1, ma con la spada che va dall'alto verso il basso.
+
+## 2026-12-25: spada dell'attacco in salto
+
+L'ultima versione dell'attacco in salto andava bene, ma la spada non va bene per come si muove: sembra che cada verso il basso.
+
+Dopo la correzione della sola spada: la spada non mi piace ancora, rigenerarla da capo.
+
+Tra le due versioni rigenerate ho scelto la 1. Inserirla in Unity senza cambiare l'area colpita.

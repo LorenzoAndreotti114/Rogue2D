@@ -137,9 +137,9 @@ public class SaltoCavaliere : MonoBehaviour
         float fase = 0.5f - 0.5f * velocitaVerticale / VelocitaIniziale;
         animator.SetFloat(ParametroFase, Mathf.Clamp(fase, 0f, 0.999f));
 
-        // Se si cade durante un attacco, si lascia finire il colpo.
+        // Se si cade durante un attacco o si colpisce in salto, si lascia finire il colpo.
         int stato = movimento.VersoSinistra ? AriaSinistra : AriaDestra;
-        if (!movimento.Bloccato && animator.GetCurrentAnimatorStateInfo(0).shortNameHash != stato)
+        if (!movimento.Bloccato && !movimento.VersoBloccato && animator.GetCurrentAnimatorStateInfo(0).shortNameHash != stato)
             animator.Play(stato, 0, 0f);
     }
 

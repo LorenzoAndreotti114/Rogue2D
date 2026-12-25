@@ -38,6 +38,7 @@ Proposte concrete in attesa di un sì o di un no.
 | Data | Area | Proposta | Di chi | Note |
 |---|---|---|---|---|
 | 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude |  |
+| 2026-12-25 | Gameplay | Attacco in salto: sempre con J, uno per salto; ci si sposta ma non ci si gira durante il colpo; se si atterra prima che la lama sia uscita parte il primo colpo da terra | Proposta di Claude | Già nel gioco per la prova |
 
 ## 3. Decise
 
@@ -53,7 +54,8 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Gameplay | Durante il colpo il cavaliere è fermo e fa un piccolo passo avanti | Proposta di Claude, approvata dall'utente per la prova |
 | 2026-12-25 | Gameplay | Si salta con la barra spaziatrice | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Salto alto 3 unità (48 pixel), circa 0,7 secondi in aria, altezza fissa; in aria ci si può spostare e girare | Proposta di Claude, approvata dall'utente |
-| 2026-12-25 | Gameplay | Si attacca solo da terra, non durante il salto | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Attacco in salto: un solo fendente di spada, non una combo, con area colpita a mezzaluna | Richiesta dell'utente; sostituisce la scelta precedente "si attacca solo da terra". Area colpita approvata dall'utente dopo la prova |
+| 2026-12-25 | Personaggi | Animazione dell'attacco in salto: `Assets/Sprites/Cavaliere_AttaccoSalto_Destra.png` e `_Sinistra.png`, 8 fotogrammi da 96x96, circa 0,36 secondi; spada caricata dietro la testa, giro completo davanti, lama che finisce bassa dietro | Versione 1 della quinta prova, scelta dall'utente. L'area colpita resta quella già approvata: non segue più di preciso la scia disegnata |
 | 2026-12-25 | Personaggi | Animazioni dei tre colpi: `Assets/Sprites/Cavaliere_Attacco1/2/3_Destra.png` e `_Sinistra.png`, fotogrammi da 96x96. Fendente dall'alto, fendente dal basso, affondo; circa 0,7 secondi l'uno | Approvate dall'utente, che le ha volute più lente della prima versione (0,5 secondi) |
 | 2026-12-25 | Arte | Sangue a particelle in Unity, quadratini da 1 a 3 pixel che seguono la direzione del colpo e restano a terra 4-7 secondi | Proposta di Claude, approvata dall'utente per la prova |
 | 2026-12-25 | Gameplay | Abilità: scatto, doppio salto, salto a muro |  |
