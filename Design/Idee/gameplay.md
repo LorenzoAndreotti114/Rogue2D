@@ -48,3 +48,9 @@ Un attacco in salto: non deve essere una combo, basta un singolo slash della spa
 ## 2026-12-25: attacco in salto più dinamico e veloce
 
 L'area colpita va bene, ma l'animazione non mi piace: voglio un movimento più dinamico. In aria attacca troppo lentamente: velocizzare leggermente l'attacco in aria.
+
+## 2026-12-25: niente dash in aria, ora il doppio salto
+
+Non voglio si possa usare il dash in aria: ci inventeremo qualcos'altro per superare il ponte (vedi `nemici-e-oggetti.md`). Per ora concentriamoci sul doppio salto.
+
+Dopo la prova: mi piace così, non fare altre animazioni.

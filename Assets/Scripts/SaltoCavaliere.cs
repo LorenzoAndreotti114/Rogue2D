@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Salto con l'azione Player/Jump, gravità e atterraggio sul livello Terreno.
+/// Salto e doppio salto con l'azione Player/Jump, gravità e atterraggio sul livello Terreno.
 /// In aria il fotogramma dipende dalla velocità verticale, così l'animazione segue salti e cadute di ogni durata.
 /// </summary>
 [RequireComponent(typeof(Animator), typeof(MovimentoCavaliere))]
@@ -17,6 +17,9 @@ public class SaltoCavaliere : MonoBehaviour
 
     [SerializeField, Min(0.1f), Tooltip("Durata del salto in aria su terreno piano (secondi).")]
     float durata = 0.72f;
+
+    [SerializeField, Min(0.1f), Tooltip("Altezza del secondo salto, da dove si preme il tasto in aria (unità).")]
+    float altezzaDoppio = 2.5f;
 
     [SerializeField, Min(0f), Tooltip("Piegamento sulle gambe prima di staccarsi da terra (secondi).")]
     float stacco = 0.05f;
@@ -45,6 +48,7 @@ public class SaltoCavaliere : MonoBehaviour
     float scadenzaTasto = float.NegativeInfinity;
     float fineStacco;
     bool inStacco;
+    bool doppioUsato;       // un solo doppio salto finché non si tocca terra
 
     public bool ATerra { get; private set; } = true;
 
@@ -56,6 +60,7 @@ public class SaltoCavaliere : MonoBehaviour
 
     float Gravita => 8f * altezza / (durata * durata);
     float VelocitaIniziale => 4f * altezza / durata;
+    float VelocitaDoppio => Mathf.Sqrt(2f * Gravita * altezzaDoppio);
 
     void Awake()
     {
@@ -69,6 +74,7 @@ public class SaltoCavaliere : MonoBehaviour
     void OnDisable()
     {
         inStacco = false;
+        doppioUsato = false;
         ATerra = true;
         velocitaVerticale = 0f;
         scadenzaTasto = float.NegativeInfinity;
@@ -103,6 +109,8 @@ public class SaltoCavaliere : MonoBehaviour
                 inStacco = false;
                 ATerra = false;
                 velocitaVerticale = VelocitaIniziale;
+                // Una seconda pressione durante il piegamento non deve sprecare il doppio salto.
+                scadenzaTasto = float.NegativeInfinity;
             }
         }
         // Durante un attacco si aspetta che AttaccoCavaliere liberi il movimento.
@@ -117,6 +125,10 @@ public class SaltoCavaliere : MonoBehaviour
 
     void AggiornaInAria()
     {
+        // Se si cade durante un attacco da terra si aspetta la fine del colpo; il fendente in salto invece non lo impedisce.
+        if (Richiesto && !doppioUsato && !movimento.Bloccato)
+            ProvaDoppioSalto();
+
         float dt = Time.deltaTime;
         float spostamento = velocitaVerticale * dt - 0.5f * Gravita * dt * dt;
         velocitaVerticale = Mathf.Max(velocitaVerticale - Gravita * dt, -cadutaMassima);
@@ -129,6 +141,22 @@ public class SaltoCavaliere : MonoBehaviour
 
         transform.Translate(0f, spostamento, 0f, Space.World);
         MostraAria();
+    }
+
+    void ProvaDoppioSalto()
+    {
+        // Se si sta per toccare terra il tasto vale per il salto normale, che partirà all'atterraggio.
+        float caduta = -velocitaVerticale * memoriaTasto + 0.5f * Gravita * memoriaTasto * memoriaTasto;
+        if (velocitaVerticale < 0f && TrovaTerreno(caduta, out _))
+        {
+            scadenzaTasto = Time.time + memoriaTasto;
+            return;
+        }
+
+        scadenzaTasto = float.NegativeInfinity;
+        doppioUsato = true;
+        // Premuto subito dopo lo stacco non deve rallentare la salita.
+        velocitaVerticale = Mathf.Max(velocitaVerticale, VelocitaDoppio);
     }
 
     void MostraAria()
@@ -150,6 +178,7 @@ public class SaltoCavaliere : MonoBehaviour
         transform.position = posizione;
         velocitaVerticale = 0f;
         ATerra = true;
+        doppioUsato = false;
 
         if (movimento.Bloccato)
             return;

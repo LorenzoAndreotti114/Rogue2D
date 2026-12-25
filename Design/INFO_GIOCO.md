@@ -22,6 +22,7 @@ Domande ancora aperte.
 ### Gameplay
 - [ ] Qual è il genere preciso (roguelike, roguelite, altro)?
 - [ ] Quando si muore, cosa si conserva?
+- [ ] Demo, giardini: come si passa il ponte (prima fossato) per entrare nel castello? Idea dell'utente, non ancora decisa: un nemico di guardia che senza la capriola non si può sconfiggere
 
 ### Arte e audio
 - [ ] Quale stile grafico?
@@ -38,7 +39,6 @@ Proposte concrete in attesa di un sì o di un no.
 | Data | Area | Proposta | Di chi | Note |
 |---|---|---|---|---|
 | 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude |  |
-| 2026-12-25 | Gameplay | Capriola in aria: una per salto, senza perdere quota, così il fossato si supera ancora | Proposta di Claude | Rimandata dall'utente: prima quella a terra |
 | 2026-12-25 | Gameplay | Durante la capriola non si subiscono danni e si attraversano i nemici | Proposta di Claude | Da confermare quando ci saranno nemici che feriscono |
 
 ## 3. Decise
@@ -60,8 +60,12 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Personaggi | Animazione dell'attacco in salto: `Assets/Sprites/Cavaliere_AttaccoSalto_Destra.png` e `_Sinistra.png`, 8 fotogrammi da 96x96, circa 0,36 secondi; spada caricata dietro la testa, giro completo davanti, lama che finisce bassa dietro | Versione 1 della quinta prova, scelta dall'utente. L'area colpita resta quella già approvata: non segue più di preciso la scia disegnata |
 | 2026-12-25 | Personaggi | Animazioni dei tre colpi: `Assets/Sprites/Cavaliere_Attacco1/2/3_Destra.png` e `_Sinistra.png`, fotogrammi da 96x96. Fendente dall'alto, fendente dal basso, affondo; circa 0,7 secondi l'uno | Approvate dall'utente, che le ha volute più lente della prima versione (0,5 secondi) |
 | 2026-12-25 | Arte | Sangue a particelle in Unity, quadratini da 1 a 3 pixel che seguono la direzione del colpo e restano a terra 4-7 secondi | Proposta di Claude, approvata dall'utente per la prova |
-| 2026-12-25 | Gameplay | Abilità: capriola con tuffo, doppio salto, salto a muro | La capriola sostituisce lo scatto, scelta dell'utente. Dove più sotto si parla di scatto si intende la capriola; il fossato dipende dalla capriola in aria, ancora da decidere |
-| 2026-12-25 | Gameplay | Capriola: tasto K, 6 unità in 0,60 secondi, solo a terra, nei due versi | Scelta dell'utente |
+| 2026-12-25 | Gameplay | Abilità: capriola con tuffo, doppio salto, salto a muro | La capriola sostituisce lo scatto, scelta dell'utente. Dove più sotto si parla di scatto si intende la capriola |
+| 2026-12-25 | Gameplay | Capriola: tasto K, 6 unità in 0,60 secondi, solo a terra, nei due versi | Scelta dell'utente, che ha confermato: niente capriola in aria |
+| 2026-12-25 | Gameplay | Doppio salto: di nuovo barra spaziatrice in aria, uno per volta in aria, si ricarica toccando terra; vale anche cadendo da un bordo | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-25 | Gameplay | Il secondo salto è alto 2,5 unità (il primo 3): premuto nel punto più alto si arriva a 5,5 unità | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-25 | Gameplay | Il fendente in salto resta uno solo anche col doppio salto; il doppio salto si può fare durante il fendente senza interromperlo | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-25 | Personaggi | Il doppio salto usa la stessa animazione del salto, senza animazioni nuove | Scelta dell'utente dopo la prova |
 | 2026-12-25 | Personaggi | Animazione della capriola: tuffo corto un po' alla Dark Souls, `Assets/Sprites/Cavaliere_Capriola_Destra.png` e `_Sinistra.png`, 15 fotogrammi da 96x96; la sinistra è la destra specchiata | Scelta dell'utente |
 | 2026-12-25 | Personaggi | Protagonista: un cavaliere in armatura con spada | Personaggio semplice |
 | 2026-12-25 | Personaggi | Aspetto del protagonista: versione A2 della prova in Pixellab, `Riferimenti/cavaliere_A2.png` (armatura d'acciaio, elmo chiuso, mantello rosso), così com'è, alta 38 pixel | Scelta dell'utente; il mantello è il segno distintivo |
@@ -73,7 +77,7 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Storia | Demo: un cavaliere entra in un castello per salvare una principessa | Classico e semplice, per testare |
 | 2026-12-25 | Personaggi | Demo: il nemico da sconfiggere è il re cavaliere malvagio | Classico e semplice, per testare |
 | 2026-12-25 | Mondo | Demo: una zona divisa in 3 micro aree, nell'ordine giardini, castello, torre |  |
-| 2026-12-25 | Gameplay | Demo, giardini: guardia che cammina avanti e indietro; si ottiene lo scatto, che fa superare il fossato ed entrare nel castello | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Demo, giardini: guardia che cammina avanti e indietro; si ottiene lo scatto, che fa superare il fossato ed entrare nel castello | Proposta di Claude, approvata dall'utente. Il modo di superare il fossato non vale più, perché la capriola è solo a terra: vedi Da scegliere |
 | 2026-12-25 | Gameplay | Demo, castello: guardia con scudo, da aggirare con lo scatto; si ottiene il salto a muro, che fa risalire il pozzo verso la torre | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo, torre: gargoyle volante; si ottiene il doppio salto, che fa raggiungere la cima e il re | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Una specie di metroidvania molto semplice | Idea dell'utente |
@@ -94,3 +98,5 @@ Per non riproporle.
 
 | Data | Area | Idea | Motivo |
 |---|---|---|---|
+| 2026-12-25 | Gameplay | Capriola (o scatto) in aria | L'utente non vuole che si possa usare in aria |
+| 2026-12-25 | Personaggi | Animazione apposta per il doppio salto (colpo di mantello con sbuffo sotto i piedi) | All'utente piace con l'animazione del salto |

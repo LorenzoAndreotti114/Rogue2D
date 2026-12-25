@@ -3,3 +3,7 @@
 Nemici, boss, armi, potenziamenti.
 
 Formato: `## AAAA-MM-GG: titolo`, poi l'idea. Lo stato di ogni scelta è in `../INFO_GIOCO.md`.
+
+## 2026-12-25: nemico a guardia del ponte
+
+Per superare il ponte, magari un nemico a guardia che senza la capriola non può essere sconfitto.
