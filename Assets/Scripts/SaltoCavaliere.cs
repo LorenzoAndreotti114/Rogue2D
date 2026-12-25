@@ -46,6 +46,7 @@ public class SaltoCavaliere : MonoBehaviour
     Animator animator;
     MovimentoCavaliere movimento;
     SaltoMuroCavaliere muro;
+    AbilitaCavaliere abilita;
     InputAction salta;
 
     float velocitaVerticale;
@@ -68,6 +69,8 @@ public class SaltoCavaliere : MonoBehaviour
     /// <summary>Il salto è stato premuto da poco e aspetta di partire.</summary>
     public bool Richiesto => Time.time <= scadenzaTasto;
 
+    bool HaDoppioSalto => abilita == null || abilita.Ha(Abilita.DoppioSalto);
+
     float Gravita => 8f * altezza / (durata * durata);
     float VelocitaIniziale => 4f * altezza / durata;
     float VelocitaDoppio => Mathf.Sqrt(2f * Gravita * altezzaDoppio);
@@ -77,6 +80,7 @@ public class SaltoCavaliere : MonoBehaviour
         animator = GetComponent<Animator>();
         movimento = GetComponent<MovimentoCavaliere>();
         muro = GetComponent<SaltoMuroCavaliere>();
+        abilita = GetComponent<AbilitaCavaliere>();
         salta = InputSystem.actions.FindAction("Player/Jump", throwIfNotFound: true);
     }
 
@@ -169,7 +173,7 @@ public class SaltoCavaliere : MonoBehaviour
         movimento.SpingiFuori();
 
         // Se si cade durante un attacco da terra si aspetta la fine del colpo; il fendente in salto invece non lo impedisce.
-        if (Richiesto && !doppioUsato && !movimento.Bloccato)
+        if (Richiesto && !doppioUsato && HaDoppioSalto && !movimento.Bloccato)
             ProvaDoppioSalto();
 
         float dt = Time.deltaTime;

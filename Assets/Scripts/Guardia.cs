@@ -49,6 +49,7 @@ public class Guardia : MonoBehaviour, IColpibile
     const float DurataScomparsa = 0.5f;
     const float MezzaLarghezza = 0.7f;
     const float AltezzaOcchi = 2f;
+    const float AltezzaTesta = 2.3f;
     // Entro questa distanza orizzontale non si gira, per non scattare avanti e indietro se lui le salta sopra.
     const float ZonaCieca = 0.3f;
 
@@ -285,7 +286,9 @@ public class Guardia : MonoBehaviour, IColpibile
     bool Sposta(float lato, float passo)
     {
         Vector2 piedi = transform.position;
-        if (Physics2D.Raycast(piedi + Vector2.up, Vector2.right * lato, MezzaLarghezza + passo, terreno))
+        // Anche all'altezza della testa: sotto i passaggi bassi non ci sta.
+        if (Physics2D.Raycast(piedi + Vector2.up, Vector2.right * lato, MezzaLarghezza + passo, terreno)
+            || Physics2D.Raycast(piedi + Vector2.up * AltezzaTesta, Vector2.right * lato, MezzaLarghezza + passo, terreno))
             return false;
         if (!Physics2D.Raycast(piedi + new Vector2(lato * (MezzaLarghezza + passo), 0.5f), Vector2.down, 0.7f, terreno))
             return false;

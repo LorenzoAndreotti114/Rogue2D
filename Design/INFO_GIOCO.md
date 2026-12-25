@@ -25,6 +25,8 @@ Domande ancora aperte.
 - [ ] Demo, castello: la guardia con scudo ora sta al ponte dei giardini. Nel castello resta anche lì o ci va un nemico diverso?
 
 ### Arte e audio
+- [ ] Giardini: che aspetto ha l'oggetto che dà la capriola? (ora c'è un segnaposto)
+- [ ] Inquadratura: quanto si vede attorno al cavaliere? Da scegliere provando i giardini grezzi
 - [ ] Quale stile grafico?
 - [ ] Quale atmosfera per musica e suoni?
 
@@ -40,6 +42,7 @@ Proposte concrete in attesa di un sì o di un no.
 |---|---|---|---|---|
 | 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude |  |
 | 2026-12-25 | Gameplay | Nemico con lo scudo, valori da provare: avanza a 1,2 unità al secondo fino a 4 unità dal suo posto; respinge chi salta di 2,5 unità senza togliere vita; toccarlo toglie una tacca come per le guardie; dopo la capriola si gira in 1-1,5 secondi; ferito, si rigira in fretta e fino ad allora non prende altri colpi | Proposta di Claude | Già montati nell'area di prova |
+
 
 ## 3. Decise
 
@@ -120,6 +123,18 @@ Scelte confermate dall'utente.
 | 2026-12-25 | Gameplay | Durante la capriola non si subiscono danni e si attraversano i nemici | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo, re cavaliere in due fasi: prima fendenti lenti e carica; a metà vita anche salti e un'onda a terra da evitare col doppio salto | Proposta di Claude, approvata dall'utente |
 | 2026-12-25 | Gameplay | Demo: circa 3 stanze per area più quella del boss, 10-15 minuti di gioco (stima a occhio) | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Giardini in 3 stanze, da sinistra a destra: ingresso (gradini, siepe da saltare, una guardia, in alto un segreto che si vede ma non si raggiunge ancora), cortile della fontana (due guardie, spuntoni, piattaforme su due altezze, in fondo la capriola), ponte del castello (nemico con lo scudo, leva, ponte, posto per la scorciatoia dalla torre) | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Nei giardini il cavaliere parte senza capriola, doppio salto e salto a muro: le abilità si sbloccano giocando | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Dopo aver ottenuto la capriola c'è un passaggio basso che si supera solo con quella: rotolando si passa sotto gli ostacoli | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Progetto | Giardini: prima la versione grezza giocabile in una scena a parte (`Assets/Scenes/Giardini.unity`), poi le prove dell'utente, poi la grafica | Proposta di Claude, approvata dall'utente |
+| 2026-12-25 | Gameplay | Leva: si aziona colpendola con la spada (J), senza un tasto nuovo; finché il nemico con lo scudo è vivo trema e basta | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-25 | Gameplay | Dopo la morte la capriola ottenuta resta e il ponte abbassato resta giù; i nemici invece tornano | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-25 | Gameplay | Cadere nel fossato del ponte non fa danni: si risale da un gradino | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-25 | Gameplay | Giardini, dopo il primo sottopassaggio: viale tranquillo, una guardia con l'alabarda, un secondo passaggio basso sotto una siepe, uno spiazzo vuoto e solo dopo il nemico con lo scudo (circa 35 unità in più) | Richiesta dell'utente di far arrivare più tardi il nemico con lo scudo; disposizione proposta da Claude e approvata |
+| 2026-12-25 | Arte | Giardini: erba, siepi, alberi, fiori, fontana e sfondo al tramonto fatti con Pixellab; nello sfondo non c'è il castello in lontananza | Richiesta dell'utente: al castello ci si sta andando ora |
+| 2026-12-26 | Arte | Sfondo dei giardini: `Riferimenti/giardini_sfondo.png`, 512x216 (cielo dorato con nuvole, sole basso, alberi tondi, ciliegi, siepi e fiori). Da dividere in livelli che scorrono; sfondo più basso per nascondere i gradini d'erba, cielo quasi fermo per non vedere due soli | Seconda versione, approvata dall'utente |
+| 2026-12-26 | Arte | Terreno dei giardini: `Riferimenti/giardini_terreno.png`, 16 tessere da 16x16 nello stesso ordine di `Pavimento_Castello.png`, terra scura con erba dal verde smorzato. Anteprima in `Riferimenti/giardini_anteprima.png` | Approvato dall'utente. Non ancora in Unity |
+| 2026-12-26 | Progetto | Grafica dei giardini, passi rimasti: dividere lo sfondo in livelli (75 token), poi alberi, siepi, fiori, fontana, ponte, leva e oggetto della capriola (circa 100). Tetto di 300 token in tutto, 45 già usati | Stima di Claude, approvata dall'utente, che ha chiesto di fermarsi qui per ora |
 
 ## Scartate
 
@@ -131,3 +146,4 @@ Per non riproporle.
 | 2026-12-25 | Personaggi | Animazione apposta per il doppio salto (colpo di mantello con sbuffo sotto i piedi) | All'utente piace con l'animazione del salto |
 | 2026-12-25 | Personaggi | Prima versione dell'animazione sul muro (posa ridisegnata da Pixellab, braccio alzato) | All'utente non piace: cambia troppo il personaggio |
 | 2026-12-25 | Personaggi | Terza versione dell'animazione sul muro (gamba davanti tesa verso il muro) | All'utente non piace: il piede è troppo grande e sembra deformato |
+| 2026-12-25 | Arte | Prima versione dello sfondo dei giardini (cipressi, siepi ad arco scure, tramonto viola) | L'utente l'ha fatta rifare |

@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// Capriola con tuffo, solo da terra, con l'azione Player/Capriola.
 /// Finché è in corso il cavaliere non cammina, non si gira, non salta e non attacca.
+/// Rotolando passa sotto gli ostacoli bassi; se alla fine non può rialzarsi, continua finché c'è spazio.
 /// </summary>
 [RequireComponent(typeof(Animator), typeof(MovimentoCavaliere), typeof(SaltoCavaliere))]
 public class CapriolaCavaliere : MonoBehaviour
@@ -28,6 +29,7 @@ public class CapriolaCavaliere : MonoBehaviour
     Animator animator;
     MovimentoCavaliere movimento;
     SaltoCavaliere salto;
+    AbilitaCavaliere abilita;
     InputAction capriola;
 
     float scadenzaTasto = float.NegativeInfinity;
@@ -44,6 +46,7 @@ public class CapriolaCavaliere : MonoBehaviour
         animator = GetComponent<Animator>();
         movimento = GetComponent<MovimentoCavaliere>();
         salto = GetComponent<SaltoCavaliere>();
+        abilita = GetComponent<AbilitaCavaliere>();
         capriola = InputSystem.actions.FindAction("Player/Capriola", throwIfNotFound: true);
     }
 
@@ -61,8 +64,8 @@ public class CapriolaCavaliere : MonoBehaviour
 
     void Update()
     {
-        // In aria il tasto non fa niente.
-        if (capriola.WasPressedThisFrame() && salto.ATerra)
+        // In aria, o senza l'abilità, il tasto non fa niente.
+        if (capriola.WasPressedThisFrame() && salto.ATerra && (abilita == null || abilita.Ha(Abilita.Capriola)))
             scadenzaTasto = Time.time + memoriaTasto;
 
         if (InCorso)
@@ -82,6 +85,7 @@ public class CapriolaCavaliere : MonoBehaviour
         if (direzione != 0f)
             movimento.Gira(direzione < 0f);
         movimento.Bloccato = true;
+        movimento.Rannicchiato = true;
 
         animator.speed = DurataClip / durata;
         animator.Play(movimento.VersoSinistra ? "Capriola_Sinistra" : "Capriola_Destra", 0, 0f);
@@ -96,13 +100,27 @@ public class CapriolaCavaliere : MonoBehaviour
             return;
         }
 
-        float prima = Percorso(avanzamento);
-        avanzamento = Mathf.Min(1f, avanzamento + Time.deltaTime / durata);
-        float passo = (Percorso(avanzamento) - prima) * distanza;
+        float passo;
+        if (avanzamento < 1f)
+        {
+            float prima = Percorso(avanzamento);
+            avanzamento = Mathf.Min(1f, avanzamento + Time.deltaTime / durata);
+            passo = (Percorso(avanzamento) - prima) * distanza;
+        }
+        else
+        {
+            passo = distanza / durata * Time.deltaTime;
+        }
+        float partenza = transform.position.x;
         movimento.Sposta(movimento.VersoSinistra ? -passo : passo);
 
-        if (avanzamento >= 1f)
+        if (avanzamento < 1f)
+            return;
+        // Sotto un soffitto basso continua rannicchiato, a meno che non sia bloccato da un muro.
+        if (movimento.PuoStareInPiedi() || Mathf.Approximately(transform.position.x, partenza))
             Termina();
+        else
+            animator.speed = 0f;
     }
 
     float Percorso(float t) => (1f + slancio) * t - slancio * t * t;
@@ -124,5 +142,6 @@ public class CapriolaCavaliere : MonoBehaviour
         InCorso = false;
         animator.speed = 1f;
         movimento.Bloccato = false;
+        movimento.Rannicchiato = false;
     }
 }

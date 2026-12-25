@@ -26,6 +26,7 @@ public class MovimentoCavaliere : MonoBehaviour
     // Fascia del corpo che urta i muri, dai piedi in su. Parte poco sopra i piedi per non toccare il pavimento.
     const float BassoCorpo = 0.1f;
     const float AltoCorpo = 2.3f;
+    const float AltoRannicchiato = 1.7f;
     const float SpessoreControllo = 0.02f;
     // Entro questa distanza il muro conta come toccato.
     const float TolleranzaContatto = 0.05f;
@@ -38,6 +39,9 @@ public class MovimentoCavaliere : MonoBehaviour
 
     /// <summary>Se è vero il cavaliere cammina ma non si gira (per esempio durante il fendente in salto).</summary>
     public bool VersoBloccato { get; set; }
+
+    /// <summary>Se è vero il corpo è più basso e passa sotto gli ostacoli alti 2 unità (durante la capriola).</summary>
+    public bool Rannicchiato { get; set; }
 
     /// <summary>Se non è 0 il cavaliere va da questo lato (-1 o 1) qualunque sia l'input (per esempio staccandosi da un muro).</summary>
     public float DirezioneForzata { get; set; }
@@ -107,11 +111,21 @@ public class MovimentoCavaliere : MonoBehaviour
             mezzaLarghezza + TolleranzaContatto, terreno).collider != null;
     }
 
+    /// <summary>Falso se sopra la testa c'è qualcosa che impedisce di stare in piedi.</summary>
+    public bool PuoStareInPiedi()
+    {
+        var centro = (Vector2)transform.position + Vector2.up * ((BassoCorpo + AltoCorpo) * 0.5f);
+        // Un po' più stretto del corpo: un muro a contatto non conta.
+        var dimensioni = new Vector2(2f * (mezzaLarghezza - SpessoreControllo), AltoCorpo - BassoCorpo);
+        return Physics2D.OverlapBox(centro, dimensioni, 0f, terreno) == null;
+    }
+
     // Spazio tra il fianco del cavaliere e il muro, al massimo pari a distanza; negativo se il corpo è già dentro.
     float SpazioLibero(float lato, float distanza)
     {
-        var centro = (Vector2)transform.position + Vector2.up * ((BassoCorpo + AltoCorpo) * 0.5f);
-        var dimensioni = new Vector2(SpessoreControllo, AltoCorpo - BassoCorpo);
+        float alto = Rannicchiato ? AltoRannicchiato : AltoCorpo;
+        var centro = (Vector2)transform.position + Vector2.up * ((BassoCorpo + alto) * 0.5f);
+        var dimensioni = new Vector2(SpessoreControllo, alto - BassoCorpo);
         RaycastHit2D colpito = Physics2D.BoxCast(centro, dimensioni, 0f, Vector2.right * lato, mezzaLarghezza + distanza, terreno);
         if (colpito.collider == null)
             return distanza;

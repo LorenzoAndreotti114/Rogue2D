@@ -13,8 +13,9 @@ public static class CostruttoreAreaProva
 {
     const string Radice = "AreaProva";
     const int LivelloTerreno = 6;
-    const int XMin = -30, XMax = 90, YMin = -24, YMax = 40;
+    const int XMin = -30, XMax = 200, YMin = -24, YMax = 40;
 
+    // I metodi internal servono anche a CostruttoreGiardini.
     static readonly bool[,] pieni = new bool[XMax - XMin, YMax - YMin];
 
     // Numero della tessera secondo gli angoli pieni: 1 = alto sinistra, 2 = alto destra, 4 = basso sinistra, 8 = basso destra.
@@ -27,7 +28,7 @@ public static class CostruttoreAreaProva
         if (vecchia != null)
             Object.DestroyImmediate(vecchia);
 
-        System.Array.Clear(pieni, 0, pieni.Length);
+        Svuota();
         DisegnaTerreno();
 
         var radice = new GameObject(Radice);
@@ -66,17 +67,19 @@ public static class CostruttoreAreaProva
         Guardia("GuardiaScudo", padre, 55f);
     }
 
-    static void Guardia(string nome, Transform padre, float x)
+    internal static GameObject Guardia(string nome, Transform padre, float x)
     {
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/" + nome + ".prefab");
         var guardia = (GameObject)PrefabUtility.InstantiatePrefab(prefab, padre);
         guardia.transform.position = new Vector3(x, 0f);
         // Guarda verso sinistra, da dove arriva il cavaliere.
         guardia.GetComponent<SpriteRenderer>().flipX = true;
+        return guardia;
     }
 
-    static void Riempi(int x0, int x1, int y0, int y1) => Segna(x0, x1, y0, y1, true);
-    static void Scava(int x0, int x1, int y0, int y1) => Segna(x0, x1, y0, y1, false);
+    internal static void Svuota() => System.Array.Clear(pieni, 0, pieni.Length);
+    internal static void Riempi(int x0, int x1, int y0, int y1) => Segna(x0, x1, y0, y1, true);
+    internal static void Scava(int x0, int x1, int y0, int y1) => Segna(x0, x1, y0, y1, false);
 
     static void Segna(int x0, int x1, int y0, int y1, bool pieno)
     {
@@ -88,7 +91,7 @@ public static class CostruttoreAreaProva
     static bool Pieno(int x, int y) =>
         x >= XMin && x < XMax && y >= YMin && y < YMax && pieni[x - XMin, y - YMin];
 
-    static void CreaTerreno(Transform padre)
+    internal static Tilemap CreaTerreno(Transform padre)
     {
         var oggetto = new GameObject("Terreno", typeof(Grid)) { layer = LivelloTerreno };
         oggetto.transform.SetParent(padre);
@@ -107,6 +110,7 @@ public static class CostruttoreAreaProva
                     tilemap.SetTile(new Vector3Int(x, y, 0), tessere[Tessere[angoli]]);
             }
         CreaCollider(oggetto);
+        return tilemap;
     }
 
     // Unisce i blocchi in pochi rettangoli: prima in larghezza, poi in altezza.
@@ -168,7 +172,7 @@ public static class CostruttoreAreaProva
         return tessere;
     }
 
-    static void Spuntoni(Transform padre, int x0, int x1, int y)
+    internal static void Spuntoni(Transform padre, int x0, int x1, int y)
     {
         var oggetto = Pericolo("Spuntoni", "Prova_Spuntoni", padre, new Vector2((x0 + x1) * 0.5f, y + 0.5f));
         var disegno = oggetto.GetComponent<SpriteRenderer>();
@@ -192,7 +196,7 @@ public static class CostruttoreAreaProva
         return oggetto;
     }
 
-    static Transform Figlio(string nome, Transform padre)
+    internal static Transform Figlio(string nome, Transform padre)
     {
         var figlio = new GameObject(nome).transform;
         figlio.SetParent(padre);

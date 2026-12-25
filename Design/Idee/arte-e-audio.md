@@ -11,3 +11,9 @@ Il gioco (una specie di metroidvania molto semplice) è in pixel art.
 ## 2026-12-25: prova in Pixellab
 
 Fare una prova in Pixellab, generando solo il personaggio principale. Della grafica se ne parla ora.
+
+## 2026-12-25: giardini veri e propri
+
+Dopo aver provato la versione grezza dei giardini (va tutto benissimo): ora renderli un giardino vero e proprio. Servono erba, siepi, alberi, fiori e un background adatto. Prima di far partire tutto fare una stima dei token.
+
+Lo sfondo non deve avere il castello in lontananza: ci stiamo andando ora.

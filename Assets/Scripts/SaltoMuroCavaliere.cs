@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Presa sui muri e salto a muro. In aria, spingendo contro un muro, il cavaliere ci resta attaccato,
 /// poi scivola piano verso il basso; col salto si stacca dal lato opposto.
-/// La verticale la gestisce SaltoCavaliere, che chiama questi metodi. Disattivando il componente l'abilità non c'è.
+/// La verticale la gestisce SaltoCavaliere, che chiama questi metodi. Senza l'abilità in AbilitaCavaliere non ci si attacca.
 /// </summary>
 [RequireComponent(typeof(Animator), typeof(MovimentoCavaliere))]
 public class SaltoMuroCavaliere : MonoBehaviour
@@ -38,6 +38,7 @@ public class SaltoMuroCavaliere : MonoBehaviour
 
     Animator animator;
     MovimentoCavaliere movimento;
+    AbilitaCavaliere abilita;
 
     float lato;             // lato del muro: -1 sinistra, 1 destra
     float inizioPresa;
@@ -53,6 +54,7 @@ public class SaltoMuroCavaliere : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         movimento = GetComponent<MovimentoCavaliere>();
+        abilita = GetComponent<AbilitaCavaliere>();
     }
 
     void OnDisable()
@@ -74,6 +76,8 @@ public class SaltoMuroCavaliere : MonoBehaviour
     {
         // VersoBloccato: il fendente in salto va finito prima.
         if (!isActiveAndEnabled || movimento.Bloccato || movimento.VersoBloccato || velocitaVerticale > salitaMassimaPresa)
+            return false;
+        if (abilita != null && !abilita.Ha(Abilita.SaltoMuro))
             return false;
         float direzione = movimento.DirezioneEffettiva;
         return direzione != 0f && ToccaConManiEPiedi(direzione);
