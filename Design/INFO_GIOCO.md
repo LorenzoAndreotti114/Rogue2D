@@ -25,7 +25,6 @@ Domande ancora aperte.
 - [ ] Demo, castello: la guardia con scudo ora sta al ponte dei giardini. Nel castello resta anche lì o ci va un nemico diverso?
 
 ### Arte e audio
-- [ ] Inquadratura: quanto si vede attorno al cavaliere? Da scegliere provando i giardini grezzi
 - [ ] Quale stile grafico?
 - [ ] Quale atmosfera per musica e suoni?
 
@@ -39,8 +38,8 @@ Proposte concrete in attesa di un sì o di un no.
 
 | Data | Area | Proposta | Di chi | Note |
 |---|---|---|---|---|
-| 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude |  |
-| 2026-12-25 | Gameplay | Nemico con lo scudo, valori da provare: avanza a 1,2 unità al secondo fino a 4 unità dal suo posto; respinge chi salta di 2,5 unità senza togliere vita; toccarlo toglie una tacca come per le guardie; dopo la capriola si gira in 1-1,5 secondi; ferito, si rigira in fretta e fino ad allora non prende altri colpi | Proposta di Claude | Già montati nell'area di prova |
+| 2026-12-25 | Arte | Tile da 16x16 pixel, risoluzione di base 320x180 | Proposta di Claude | La parte 320x180 è superata dall'inquadratura decisa il 2026-12-26 (circa 427x240): restano da confermare le tile |
+| 2026-12-26 | Personaggi | Aspetto del cane da guardia: `Riferimenti/cane.png`, mastino alto 30 pixel, muso scuro, collare di ferro, imbottitura verde con un piccolo stemma d'acciaio | Variante C2 scelta dall'utente, ripulita da Claude | Confronto in `Riferimenti/cane_prima_dopo.png`. Usati 10 token su 120 |
 
 ## 3. Decise
 
@@ -140,6 +139,12 @@ Scelte confermate dall'utente.
 | 2026-12-26 | Progetto | Grafica dei giardini, a che punto siamo: usati 95 token su 300; resta da dividere lo sfondo in livelli (75 token) | Aggiorna la stima precedente |
 | 2026-12-26 | Arte | Sfondo dei giardini diviso in 4 livelli che scorrono, profondità media: cielo fermo, lontano 0,08, medio 0,2, vicino 0,4 del movimento della telecamera; `Assets/Sprites/Giardini_Sfondo_Cielo/Lontano/Medio/Vicino.png`. Anteprima in `Riferimenti/giardini_sfondo_anteprima.html` | Proposta di Claude, approvata dall'utente. Inserito in Unity il 2026-12-26, sostituisce l'immagine unica |
 | 2026-12-26 | Progetto | Grafica dei giardini completa: usati 170 token su 300 | Aggiorna la riga precedente |
+| 2026-12-26 | Arte | Inquadratura: resta quella provata nei giardini, alta 15 unità (240 pixel, circa 427x240 in 16:9) | Approvata dall'utente dopo la prova |
+| 2026-12-26 | Gameplay | Nemico con lo scudo, valori: avanza a 1,2 unità al secondo fino a 4 unità dal suo posto; respinge chi salta di 2,5 unità senza togliere vita; toccarlo toglie una tacca come per le guardie; dopo la capriola si gira in 1-1,5 secondi; ferito, si rigira in fretta e fino ad allora non prende altri colpi | Proposta di Claude, approvata dall'utente dopo la prova |
+| 2026-12-26 | Arte | I gradini d'erba dello sfondo che si vedono quando il cavaliere è in alto vanno bene così | Confermato dall'utente dopo la prova |
+| 2026-12-26 | Gameplay | Cane da guardia nei giardini: più veloce del cavaliere (6,5 unità al secondo contro 5,5); quando è vicino si accuccia e ringhia per circa mezzo secondo, poi salta addosso per circa 4 unità e toglie una tacca; si schiva con la capriola o saltandolo; dopo il balzo scivola e resta scoperto per quasi un secondo; muore dopo 2 colpi; toccarlo toglie una tacca come per le guardie | Idea dell'utente; comportamento proposto da Claude e approvato, valori da provare |
+| 2026-12-26 | Gameplay | Giardini più lunghi di circa 45 unità, tra la siepe da passare rotolando e il nemico con lo scudo: prima un cane da solo, poi rovi e piattaforme su due altezze, poi un cane insieme a una guardia, infine lo spiazzo tranquillo che c'è già. Fa parte del viale: le stanze restano 3 | Idea dell'utente; disposizione proposta da Claude e approvata |
+| 2026-12-26 | Personaggi | Prime animazioni del cane da guardia, molto arrabbiato: `Assets/Sprites/Cane_Idle.png` (12 fotogrammi, 1,2 secondi: ringhia a denti scoperti con la testa bassa) e `Cane_Corsa.png` (9 fotogrammi, 0,45 secondi: galoppo), fotogrammi da 64x64 verso destra; la sinistra si ottiene specchiando in Unity. Anteprima in `Riferimenti/cane_animazioni/anteprima.html` | Approvate dall'utente. Inserite in Unity il 2026-12-26 come sprite, animazioni e controller; il cane non è ancora nei giardini. Usati 34 token su 120 |
 
 ## Scartate
 

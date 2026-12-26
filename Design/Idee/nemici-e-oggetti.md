@@ -37,3 +37,11 @@ Nei giardini gli spuntoni devono diventare dei rovi: è più naturale.
 ## 2026-12-26: fontana, leva e medaglione
 
 Il medaglione va bene. La fontana va rifatta, sembra che voli. Anche la leva va rifatta, più semplice.
+
+## 2026-12-26: cane da guardia
+
+Nei giardini, magari aggiungere un nemico in più: un cane da guardia.
+
+Tra i quattro mastini disegnati, a due misure: C2 (quello alto 30 pixel), con lo stemma piccolo.
+
+Animazioni: generare la posa idle e la corsa del mastino; lo voglio molto arrabbiato.
