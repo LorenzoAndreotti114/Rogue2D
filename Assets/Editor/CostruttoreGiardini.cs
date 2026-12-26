@@ -54,11 +54,24 @@ public static class CostruttoreGiardini
 
     static void Sfondo(Transform padre)
     {
-        var sfondo = Segno("Sfondo", padre, Vector2.zero).gameObject;
-        var disegno = sfondo.AddComponent<SpriteRenderer>();
-        disegno.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Giardini_Sfondo.png");
-        disegno.sortingOrder = -100;
-        sfondo.AddComponent<SfondoLontano>();
+        var sfondo = Segno("Sfondo", padre, Vector2.zero);
+        // Dal fondo: quanto ogni livello scorre rispetto alla telecamera. Il cielo è fermo: un sole solo.
+        Livello("Cielo", 0f, 0);
+        Livello("Lontano", 0.08f, 1);
+        Livello("Medio", 0.2f, 2);
+        Livello("Vicino", 0.4f, 3);
+
+        void Livello(string nome, float scorrimento, int ordine)
+        {
+            var livello = Figlio(nome, sfondo).gameObject;
+            var disegno = livello.AddComponent<SpriteRenderer>();
+            disegno.sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Sprites/Giardini_Sfondo_{nome}.png");
+            disegno.sortingOrder = -100 + ordine;
+            // Tre copie affiancate: coprono l'inquadratura in ogni punto dello scorrimento.
+            disegno.drawMode = SpriteDrawMode.Tiled;
+            disegno.size = Vector2.Scale(disegno.sprite.bounds.size, new Vector2(3f, 1f));
+            Imposta(livello.AddComponent<SfondoLontano>(), ("ritardo", new Vector2(scorrimento, 0.1f)));
+        }
 
         // Sopra lo sfondo il cielo continua con lo stesso colore della sua prima riga.
         var telecamera = Camera.main;
@@ -267,6 +280,8 @@ public static class CostruttoreGiardini
             SerializedProperty campo = dati.FindProperty(nome);
             if (valore is Object riferimento)
                 campo.objectReferenceValue = riferimento;
+            else if (valore is Vector2 vettore)
+                campo.vector2Value = vettore;
             else
                 campo.enumValueIndex = (int)valore;
         }

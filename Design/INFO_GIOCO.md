@@ -138,6 +138,8 @@ Scelte confermate dall'utente.
 | 2026-12-26 | Arte | Siepi, ponte, acqua, alberi, fiori, lampione e panchina dei giardini: `Assets/Sprites/Giardini_*.png`, inseriti in Unity | Proposta di Claude; l'utente ha fatto rifare solo fontana e leva |
 | 2026-12-26 | Arte | Fontana e leva dei giardini: fontana A a vasca liscia (`Assets/Sprites/Giardini_Fontana.png`) e leva B col pomello rosso (`Giardini_LevaBase.png` e `_LevaManico.png`), inserite in Unity. Scelte in `Riferimenti/giardini_fontana_leva.png` | Seconda versione, approvata dall'utente: la prima fontana sembrava volare, la prima leva era troppo complicata |
 | 2026-12-26 | Progetto | Grafica dei giardini, a che punto siamo: usati 95 token su 300; resta da dividere lo sfondo in livelli (75 token) | Aggiorna la stima precedente |
+| 2026-12-26 | Arte | Sfondo dei giardini diviso in 4 livelli che scorrono, profondità media: cielo fermo, lontano 0,08, medio 0,2, vicino 0,4 del movimento della telecamera; `Assets/Sprites/Giardini_Sfondo_Cielo/Lontano/Medio/Vicino.png`. Anteprima in `Riferimenti/giardini_sfondo_anteprima.html` | Proposta di Claude, approvata dall'utente. Inserito in Unity il 2026-12-26, sostituisce l'immagine unica |
+| 2026-12-26 | Progetto | Grafica dei giardini completa: usati 170 token su 300 | Aggiorna la riga precedente |
 
 ## Scartate
 
