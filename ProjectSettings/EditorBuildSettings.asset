@@ -11,5 +11,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Giardini.unity
     guid: 3d472391faecd014a8e516a433f8a298
+  - enabled: 1
+    path: Assets/Scenes/Castello.unity
+    guid: 0f91258c36567f041ae5d841cc2adf8c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -13,7 +13,7 @@ public static class CostruttoreAreaProva
 {
     const string Radice = "AreaProva";
     const int LivelloTerreno = 6;
-    const int XMin = -30, XMax = 200, YMin = -24, YMax = 40;
+    const int XMin = -30, XMax = 240, YMin = -24, YMax = 40;
 
     // I metodi internal servono anche a CostruttoreGiardini.
     static readonly bool[,] pieni = new bool[XMax - XMin, YMax - YMin];

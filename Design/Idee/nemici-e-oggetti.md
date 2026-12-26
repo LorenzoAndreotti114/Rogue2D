@@ -45,3 +45,5 @@ Nei giardini, magari aggiungere un nemico in più: un cane da guardia.
 Tra i quattro mastini disegnati, a due misure: C2 (quello alto 30 pixel), con lo stemma piccolo.
 
 Animazioni: generare la posa idle e la corsa del mastino; lo voglio molto arrabbiato.
+
+Generare tutto quello che serve per il mastino.

@@ -15,3 +15,9 @@ Estendere un po' la prima area: dopo il sottopassaggio non ci deve essere subito
 ## 2026-12-26: giardini più lunghi
 
 Vorrei rendere più lunghi i giardini, magari con un nemico in più (vedi `nemici-e-oggetti.md`).
+
+Inserire i mastini nella mappa, allungarla e renderla bella e divertente da giocare.
+
+## 2026-12-26: mappa del castello
+
+Iniziare a creare anche la mappa all'interno del castello su Unity, in modo molto semplice.

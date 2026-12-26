@@ -22,7 +22,8 @@ public static class CostruttoreGiardini
     // Secondo passaggio basso, sotto una siepe.
     const int ArcoInizio = 114, ArcoFine = 118;
     // Fossato davanti al castello, largo quanto il ponte.
-    const int FossatoInizio = 155, FossatoFine = 165, FossatoFondo = -4;
+    const int FossatoInizio = 200, FossatoFine = 210, FossatoFondo = -4;
+    const int Fine = 230;
 
     [MenuItem("Rogue2D/Ricostruisci giardini")]
     public static void Ricostruisci()
@@ -41,7 +42,7 @@ public static class CostruttoreGiardini
         DisegnaTerreno();
 
         var radice = new GameObject(NomeScena).transform;
-        CopiaDavanti(CreaTerreno(radice, FossatoFine));
+        CopiaDavanti(CreaTerreno(radice, FossatoFine), PassaggioInizio, PassaggioFine);
         Sfondo(radice);
         Ingresso(Figlio("1_Ingresso", radice));
         Cortile(Figlio("2_Cortile", radice));
@@ -77,12 +78,14 @@ public static class CostruttoreGiardini
         var telecamera = Camera.main;
         telecamera.clearFlags = CameraClearFlags.SolidColor;
         telecamera.backgroundColor = new Color32(0xFE, 0xB1, 0x65, 0xFF);
+        // Da poco dopo il muro iniziale a poco prima della fine del castello.
+        Imposta(telecamera.GetComponent<TelecameraSegue>(), ("limiti", new Rect(-20f, -8f, Fine + 14f, 28f)));
         EditorUtility.SetDirty(telecamera);
     }
 
     static void DisegnaTerreno()
     {
-        Riempi(-26, 185, -16, 0);           // suolo
+        Riempi(-26, Fine, -16, 0);          // suolo
         Riempi(-26, -14, 0, 24);            // muro iniziale
 
         // 1. Ingresso: sporgenza del segreto (serve più del salto semplice) e due gradini.
@@ -98,13 +101,21 @@ public static class CostruttoreGiardini
         Riempi(77, 81, 0, 2);               // piedistallo della capriola: ferma anche la guardia
         Riempi(PassaggioInizio, PassaggioFine, 2, 24);
 
-        // 3. Viale piano: siepi e guardia si mettono in Viale().
+        // 3. Viale: piano fino al primo cane, poi rovi con piattaforme su due altezze.
+        // Il gradino iniziale e l'isola in mezzo sono al sicuro; la piattaforma alta fa saltare l'isola.
+        Riempi(142, 145, 0, 2);
+        Scava(146, 151, -2, 0);             // il blocco prima della fossa è il gradino per risalire
+        Riempi(147, 149, 3, 4);
+        Riempi(151, 155, 0, 2);
+        Riempi(151, 153, 5, 6);
+        Scava(155, 161, -2, 0);
+        Riempi(157, 159, 3, 4);
 
         // 4. Fossato con un gradino per risalire, poi il castello con l'ingresso aperto.
         Scava(FossatoInizio, FossatoFine, FossatoFondo, 0);
         Riempi(FossatoInizio, FossatoInizio + 2, FossatoFondo, -2);
-        Riempi(FossatoFine, 185, 5, 24);
-        Riempi(175, 185, 0, 24);
+        Riempi(FossatoFine, Fine, 5, 24);
+        Riempi(Fine - 10, Fine, 0, 24);
     }
 
     static void Ingresso(Transform padre)
@@ -128,7 +139,8 @@ public static class CostruttoreGiardini
         Imposta(capriola.AddComponent<OggettoAbilita>(), ("abilita", (int)Abilita.Capriola));
     }
 
-    // Respiro dopo il sottopassaggio: tratto tranquillo, una guardia, la siepe da passare rotolando e uno spiazzo.
+    // Respiro dopo il sottopassaggio: tratto tranquillo, una guardia e la siepe da passare rotolando.
+    // Poi un cane da solo, i rovi con le piattaforme, un cane insieme a una guardia e uno spiazzo.
     static void Viale(Transform padre)
     {
         Segno("PostoScorciatoia", padre, new Vector2(94f, 0f));
@@ -137,6 +149,15 @@ public static class CostruttoreGiardini
         SiepeSolida(padre, new Rect(ArcoInizio, 2f, ArcoFine - ArcoInizio, 5f), 5);
         Disegno("Tronco", "Tronco", padre, new Vector2(ArcoInizio + 0.4f, -Affondo), -3);
         Disegno("Tronco", "Tronco", padre, new Vector2(ArcoFine - 0.4f, -Affondo), -3);
+
+        Guardia("Cane", padre, 135f);
+        Rovi(padre, 146, 151, -2, "Rovi");
+        Rovi(padre, 155, 161, -2, "Rovi");
+
+        // La siepe fa da riparo: dall'altra parte non si viene visti, e da sopra si sceglie quando scendere.
+        SiepeSolida(padre, new Rect(165f, 0f, 2f, 2f), 0);
+        Guardia("Guardia", padre, 171f);
+        Guardia("Cane", padre, 175f);
     }
 
     // Ostacolo vero: blocca come il terreno.
@@ -174,26 +195,36 @@ public static class CostruttoreGiardini
                 Disegno(immagine, immagine, padre, new Vector2(x, -Affondo), ordine);
         }
 
-        Metti("Albero", -20, 26f, 83.5f, 109f, 136f);
-        Metti("Ciliegio", -20, 5f, 45f, 98f, 128f);
-        Metti("Lampione", -11, -5f, 52.5f, 92f, 124f);
-        Metti("Panchina", -10, 32f, 101f);
-        Metti("Vaso", -10, 120f, 147f);
-        Metti("Rose", -10, 42.5f, 139f);
-        Metti("RoseRosa", -9, 24f, 112f);
-        Metti("Papaveri", -9, 1.5f, 95f, 153f);
-        Metti("Margherite", -9, 18f, 50f, 122f);
-        Metti("Lavanda", -9, 34.5f, 82f, 126f, 131f);
-        Metti("Tulipani", -9, 84.5f, 141f);
-        Metti("Gialli", -9, -9f, 104f);
-        Metti("Felce", -9, -12.5f, 67f);
-        Metti("Erba", -8, 7.5f, 28.5f, 57.5f, 90.5f, 116f, 133f, 145f);
-        Disegno("RoseRosa", "RoseRosa", padre, new Vector2(14f, 2f - Affondo), -9);
+        Metti("Albero", -20, 26f, 83.5f, 109f, 138.5f, 163f, 181f);
+        Metti("Ciliegio", -20, 5f, 45f, 98f, 128f, 172.5f, 191f);
+        Metti("Lampione", -11, -5f, 52.5f, 92f, 124f, 168.5f, 184f);
+        Metti("Panchina", -10, 32f, 101f, 131.5f, 178f);
+        Metti("Vaso", -10, 120f, 198f);
+        Metti("Rose", -10, 42.5f, 139.5f, 175.5f);
+        Metti("RoseRosa", -9, 24f, 112f, 186f);
+        Metti("Papaveri", -9, 1.5f, 95f, 134.5f, 197f);
+        Metti("Margherite", -9, 18f, 50f, 122f, 170.5f);
+        Metti("Lavanda", -9, 34.5f, 82f, 126f, 162.5f, 182.5f);
+        Metti("Tulipani", -9, 84.5f, 136.5f, 188.5f);
+        Metti("Gialli", -9, -9f, 104f, 129.5f, 180f);
+        Metti("Felce", -9, -12.5f, 67f, 164f);
+        Metti("Erba", -8, 7.5f, 28.5f, 57.5f, 90.5f, 116f, 133f, 141f, 161.7f, 173.5f, 190f);
+
+        // Sopra gradini e piattaforme.
+        void MettiSopra(string immagine, float x, float quota) =>
+            Disegno(immagine, immagine, padre, new Vector2(x, quota - Affondo), -9);
+
+        MettiSopra("RoseRosa", 14f, 2f);
+        MettiSopra("Papaveri", 143.5f, 2f);
+        MettiSopra("Erba", 148f, 4f);
+        MettiSopra("Margherite", 154f, 2f);
+        MettiSopra("Gialli", 152f, 6f);
+        MettiSopra("Erba", 158f, 4f);
     }
 
     static void Ponte(Transform padre)
     {
-        var guardiano = Guardia("GuardiaScudo", padre, 142f).GetComponent<GuardiaScudo>();
+        var guardiano = Guardia("GuardiaScudo", padre, 187f).GetComponent<GuardiaScudo>();
 
         // Un quarto di unità in più: il bordo del muro del castello è in parte trasparente.
         TerraScura(padre, new Rect(FossatoInizio, FossatoFondo, FossatoFine - FossatoInizio + 0.25f, -FossatoFondo));
@@ -223,10 +254,10 @@ public static class CostruttoreGiardini
         // Alzato anche nell'editor, come all'inizio della partita.
         cerniera.rotation = Quaternion.Euler(0f, 0f, -90f);
 
-        var leva = Segno("Leva", padre, new Vector2(150f, 0f));
-        Disegno("Base", "LevaBase", leva, new Vector2(150f, -0.0625f), -2);
+        var leva = Segno("Leva", padre, new Vector2(195f, 0f));
+        Disegno("Base", "LevaBase", leva, new Vector2(195f, -0.0625f), -2);
         // Si inclina attorno al fondo dell'asta, nascosto dietro la base.
-        var manico = Disegno("Manico", "LevaManico", leva, new Vector2(150f, 0.25f), -3).transform;
+        var manico = Disegno("Manico", "LevaManico", leva, new Vector2(195f, 0.25f), -3).transform;
         manico.localRotation = Quaternion.Euler(0f, 0f, 35f);
         var bersaglio = leva.gameObject.AddComponent<BoxCollider2D>();
         bersaglio.isTrigger = true;
@@ -236,14 +267,14 @@ public static class CostruttoreGiardini
     }
 
     // Il soffitto del passaggio va disegnato davanti: a metà capriola le gambe sono più alte del passaggio.
-    static void CopiaDavanti(Tilemap terreno)
+    internal static void CopiaDavanti(Tilemap terreno, int inizio, int fine)
     {
         var oggetto = new GameObject("Davanti", typeof(Tilemap), typeof(TilemapRenderer));
         oggetto.transform.SetParent(terreno.transform.parent, false);
         oggetto.transform.localPosition = terreno.transform.localPosition;
         oggetto.GetComponent<TilemapRenderer>().sortingOrder = 5;
         var davanti = oggetto.GetComponent<Tilemap>();
-        for (int x = PassaggioInizio; x <= PassaggioFine; x++)
+        for (int x = inizio; x <= fine; x++)
             for (int y = 2; y <= 6; y++)
                 davanti.SetTile(new Vector3Int(x, y, 0), terreno.GetTile(new Vector3Int(x, y, 0)));
     }
@@ -265,14 +296,14 @@ public static class CostruttoreGiardini
         disegno.size = misura;
     }
 
-    static Transform Segno(string nome, Transform padre, Vector2 posizione)
+    internal static Transform Segno(string nome, Transform padre, Vector2 posizione)
     {
         var segno = Figlio(nome, padre);
         segno.position = posizione;
         return segno;
     }
 
-    static void Imposta(Component componente, params (string nome, object valore)[] campi)
+    internal static void Imposta(Component componente, params (string nome, object valore)[] campi)
     {
         var dati = new SerializedObject(componente);
         foreach (var (nome, valore) in campi)
@@ -282,6 +313,8 @@ public static class CostruttoreGiardini
                 campo.objectReferenceValue = riferimento;
             else if (valore is Vector2 vettore)
                 campo.vector2Value = vettore;
+            else if (valore is Rect area)
+                campo.rectValue = area;
             else
                 campo.enumValueIndex = (int)valore;
         }

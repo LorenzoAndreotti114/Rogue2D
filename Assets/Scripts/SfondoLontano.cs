@@ -10,7 +10,7 @@ using UnityEngine;
 public class SfondoLontano : MonoBehaviour
 {
     [SerializeField, Tooltip("Posizione della telecamera in cui lo sfondo è al suo posto: metà area, altezza del suolo.")]
-    Vector2 riferimento = new Vector2(79.5f, 3.5f);
+    Vector2 riferimento = new Vector2(102f, 3.5f);
 
     [SerializeField, Tooltip("Centro dello sfondo rispetto alla telecamera nel punto di riferimento (unità).")]
     Vector2 scarto = new Vector2(0f, -0.875f);
