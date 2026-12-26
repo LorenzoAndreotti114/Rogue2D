@@ -264,6 +264,15 @@ public static class CostruttoreGiardini
         bersaglio.offset = new Vector2(0f, 1f);
         bersaglio.size = new Vector2(1.6f, 2f);
         Imposta(leva.gameObject.AddComponent<Leva>(), ("guardiano", guardiano), ("ponte", ponte), ("manico", manico));
+
+        Uscita(padre);
+    }
+
+    // In fondo all'ingresso del castello si passa alla scena Castello.
+    static void Uscita(Transform padre)
+    {
+        var uscita = Segno("PassaggioCastello", padre, new Vector2(FossatoFine + 5f, 0f)).gameObject;
+        Imposta(uscita.AddComponent<PassaggioArea>(), ("scena", "Castello"), ("area", new Rect(0f, 0f, 5f, 5f)));
     }
 
     // Il soffitto del passaggio va disegnato davanti: a metà capriola le gambe sono più alte del passaggio.
@@ -313,6 +322,8 @@ public static class CostruttoreGiardini
                 campo.objectReferenceValue = riferimento;
             else if (valore is Vector2 vettore)
                 campo.vector2Value = vettore;
+            else if (valore is string testo)
+                campo.stringValue = testo;
             else if (valore is Rect area)
                 campo.rectValue = area;
             else

@@ -27,6 +27,14 @@ public class VitaCavaliere : MonoBehaviour
         Cambiata?.Invoke();
     }
 
+    /// <summary>Riprende la vita che aveva nell'area precedente, tacche guadagnate comprese.</summary>
+    public void Riprendi(int attuale, int massima)
+    {
+        Massima = massima;
+        Attuale = Mathf.Clamp(attuale, 1, massima);
+        Cambiata?.Invoke();
+    }
+
     void Imposta(int valore)
     {
         valore = Mathf.Clamp(valore, 0, Massima);

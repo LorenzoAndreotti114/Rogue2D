@@ -148,9 +148,12 @@ public static class CostruttoreCastello
             ("limiti", new Rect(IngressoInizio - 2, -6f, UscitaFine + 4 - IngressoInizio, 43f)));
         EditorUtility.SetDirty(telecamera);
 
-        // La capriola si è già trovata nei giardini.
-        Object.FindAnyObjectByType<AbilitaCavaliere>().Sblocca(Abilita.Capriola);
-        EditorUtility.SetDirty(Object.FindAnyObjectByType<AbilitaCavaliere>());
+        // Si entra dal corridoio del ponte. La capriola si è già trovata nei giardini:
+        // serve qui solo per provare la scena da sola, dai giardini arrivano le abilità vere.
+        var cavaliere = Object.FindAnyObjectByType<AbilitaCavaliere>();
+        cavaliere.transform.position = new Vector3(IngressoInizio + 2f, 0f);
+        cavaliere.Sblocca(Abilita.Capriola);
+        EditorUtility.SetDirty(cavaliere);
     }
 
     static void TorciaMuro(Transform padre, Vector2 posizione)
