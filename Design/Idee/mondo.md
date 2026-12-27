@@ -21,3 +21,15 @@ Inserire i mastini nella mappa, allungarla e renderla bella e divertente da gioc
 ## 2026-12-26: mappa del castello
 
 Iniziare a creare anche la mappa all'interno del castello su Unity, in modo molto semplice.
+
+## 2026-12-27: entrata del castello
+
+L'entrata al castello non mi piace molto: vorrei si capisse meglio.
+
+Del corpo di guardia con torrette, arco e grata: va benissimo come design. Partiamo dall'entrata.
+
+Tra le due varianti: l'entrata di fronte, con due torri e il grande arco, da inserire in Unity.
+
+## 2026-12-27: scritta dei giardini
+
+A inizio gioco, come quando si entra nel castello, deve comparire la scritta dei giardini.

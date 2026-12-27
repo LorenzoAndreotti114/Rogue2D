@@ -112,11 +112,9 @@ public static class CostruttoreGiardini
         Scava(155, 161, -2, 0);
         Riempi(157, 159, 3, 4);
 
-        // 4. Fossato con un gradino per risalire, poi il castello con l'ingresso aperto.
+        // 4. Fossato con un gradino per risalire, poi il selciato davanti al castello, che è un disegno (vedi Facciata).
         Scava(FossatoInizio, FossatoFine, FossatoFondo, 0);
         Riempi(FossatoInizio, FossatoInizio + 2, FossatoFondo, -2);
-        Riempi(FossatoFine, Fine, 5, 24);
-        Riempi(Fine - 10, Fine, 0, 24);
     }
 
     static void Ingresso(Transform padre)
@@ -303,11 +301,26 @@ public static class CostruttoreGiardini
         return zona;
     }
 
-    // In fondo all'ingresso del castello si passa alla scena Castello.
+    // Corpo di guardia visto di fronte, largo 14 unità: il cavaliere ci cammina davanti ed entra nell'arco.
     static void Uscita(Transform padre)
     {
-        var uscita = Segno("PassaggioCastello", padre, new Vector2(FossatoFine + 5f, 0f)).gameObject;
-        Imposta(uscita.AddComponent<PassaggioArea>(), ("scena", "Castello"), ("area", new Rect(0f, 0f, 5f, 5f)));
+        // Come il bordo del selciato, che è in parte trasparente.
+        const float inizio = FossatoFine + 0.125f;
+        const float arco = inizio + 6.375f;
+        Disegno("Facciata", "IngressoCastello", padre, new Vector2(inizio + 7f, 0f), -6);
+        // L'alone è già nel disegno: la luce serve solo a far tremare un poco la pietra.
+        CostruttoreCastello.TorciaMuro(padre, new Vector2(inizio + 4f, 3.125f), -5, 0.35f, 3f);
+        CostruttoreCastello.TorciaMuro(padre, new Vector2(inizio + 8.75f, 3.125f), -5, 0.35f, 3f);
+
+        // Oltre l'arco non si va.
+        var fine = Segno("FineArea", padre, new Vector2(arco + 4f, 12f)).gameObject;
+        fine.layer = LivelloTerreno;
+        fine.AddComponent<BoxCollider2D>().size = new Vector2(1f, 24f);
+
+        // Alta quanto l'inquadratura: nemmeno saltando si passa oltre la porta.
+        var uscita = Segno("PassaggioCastello", padre, new Vector2(arco - 1f, 0f)).gameObject;
+        Imposta(uscita.AddComponent<PassaggioArea>(), ("scena", "Castello"), ("nomeZona", "Il castello"),
+            ("area", new Rect(0f, 0f, 4.5f, 24f)), ("centro", 1f));
     }
 
     // Il soffitto del passaggio va disegnato davanti: a metà capriola le gambe sono più alte del passaggio.
@@ -359,6 +372,8 @@ public static class CostruttoreGiardini
                 campo.vector2Value = vettore;
             else if (valore is string testo)
                 campo.stringValue = testo;
+            else if (valore is float numero)
+                campo.floatValue = numero;
             else if (valore is Rect area)
                 campo.rectValue = area;
             else

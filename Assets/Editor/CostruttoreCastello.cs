@@ -163,15 +163,15 @@ public static class CostruttoreCastello
         EditorUtility.SetDirty(cavaliere);
     }
 
-    static void TorciaMuro(Transform padre, Vector2 posizione)
+    internal static void TorciaMuro(Transform padre, Vector2 posizione, int ordine = -50, float intensita = 1.6f, float raggio = 7.5f)
     {
         var fiamma = AssetDatabase.LoadAllAssetsAtPath("Assets/Sprites/Prova_Torcia.png")
             .OfType<Sprite>().OrderBy(sprite => sprite.name).ToArray();
         var torcia = Segno("Torcia", padre, posizione).gameObject;
         var disegno = torcia.AddComponent<SpriteRenderer>();
         disegno.sprite = fiamma[0];
-        disegno.sortingOrder = -50;
-        var luce = Luce("Luce", torcia.transform, posizione + Vector2.up * 0.5f, new Color(1f, 0.7f, 0.4f), 1.6f, 7.5f);
+        disegno.sortingOrder = ordine;
+        var luce = Luce("Luce", torcia.transform, posizione + Vector2.up * 0.5f, new Color(1f, 0.7f, 0.4f), intensita, raggio);
 
         var dati = new SerializedObject(torcia.AddComponent<Torcia>());
         var elenco = dati.FindProperty("fiamma");

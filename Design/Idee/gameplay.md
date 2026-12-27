@@ -102,3 +102,15 @@ I danni da contatto vanno tolti solo al manichino, non a tutti i nemici: le guar
 Bisogna mettere delle scritte o dei mini tutorial che facciano capire i tasti a cosa servono.
 
 Un menu iniziale, e un menu per la pausa premendo Esc.
+
+## 2026-12-27: giardini promossi, ora segreto e teletrasporto
+
+Ho giocato: per com'è adesso va benissimo fino alla fine dei giardini.
+
+Adesso pensare al segreto con la vita in più e al teletrasporto da una zona all'altra.
+
+## 2026-12-27: segreto più complicato e teletrasporto che cura
+
+Segreto: va benissimo, ma vorrei qualcosa di più complicato. Una volta entrato devono comparire nemici circondando l'eroe, un mix tra tutti quelli della prima area. Si deve poter raggiungere col salto a muro comunque.
+
+Teletrasporto: va benone come design, ma quando ci si teletrasporta si resettano i nemici e ci si cura anche.

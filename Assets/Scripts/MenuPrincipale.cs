@@ -8,12 +8,15 @@ public class MenuPrincipale : MenuBase
     public const string Scena = "Menu";
 
     [SerializeField, Tooltip("Scena con cui comincia la partita.")] string primaArea = "Giardini";
+    [SerializeField, Tooltip("Nome della prima zona, mostrato quando comincia la partita.")] string nomePrimaArea = "I giardini";
+
+    bool cominciata;
 
     protected override string Titolo => Application.productName;
     protected override Color Velo => new Color(0f, 0f, 0f, 0.25f);
     protected override (string, Action)[] Voci => new (string, Action)[]
     {
-        ("Gioca", () => SceneManager.LoadScene(primaArea)),
+        ("Gioca", Gioca),
         ("Comandi", MostraComandi),
         ("Esci", Esci),
     };
@@ -25,6 +28,15 @@ public class MenuPrincipale : MenuBase
         base.Update();
         if (PremutoEsc)
             TornaAlleVoci();
+    }
+
+    void Gioca()
+    {
+        // Un secondo clic durante la dissolvenza non deve far ripartire tutto.
+        if (cominciata)
+            return;
+        cominciata = true;
+        TransizioneArea.Avvia(nomePrimaArea, () => SceneManager.LoadScene(primaArea), sopraIMenu: true);
     }
 
     static void Esci()
