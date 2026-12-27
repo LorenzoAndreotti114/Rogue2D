@@ -49,6 +49,7 @@ public static class CostruttoreGiardini
         Viale(Figlio("3_Viale", radice));
         Ponte(Figlio("4_Ponte", radice));
         Decorazioni(Figlio("Decorazioni", radice));
+        Suggerimenti(Figlio("Suggerimenti", radice));
 
         EditorSceneManager.MarkSceneDirty(radice.gameObject.scene);
     }
@@ -196,13 +197,13 @@ public static class CostruttoreGiardini
         }
 
         Metti("Albero", -20, 26f, 83.5f, 109f, 138.5f, 163f, 181f);
-        Metti("Ciliegio", -20, 5f, 45f, 98f, 128f, 172.5f, 191f);
+        Metti("Ciliegio", -20, 5f, 45f, 98f, 128f, 172.5f, 187.5f);
         Metti("Lampione", -11, -5f, 52.5f, 92f, 124f, 168.5f, 184f);
         Metti("Panchina", -10, 32f, 101f, 131.5f, 178f);
         Metti("Vaso", -10, 120f, 198f);
         Metti("Rose", -10, 42.5f, 139.5f, 175.5f);
         Metti("RoseRosa", -9, 24f, 112f, 186f);
-        Metti("Papaveri", -9, 1.5f, 95f, 134.5f, 197f);
+        Metti("Papaveri", -9, 1.5f, 95f, 134.5f, 179f);
         Metti("Margherite", -9, 18f, 50f, 122f, 170.5f);
         Metti("Lavanda", -9, 34.5f, 82f, 126f, 162.5f, 182.5f);
         Metti("Tulipani", -9, 84.5f, 136.5f, 188.5f);
@@ -237,7 +238,8 @@ public static class CostruttoreGiardini
         var cerniera = Figlio("PonteLevatoio", padre);
         cerniera.position = new Vector3(FossatoFine, 0f);
         cerniera.gameObject.layer = LivelloTerreno;
-        Disegno("Assi", "Ponte", cerniera, new Vector2(FossatoFine - lunghezza * 0.5f, -spessore), 2);
+        Disegno("Assi", "Ponte", cerniera, new Vector2(FossatoFine - lunghezza * 0.5f, -0.75f), 2);
+        var aggancio = Segno("Aggancio", cerniera, new Vector2(FossatoFine - lunghezza + 0.625f, 0f));
         var piano = cerniera.gameObject.AddComponent<BoxCollider2D>();
         piano.offset = new Vector2(-lunghezza, -spessore) * 0.5f;
         piano.size = new Vector2(lunghezza, spessore);
@@ -254,6 +256,15 @@ public static class CostruttoreGiardini
         // Alzato anche nell'editor, come all'inizio della partita.
         cerniera.rotation = Quaternion.Euler(0f, 0f, -90f);
 
+        // Catena dalla punta del ponte alla carrucola sul muro; passa dietro al cavaliere.
+        var puleggia = new Vector2(FossatoFine - 0.375f, 9.4f);
+        Disegno("Carrucola", "Carrucola", padre, puleggia + new Vector2(0.0625f, -0.5625f), 3);
+        var catena = Disegno("Catena", "Catena", padre, puleggia, -4);
+        var maglie = catena.GetComponent<SpriteRenderer>();
+        maglie.drawMode = SpriteDrawMode.Tiled;
+        maglie.size = new Vector2(Vector2.Distance(puleggia, aggancio.position), maglie.sprite.bounds.size.y);
+        Imposta(catena.AddComponent<CatenaPonte>(), ("aggancio", aggancio));
+
         var leva = Segno("Leva", padre, new Vector2(195f, 0f));
         Disegno("Base", "LevaBase", leva, new Vector2(195f, -0.0625f), -2);
         // Si inclina attorno al fondo dell'asta, nascosto dietro la base.
@@ -261,11 +272,35 @@ public static class CostruttoreGiardini
         manico.localRotation = Quaternion.Euler(0f, 0f, 35f);
         var bersaglio = leva.gameObject.AddComponent<BoxCollider2D>();
         bersaglio.isTrigger = true;
-        bersaglio.offset = new Vector2(0f, 1f);
-        bersaglio.size = new Vector2(1.6f, 2f);
-        Imposta(leva.gameObject.AddComponent<Leva>(), ("guardiano", guardiano), ("ponte", ponte), ("manico", manico));
+        bersaglio.offset = new Vector2(0f, 1.25f);
+        bersaglio.size = new Vector2(2f, 2.5f);
+        var freccia = Disegno("Freccia", "Freccia", leva, new Vector2(195f, 3.4f), 4).GetComponent<SpriteRenderer>();
+        freccia.enabled = false;
+        Imposta(leva.gameObject.AddComponent<Leva>(), ("guardiano", guardiano), ("ponte", ponte), ("manico", manico),
+            ("freccia", freccia));
 
         Uscita(padre);
+    }
+
+    // Mini tutorial: ognuno compare dove il tasto serve per la prima volta.
+    static void Suggerimenti(Transform padre)
+    {
+        ZonaSuggerimento(padre, -14f, 6f, "A D", "Muoviti", Suggerimento.Condizione.Sempre);
+        ZonaSuggerimento(padre, 7f, 22f, "Spazio", "Salta", Suggerimento.Condizione.Sempre);
+        ZonaSuggerimento(padre, 23f, 34f, "J", "Attacca, fino a 3 colpi di fila", Suggerimento.Condizione.Sempre);
+        ZonaSuggerimento(padre, 76f, PassaggioFine + 1f, "K", "Capriola: passi sotto gli ostacoli e attraverso i nemici",
+            Suggerimento.Condizione.ConCapriola);
+        var leva = ZonaSuggerimento(padre, 189f, FossatoInizio, "J", "Colpisci la leva", Suggerimento.Condizione.LevaPronta);
+        Imposta(leva, ("leva", Object.FindAnyObjectByType<Leva>()));
+    }
+
+    internal static Suggerimento ZonaSuggerimento(Transform padre, float inizio, float fine, string tasti, string spiegazione,
+        Suggerimento.Condizione condizione)
+    {
+        var zona = Segno("Suggerimento", padre, new Vector2(inizio, 0f)).gameObject.AddComponent<Suggerimento>();
+        Imposta(zona, ("area", new Rect(0f, -5f, fine - inizio, 25f)), ("tasti", tasti), ("spiegazione", spiegazione),
+            ("condizione", (int)condizione));
+        return zona;
     }
 
     // In fondo all'ingresso del castello si passa alla scena Castello.

@@ -10,24 +10,37 @@ public class Leva : MonoBehaviour, IColpibile
     [SerializeField] GuardiaScudo guardiano;
     [SerializeField] PonteLevatoio ponte;
     [SerializeField, Tooltip("Parte che si inclina.")] Transform manico;
+    [SerializeField, Tooltip("Compare sopra la leva quando si può azionare.")] SpriteRenderer freccia;
     [SerializeField, Tooltip("Inclinazione da ferma; azionata va dal lato opposto (gradi).")] float inclinazione = 35f;
     [SerializeField, Min(0.01f), Tooltip("Durata dello scatto (secondi).")] float durata = 0.25f;
 
     const float DurataTremito = 0.3f;
     const float AmpiezzaTremito = 6f;
+    const float OndeggioFreccia = 0.15f;
+    const float DurataOndeggio = 1f;
+
+    Vector3 postoFreccia;
 
     float tempo = float.PositiveInfinity;   // dall'ultimo colpo
 
     public bool Azionata { get; private set; }
 
-    void Awake() => Inclina(inclinazione);
+    /// <summary>Vero quando un colpo abbasserebbe il ponte.</summary>
+    public bool Pronta => !Azionata && (guardiano == null || !guardiano.Viva);
+
+    void Awake()
+    {
+        Inclina(inclinazione);
+        postoFreccia = freccia.transform.localPosition;
+        freccia.enabled = false;
+    }
 
     public void Colpisci(Vector2 punto, Vector2 direzione)
     {
         if (Azionata)
             return;
         tempo = 0f;
-        if (guardiano != null && guardiano.Viva)
+        if (!Pronta)
             return;
         Azionata = true;
         ponte.Abbassa();
@@ -35,6 +48,10 @@ public class Leva : MonoBehaviour, IColpibile
 
     void Update()
     {
+        freccia.enabled = Pronta;
+        freccia.transform.localPosition = postoFreccia
+            + Vector3.up * (OndeggioFreccia * Mathf.Sin(Time.time / DurataOndeggio * 2f * Mathf.PI));
+
         if (tempo > Mathf.Max(durata, DurataTremito))
             return;
         tempo += Time.deltaTime;

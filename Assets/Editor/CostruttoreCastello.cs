@@ -51,8 +51,15 @@ public static class CostruttoreCastello
         Atrio(Figlio("1_Atrio", radice));
         SalaArmi(Figlio("2_SalaArmi", radice));
         Pozzo(Figlio("3_Pozzo", radice));
+        Suggerimenti(Figlio("Suggerimenti", radice));
 
         EditorSceneManager.MarkSceneDirty(radice.gameObject.scene);
+    }
+
+    static void Suggerimenti(Transform padre)
+    {
+        ZonaSuggerimento(padre, 85f, PozzoFine, "A D Spazio", "Spingi contro il muro in aria, poi salta",
+            Suggerimento.Condizione.ConSaltoMuro);
     }
 
     static void DisegnaTerreno()

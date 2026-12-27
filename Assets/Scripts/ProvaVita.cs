@@ -11,7 +11,7 @@ public class ProvaVita : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+        if (Time.timeScale > 0f && Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
             vita.Togli();
     }
 }

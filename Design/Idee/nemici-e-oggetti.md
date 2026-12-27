@@ -47,3 +47,9 @@ Tra i quattro mastini disegnati, a due misure: C2 (quello alto 30 pixel), con lo
 Animazioni: generare la posa idle e la corsa del mastino; lo voglio molto arrabbiato.
 
 Generare tutto quello che serve per il mastino.
+
+## 2026-12-27: ponte levatoio e leva più visibile
+
+Voglio il design del ponte levatoio, e che la leva sia più visibile.
+
+Tra le due varianti: la B, ponte con trave di ferro e leva con anelli dorati.

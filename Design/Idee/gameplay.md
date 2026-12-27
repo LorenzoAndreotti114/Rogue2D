@@ -96,3 +96,9 @@ Rendere l'area di prova molto più grande e piena di altri ostacoli: all'inizio 
 La mappa è troppo grande: accorciarla molto. Togliere che il manichino fa danni a contatto, lasciare delle spike da saltare e lasciare anche 2 guardie.
 
 I danni da contatto vanno tolti solo al manichino, non a tutti i nemici: le guardie li fanno.
+
+## 2026-12-27: tutorial dei tasti, menu iniziale e pausa
+
+Bisogna mettere delle scritte o dei mini tutorial che facciano capire i tasti a cosa servono.
+
+Un menu iniziale, e un menu per la pausa premendo Esc.
