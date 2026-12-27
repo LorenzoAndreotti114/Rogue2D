@@ -36,6 +36,9 @@ public class Guardia : MonoBehaviour, IColpibile
     [Header("Danno subito")]
     [SerializeField, Min(0f), Tooltip("Di quanto viene spinta via da un colpo (unità).")] float spinta = 0.8f;
 
+    [SerializeField, Min(0f), Tooltip("Distanza a cui si ferma da una fossa, per lasciare spazio a chi la salta (unità).")]
+    float distanzaFosse = 4.5f;
+
     [SerializeField] LayerMask terreno = 1 << 6;
 
     // Tempi delle clip Guardia_*, in secondi.
@@ -280,7 +283,23 @@ public class Guardia : MonoBehaviour, IColpibile
         return !Physics2D.Linecast((Vector2)transform.position + occhi, (Vector2)cavaliere.transform.position + occhi, terreno);
     }
 
-    bool Cammina(float velocita) => Sposta(Verso, velocita * Time.deltaTime);
+    bool Cammina(float velocita) => !FossaVicina() && Sposta(Verso, velocita * Time.deltaTime);
+
+    // Più larga della portata del colpo: chi atterra sul bordo non deve trovarsi già sotto la lama.
+    bool FossaVicina()
+    {
+        const float passo = 0.5f;
+        for (float distanza = MezzaLarghezza; distanza <= distanzaFosse; distanza += passo)
+        {
+            Vector2 punto = (Vector2)transform.position + new Vector2(Verso * distanza, 0.5f);
+            // Oltre un muro o un gradino non si passa comunque.
+            if (Physics2D.OverlapPoint(punto, terreno))
+                return false;
+            if (!Physics2D.Raycast(punto, Vector2.down, 0.7f, terreno))
+                return true;
+        }
+        return false;
+    }
 
     // Falso se davanti c'è un muro o il vuoto: in quel caso resta ferma.
     bool Sposta(float lato, float passo)

@@ -114,3 +114,7 @@ Adesso pensare al segreto con la vita in più e al teletrasporto da una zona all
 Segreto: va benissimo, ma vorrei qualcosa di più complicato. Una volta entrato devono comparire nemici circondando l'eroe, un mix tra tutti quelli della prima area. Si deve poter raggiungere col salto a muro comunque.
 
 Teletrasporto: va benone come design, ma quando ci si teletrasporta si resettano i nemici e ci si cura anche.
+
+## 2026-12-28: seconda guardia e rovi
+
+C'è un problema col secondo nemico: quando ci si avvicina blocca il salto dei rovi e non si riesce a passare senza prendere danno.
