@@ -27,6 +27,23 @@ public abstract class MenuBase : MonoBehaviour
     GameObject comandi;
     GameObject selezionato;
 
+    // Anche cambiando scena il gioco deve ripartire.
+    protected virtual void OnDestroy()
+    {
+        if (Time.timeScale == 0f)
+            FermaGioco(false);
+    }
+
+    // I comandi del cavaliere si spengono: un tasto premuto a gioco fermo non deve valere dopo.
+    protected static void FermaGioco(bool fermo)
+    {
+        Time.timeScale = fermo ? 0f : 1f;
+        if (fermo)
+            TransizioneArea.Comandi.Disable();
+        else
+            TransizioneArea.Comandi.Enable();
+    }
+
     protected abstract string Titolo { get; }
     protected abstract Color Velo { get; }
     protected abstract (string nome, Action azione)[] Voci { get; }
@@ -46,6 +63,14 @@ public abstract class MenuBase : MonoBehaviour
     }
 
     protected void Chiudi() => tela.gameObject.SetActive(false);
+
+    /// <summary>Chiude il menu per sempre: per quelli creati ogni volta che servono.</summary>
+    protected void Elimina()
+    {
+        Chiudi();
+        Destroy(tela.gameObject);
+        Destroy(gameObject);
+    }
 
     /// <summary>Dalla pagina dei comandi torna alle voci; falso se era già lì.</summary>
     protected bool TornaAlleVoci()

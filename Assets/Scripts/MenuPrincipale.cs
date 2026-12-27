@@ -36,6 +36,7 @@ public class MenuPrincipale : MenuBase
         if (cominciata)
             return;
         cominciata = true;
+        StatoPartita.Azzera();
         TransizioneArea.Avvia(nomePrimaArea, () => SceneManager.LoadScene(primaArea), sopraIMenu: true);
     }
 

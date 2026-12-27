@@ -41,8 +41,14 @@ public class PonteLevatoio : MonoBehaviour
         float t = Mathf.Clamp01(tempo / durata);
         // Cade sempre più in fretta, come un peso.
         Ruota(GradiAlzato * (1f - t * t));
-        if (t < 1f)
-            return;
+        if (t >= 1f)
+            MettiAbbassato();
+    }
+
+    /// <summary>Abbassato del tutto, senza vederlo scendere.</summary>
+    public void MettiAbbassato()
+    {
+        Ruota(0f);
         inMovimento = false;
         Abbassato = true;
         piano.enabled = true;

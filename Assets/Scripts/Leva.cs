@@ -35,6 +35,16 @@ public class Leva : MonoBehaviour, IColpibile
         freccia.enabled = false;
     }
 
+    // Tornando nei giardini il ponte già abbassato resta giù.
+    void Start()
+    {
+        if (!StatoPartita.PonteAbbassato)
+            return;
+        Azionata = true;
+        Inclina(-inclinazione);
+        ponte.MettiAbbassato();
+    }
+
     public void Colpisci(Vector2 punto, Vector2 direzione)
     {
         if (Azionata)
@@ -43,6 +53,7 @@ public class Leva : MonoBehaviour, IColpibile
         if (!Pronta)
             return;
         Azionata = true;
+        StatoPartita.PonteAbbassato = true;
         ponte.Abbassa();
     }
 

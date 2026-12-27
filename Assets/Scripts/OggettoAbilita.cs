@@ -16,6 +16,9 @@ public class OggettoAbilita : MonoBehaviour
     {
         cavaliere = FindAnyObjectByType<DannoCavaliere>();
         posto = transform.position;
+        // Tornando in un'area già visitata non deve ricomparire.
+        if (cavaliere != null && cavaliere.TryGetComponent(out AbilitaCavaliere possedute) && possedute.Ha(abilita))
+            gameObject.SetActive(false);
     }
 
     void Update()

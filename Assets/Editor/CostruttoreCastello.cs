@@ -94,6 +94,7 @@ public static class CostruttoreCastello
         // Ultima luce del tramonto che entra dal ponte.
         Luce("LuceIngresso", padre, new Vector2(-11f, 2.5f), new Color(1f, 0.62f, 0.35f), 1.1f, 9f);
         Segno("PostoSegreto", padre, new Vector2(-4f, 5f));
+        CreaBraciere(padre, 1f, "Il castello");
 
         Guardia("Guardia", padre, 14f);
         Spuntoni(padre, 24, 27, 0);
@@ -173,13 +174,9 @@ public static class CostruttoreCastello
         disegno.sortingOrder = ordine;
         var luce = Luce("Luce", torcia.transform, posizione + Vector2.up * 0.5f, new Color(1f, 0.7f, 0.4f), intensita, raggio);
 
-        var dati = new SerializedObject(torcia.AddComponent<Torcia>());
-        var elenco = dati.FindProperty("fiamma");
-        elenco.arraySize = fiamma.Length;
-        for (int i = 0; i < fiamma.Length; i++)
-            elenco.GetArrayElementAtIndex(i).objectReferenceValue = fiamma[i];
-        dati.FindProperty("luce").objectReferenceValue = luce;
-        dati.ApplyModifiedPropertiesWithoutUndo();
+        var componente = torcia.AddComponent<Torcia>();
+        Imposta(componente, ("luce", luce));
+        ImpostaElenco(componente, "fiamma", fiamma);
     }
 
     static Light2D Luce(string nome, Transform padre, Vector2 posizione, Color colore, float intensita, float raggio)

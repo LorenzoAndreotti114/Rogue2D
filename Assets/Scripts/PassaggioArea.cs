@@ -1,6 +1,4 @@
-using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Porta verso un'altra area: quando il cavaliere la tocca i comandi si spengono, lui cammina da solo fino
@@ -98,29 +96,7 @@ public class PassaggioArea : MonoBehaviour
     void Passa()
     {
         passato = true;
-        var vita = cavaliere.GetComponent<VitaCavaliere>();
-        Porta(vita.Attuale, vita.Massima, cavaliere.GetComponent<AbilitaCavaliere>());
-        SceneManager.LoadScene(scena);
-    }
-
-    // Consegna vita e abilità al cavaliere della scena nuova, prima che cominci il primo fotogramma.
-    static void Porta(int attuale, int massima, AbilitaCavaliere possedute)
-    {
-        var tutte = (Abilita[])Enum.GetValues(typeof(Abilita));
-        Abilita[] ottenute = possedute == null ? tutte : Array.FindAll(tutte, possedute.Ha);
-        SceneManager.sceneLoaded += Consegna;
-
-        void Consegna(Scene nuova, LoadSceneMode modo)
-        {
-            SceneManager.sceneLoaded -= Consegna;
-            var vita = FindAnyObjectByType<VitaCavaliere>();
-            if (vita == null)
-                return;
-            vita.Riprendi(attuale, massima);
-            if (vita.TryGetComponent(out AbilitaCavaliere abilita))
-                foreach (Abilita quale in ottenute)
-                    abilita.Sblocca(quale);
-        }
+        CambioArea.Entra(scena, cavaliere.GetComponent<VitaCavaliere>());
     }
 
     void OnDrawGizmos()

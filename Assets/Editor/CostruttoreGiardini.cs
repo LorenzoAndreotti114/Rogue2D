@@ -1,6 +1,8 @@
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using static CostruttoreAreaProva;
@@ -123,6 +125,7 @@ public static class CostruttoreGiardini
 
         Guardia("Guardia", padre, 29f);
         Segno("PostoSegreto", padre, new Vector2(-11f, 5f));
+        CreaBraciere(padre, 7.5f, "I giardini");
     }
 
     static void Cortile(Transform padre)
@@ -283,8 +286,8 @@ public static class CostruttoreGiardini
     // Mini tutorial: ognuno compare dove il tasto serve per la prima volta.
     static void Suggerimenti(Transform padre)
     {
-        ZonaSuggerimento(padre, -14f, 6f, "A D", "Muoviti", Suggerimento.Condizione.Sempre);
-        ZonaSuggerimento(padre, 7f, 22f, "Spazio", "Salta", Suggerimento.Condizione.Sempre);
+        ZonaSuggerimento(padre, -14f, 5f, "A D", "Muoviti", Suggerimento.Condizione.Sempre);
+        ZonaSuggerimento(padre, 11f, 22f, "Spazio", "Salta", Suggerimento.Condizione.Sempre);
         ZonaSuggerimento(padre, 23f, 34f, "J", "Attacca, fino a 3 colpi di fila", Suggerimento.Condizione.Sempre);
         ZonaSuggerimento(padre, 76f, PassaggioFine + 1f, "K", "Capriola: passi sotto gli ostacoli e attraverso i nemici",
             Suggerimento.Condizione.ConCapriola);
@@ -299,6 +302,53 @@ public static class CostruttoreGiardini
         Imposta(zona, ("area", new Rect(0f, -5f, fine - inizio, 25f)), ("tasti", tasti), ("spiegazione", spiegazione),
             ("condizione", (int)condizione));
         return zona;
+    }
+
+    // Un braciere per area, vicino all'inizio, col suo suggerimento. L'immagine Braciere.png ha 17 fotogrammi:
+    // i primi 9 vanno da spento ad acceso, gli altri sono la fiamma in ciclo.
+    internal static void CreaBraciere(Transform padre, float x, string nomeZona)
+    {
+        const int Accensione = 9;
+        var immagini = AssetDatabase.LoadAllAssetsAtPath("Assets/Sprites/Braciere.png")
+            .OfType<Sprite>().OrderBy(sprite => sprite.rect.x).ToArray();
+
+        var oggetto = Segno("Braciere", padre, new Vector2(x, 0f)).gameObject;
+        var disegno = oggetto.AddComponent<SpriteRenderer>();
+        disegno.sprite = immagini[0];
+        disegno.sortingOrder = -7;
+        var bersaglio = oggetto.AddComponent<BoxCollider2D>();
+        bersaglio.isTrigger = true;
+        bersaglio.offset = new Vector2(0f, 1.5f);
+        bersaglio.size = new Vector2(2.25f, 3f);
+
+        var luce = Segno("Luce", oggetto.transform, new Vector2(x, 3.5f)).gameObject.AddComponent<Light2D>();
+        luce.lightType = Light2D.LightType.Point;
+        luce.color = new Color(0.35f, 0.8f, 1f);
+        luce.intensity = 1.2f;
+        luce.pointLightInnerRadius = 0.5f;
+        luce.pointLightOuterRadius = 6f;
+
+        var braciere = oggetto.AddComponent<Braciere>();
+        Imposta(braciere, ("nomeZona", nomeZona), ("luce", luce));
+        ImpostaElenco(braciere, "accensione", immagini.Take(Accensione).ToArray());
+        ImpostaElenco(braciere, "fiamma", immagini.Skip(Accensione).ToArray());
+
+        foreach (var (condizione, spiegazione) in new[]
+        {
+            (Suggerimento.Condizione.BraciereSpento, "Colpisci il braciere"),
+            (Suggerimento.Condizione.BraciereAcceso, "Vai in un'altra zona"),
+        })
+            Imposta(ZonaSuggerimento(padre, x - 2.5f, x + 2.5f, "J", spiegazione, condizione), ("braciere", braciere));
+    }
+
+    internal static void ImpostaElenco(Component componente, string nome, Object[] valori)
+    {
+        var dati = new SerializedObject(componente);
+        var elenco = dati.FindProperty(nome);
+        elenco.arraySize = valori.Length;
+        for (int i = 0; i < valori.Length; i++)
+            elenco.GetArrayElementAtIndex(i).objectReferenceValue = valori[i];
+        dati.ApplyModifiedPropertiesWithoutUndo();
     }
 
     // Corpo di guardia visto di fronte, largo 14 unità: il cavaliere ci cammina davanti ed entra nell'arco.
