@@ -5,13 +5,15 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Quello che il gioco ricorda passando da un'area all'altra: bracieri accesi e ponte abbassato.
+/// Quello che il gioco ricorda passando da un'area all'altra: bracieri accesi, ponte abbassato e cuori presi.
 /// Vale per la partita in corso: non è un salvataggio e si azzera cominciandone una nuova.
 /// </summary>
 [NoAutoStaticsCleanup]     // ci pensa Azzera
 public static class StatoPartita
 {
     static readonly Dictionary<string, string> bracieri = new Dictionary<string, string>();   // scena, nome della zona
+
+    static readonly HashSet<string> cuori = new HashSet<string>();
 
     public static bool PonteAbbassato { get; set; }
 
@@ -24,10 +26,15 @@ public static class StatoPartita
 
     public static void AccendiBraciere(string scena, string nomeZona) => bracieri[scena] = nomeZona;
 
+    public static bool CuorePreso(string segreto) => cuori.Contains(segreto);
+
+    public static void PrendiCuore(string segreto) => cuori.Add(segreto);
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     public static void Azzera()
     {
         bracieri.Clear();
+        cuori.Clear();
         PonteAbbassato = false;
     }
 }

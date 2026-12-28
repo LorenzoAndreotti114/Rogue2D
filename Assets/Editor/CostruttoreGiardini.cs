@@ -26,6 +26,11 @@ public static class CostruttoreGiardini
     // Fossato davanti al castello, largo quanto il ponte.
     const int FossatoInizio = 200, FossatoFine = 210, FossatoFondo = -4;
     const int Fine = 230;
+    // Grotta del segreto, scavata nel muro iniziale: dietro il gradino un passaggio basso, che si fa
+    // solo con la capriola, e poi l'arena. Da fuori si vede solo l'inizio del passaggio.
+    const int MuroInizio = -52, MuroFine = -14, MuroCima = 24;
+    const int ArenaInizio = -42, ArenaFine = -18, NicchiaInizio = -16;
+    const int GrottaQuota = 2, SoffittoPassaggio = 4, SoffittoArena = 10;
 
     [MenuItem("Rogue2D/Ricostruisci giardini")]
     public static void Ricostruisci()
@@ -44,9 +49,17 @@ public static class CostruttoreGiardini
         DisegnaTerreno();
 
         var radice = new GameObject(NomeScena).transform;
-        CopiaDavanti(CreaTerreno(radice, FossatoFine), PassaggioInizio, PassaggioFine);
+        // Il muro finto si disegna quando della grotta è scavata solo la nicchia che si vede da fuori.
+        Scava(NicchiaInizio, MuroFine, GrottaQuota, SoffittoPassaggio);
+        var copertura = MuroFinto(radice);
+        Scava(ArenaFine, MuroFine, GrottaQuota, SoffittoPassaggio);
+        Scava(ArenaInizio, ArenaFine, GrottaQuota, SoffittoArena);
+        var terreno = CreaTerreno(radice, FossatoFine);
+        CopiaDavanti(terreno, PassaggioInizio, PassaggioFine);
+        CopiaDavanti(terreno, ArenaFine, MuroFine, SoffittoPassaggio);
         Sfondo(radice);
         Ingresso(Figlio("1_Ingresso", radice));
+        Grotta(radice, copertura);
         Cortile(Figlio("2_Cortile", radice));
         Viale(Figlio("3_Viale", radice));
         Ponte(Figlio("4_Ponte", radice));
@@ -88,11 +101,11 @@ public static class CostruttoreGiardini
 
     static void DisegnaTerreno()
     {
-        Riempi(-26, Fine, -16, 0);          // suolo
-        Riempi(-26, -14, 0, 24);            // muro iniziale
+        Riempi(MuroInizio, Fine, -16, 0);          // suolo
+        Riempi(MuroInizio, MuroFine, 0, MuroCima);            // muro iniziale
 
-        // 1. Ingresso: sporgenza del segreto (serve più del salto semplice) e due gradini.
-        Riempi(-14, -7, 3, 5);
+        // 1. Ingresso: gradino davanti alla grotta del segreto e due gradini.
+        Riempi(MuroFine, -7, 0, GrottaQuota);
         Riempi(9, 12, 0, 1);
         Riempi(12, 16, 0, 2);
 
@@ -124,8 +137,89 @@ public static class CostruttoreGiardini
         SiepeSolida(padre, new Rect(20f, 0f, 2f, 2f), 0);
 
         Guardia("Guardia", padre, 29f);
-        Segno("PostoSegreto", padre, new Vector2(-11f, 5f));
         CreaBraciere(padre, 7.5f, "I giardini");
+    }
+
+    static Transform MuroFinto(Transform padre)
+    {
+        var copertura = Figlio("MuroFinto", padre);
+        var oggetto = new GameObject("Tilemap", typeof(Grid), typeof(Tilemap), typeof(TilemapRenderer));
+        oggetto.transform.SetParent(copertura);
+        oggetto.transform.localPosition = new Vector3(-0.5f, -0.5f);
+        oggetto.GetComponent<TilemapRenderer>().sortingOrder = 6;    // davanti a tutto, cavaliere compreso
+        // Una tessera in più per lato; in basso si ferma al pavimento.
+        DisegnaTessere(oggetto.GetComponent<Tilemap>(), new RectInt(ArenaInizio, GrottaQuota,
+            NicchiaInizio - ArenaInizio + 1, SoffittoArena - GrottaQuota + 1), Fine);
+        return copertura;
+    }
+
+    // Segreto: tre ondate di nemici attorno al cavaliere e un cuore. Ci si entra solo con la capriola.
+    static void Grotta(Transform padre, Transform copertura)
+    {
+        const float centro = (ArenaInizio + ArenaFine) * 0.5f, larghezza = ArenaFine - ArenaInizio;
+        var grotta = Segno("Grotta", padre, new Vector2(centro, GrottaQuota));
+        copertura.SetParent(grotta);
+
+        TerraScura(grotta, Rect.MinMaxRect(ArenaInizio, GrottaQuota, ArenaFine, SoffittoArena));
+        TerraScura(grotta, Rect.MinMaxRect(ArenaFine, GrottaQuota, MuroFine, SoffittoPassaggio));
+        // Indizio: qualche radice che pende all'imbocco.
+        Disegno("RadiciPendenti", "RadiciPendenti", grotta, new Vector2(MuroFine - 1f, SoffittoPassaggio - 0.5f), -3);
+
+        // Dietro il terreno: aprendosi scendono sotto il pavimento. Sporgono nell'arena, così rotolandoci
+        // contro ci si rialza fuori dal passaggio basso.
+        var radici = Segno("Radici", grotta, new Vector2(ArenaFine - 0.25f, GrottaQuota)).gameObject;
+        radici.layer = LivelloTerreno;
+        var barriera = radici.AddComponent<BoxCollider2D>();
+        barriera.offset = new Vector2(0f, 1.5f);
+        barriera.size = new Vector2(1f, 3f);
+        barriera.enabled = false;
+        Disegno("Disegno", "Radici", radici.transform, radici.transform.position + Vector3.down * 3.5f, -2);
+
+        var zolle = Segno("Zolle", grotta, grotta.position);
+        for (int i = 0; i < 2; i++)
+            Disegno("Zolla", "Zolla", zolle, grotta.position, -2).SetActive(false);
+
+        var ondate = Segno("Ondate", grotta, grotta.position);
+        Ondata("Cane", "Cane");
+        Ondata("Guardia", "Guardia");
+        Ondata("GuardiaScudo", "Cane");
+
+        var cuore = Disegno("Cuore", "Cuore", grotta, new Vector2(centro, GrottaQuota + 1.25f), 1);
+        var luce = Segno("Luce", cuore.transform, cuore.transform.position).gameObject.AddComponent<Light2D>();
+        luce.lightType = Light2D.LightType.Point;
+        luce.color = new Color(1f, 0.35f, 0.35f);
+        luce.intensity = 1f;
+        luce.pointLightInnerRadius = 0.5f;
+        luce.pointLightOuterRadius = 4f;
+        cuore.SetActive(false);
+
+        Imposta(grotta.gameObject.AddComponent<GrottaSegreta>(),
+            ("interno", Rect.MinMaxRect(ArenaInizio - centro, 0f, MuroFine - centro, SoffittoArena - GrottaQuota)),
+            ("innesco", new Rect(-larghezza * 0.5f, 0f, larghezza * 0.5f + 1f, SoffittoArena - GrottaQuota)),
+            ("arena", new Rect(3f - larghezza * 0.5f, 0f, larghezza - 6f, 1f)),
+            ("copertura", copertura), ("radici", barriera), ("ondate", ondate), ("zolle", zolle), ("cuore", cuore));
+
+        // Il primo spunta davanti al cavaliere, il secondo alle spalle.
+        void Ondata(params string[] nomi)
+        {
+            var gruppo = Segno("Ondata", ondate, grotta.position);
+            foreach (string nome in nomi)
+            {
+                var nemico = Guardia(nome, gruppo, centro);
+                nemico.transform.position = grotta.position;
+                // Chiusi dentro col cavaliere: lo vedono e lo inseguono per tutta l'arena.
+                var campi = nome switch
+                {
+                    "Cane" => new[] { "vista", "udito", "guinzaglio" },
+                    "GuardiaScudo" => new[] { "vista", "udito", "raggioGuardia" },
+                    _ => new[] { "vista", "udito" },
+                };
+                var mente = (Component)nemico.GetComponent<INemico>();
+                foreach (string campo in campi)
+                    Imposta(mente, (campo, larghezza));
+                nemico.SetActive(false);
+            }
+        }
     }
 
     static void Cortile(Transform padre)
@@ -208,14 +302,16 @@ public static class CostruttoreGiardini
         Metti("Margherite", -9, 18f, 50f, 122f, 170.5f);
         Metti("Lavanda", -9, 34.5f, 82f, 126f, 162.5f, 182.5f);
         Metti("Tulipani", -9, 84.5f, 136.5f, 188.5f);
-        Metti("Gialli", -9, -9f, 104f, 129.5f, 180f);
-        Metti("Felce", -9, -12.5f, 67f, 164f);
+        Metti("Gialli", -9, 104f, 129.5f, 180f);
+        Metti("Felce", -9, 67f, 164f);
         Metti("Erba", -8, 7.5f, 28.5f, 57.5f, 90.5f, 116f, 133f, 141f, 161.7f, 173.5f, 190f);
 
         // Sopra gradini e piattaforme.
         void MettiSopra(string immagine, float x, float quota) =>
             Disegno(immagine, immagine, padre, new Vector2(x, quota - Affondo), -9);
 
+        MettiSopra("Gialli", -9f, 2f);
+        MettiSopra("Felce", -12f, 2f);
         MettiSopra("RoseRosa", 14f, 2f);
         MettiSopra("Papaveri", 143.5f, 2f);
         MettiSopra("Erba", 148f, 4f);
@@ -373,8 +469,8 @@ public static class CostruttoreGiardini
             ("area", new Rect(0f, 0f, 4.5f, 24f)), ("centro", 1f));
     }
 
-    // Il soffitto del passaggio va disegnato davanti: a metà capriola le gambe sono più alte del passaggio.
-    internal static void CopiaDavanti(Tilemap terreno, int inizio, int fine)
+    // Il soffitto del passaggio, che comincia a quella quota, va disegnato davanti: a metà capriola le gambe sono più alte.
+    internal static void CopiaDavanti(Tilemap terreno, int inizio, int fine, int soffitto = 2)
     {
         var oggetto = new GameObject("Davanti", typeof(Tilemap), typeof(TilemapRenderer));
         oggetto.transform.SetParent(terreno.transform.parent, false);
@@ -382,7 +478,7 @@ public static class CostruttoreGiardini
         oggetto.GetComponent<TilemapRenderer>().sortingOrder = 5;
         var davanti = oggetto.GetComponent<Tilemap>();
         for (int x = inizio; x <= fine; x++)
-            for (int y = 2; y <= 6; y++)
+            for (int y = soffitto; y <= soffitto + 4; y++)
                 davanti.SetTile(new Vector3Int(x, y, 0), terreno.GetTile(new Vector3Int(x, y, 0)));
     }
 

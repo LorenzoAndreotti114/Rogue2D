@@ -29,6 +29,9 @@ public class TelecameraSegue : MonoBehaviour
     float quota;            // ultima altezza seguita
     Vector2 velocita;
 
+    /// <summary>Parte di mondo che si può inquadrare, in coordinate mondo.</summary>
+    public Rect Limiti { get => limiti; set => limiti = value; }
+
     void Awake() => telecamera = GetComponent<Camera>();
 
     void Start()

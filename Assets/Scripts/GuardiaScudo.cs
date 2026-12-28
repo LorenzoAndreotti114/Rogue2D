@@ -7,7 +7,7 @@ using UnityEngine;
 /// Gli sprite guardano a destra: verso sinistra vengono specchiati.
 /// </summary>
 [RequireComponent(typeof(Animator), typeof(SpriteRenderer), typeof(BoxCollider2D))]
-public class GuardiaScudo : MonoBehaviour, IColpibile
+public class GuardiaScudo : MonoBehaviour, IColpibile, INemico
 {
     enum Stato { Guardia, Avanza, Attacca, Attende, Para, AlzaScudo, AbbassaScudo, Gira, Ferita, Morta }
 
@@ -90,6 +90,7 @@ public class GuardiaScudo : MonoBehaviour, IColpibile
 
     public int Vita => vitaAttuale;
     public bool Viva => stato != Stato.Morta;
+    bool INemico.Vivo => Viva;
 
     /// <summary>Quello che sta facendo, per le prove.</summary>
     public string Azione => stato.ToString();
@@ -138,6 +139,13 @@ public class GuardiaScudo : MonoBehaviour, IColpibile
         diFretta = false;
         animazione = null;
         Passa(Stato.Guardia);
+    }
+
+    public void Schiera(Vector3 nuovoPosto, bool versoSinistra)
+    {
+        posto = nuovoPosto;
+        versoSinistraIniziale = versoSinistra;
+        Ripristina();
     }
 
     void Update()

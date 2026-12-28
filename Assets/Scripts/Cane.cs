@@ -7,7 +7,7 @@ using UnityEngine;
 /// Gli sprite guardano a destra: verso sinistra vengono specchiati.
 /// </summary>
 [RequireComponent(typeof(Animator), typeof(SpriteRenderer), typeof(Collider2D))]
-public class Cane : MonoBehaviour, IColpibile
+public class Cane : MonoBehaviour, IColpibile, INemico
 {
     enum Stato { Riposa, Insegue, Ringhia, Balza, Scoperto, Ferito, Morto }
 
@@ -107,6 +107,13 @@ public class Cane : MonoBehaviour, IColpibile
         ultimaVista = float.NegativeInfinity;
         animazione = null;
         Passa(Stato.Riposa);
+    }
+
+    public void Schiera(Vector3 nuovoPosto, bool versoSinistra)
+    {
+        posto = nuovoPosto;
+        versoSinistraIniziale = versoSinistra;
+        Ripristina();
     }
 
     void Update()

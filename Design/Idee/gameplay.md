@@ -118,3 +118,7 @@ Teletrasporto: va benone come design, ma quando ci si teletrasporta si resettano
 ## 2026-12-28: seconda guardia e rovi
 
 C'è un problema col secondo nemico: quando ci si avvicina blocca il salto dei rovi e non si riesce a passare senza prendere danno.
+
+## 2026-12-28: ingresso del segreto
+
+Invece di salire lassù, mettere come un gradino; per entrare nella grotta deve servire la capriola, non il doppio salto o il salto a muro.

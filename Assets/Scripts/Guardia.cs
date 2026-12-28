@@ -6,7 +6,7 @@ using UnityEngine;
 /// Gli sprite guardano a destra: verso sinistra vengono specchiati.
 /// </summary>
 [RequireComponent(typeof(Animator), typeof(SpriteRenderer), typeof(Collider2D))]
-public class Guardia : MonoBehaviour, IColpibile
+public class Guardia : MonoBehaviour, IColpibile, INemico
 {
     enum Stato { Ronda, Insegue, Attacca, Attende, Ferita, Morta }
 
@@ -77,6 +77,7 @@ public class Guardia : MonoBehaviour, IColpibile
 
     public int Vita => vitaAttuale;
     public bool Viva => stato != Stato.Morta;
+    bool INemico.Vivo => Viva;
 
     void Awake()
     {
@@ -115,6 +116,13 @@ public class Guardia : MonoBehaviour, IColpibile
         ultimaVista = float.NegativeInfinity;
         animazione = null;
         Passa(Stato.Ronda);
+    }
+
+    public void Schiera(Vector3 nuovoPosto, bool versoSinistra)
+    {
+        posto = nuovoPosto;
+        versoSinistraIniziale = versoSinistra;
+        Ripristina();
     }
 
     void Update()

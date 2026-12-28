@@ -13,7 +13,7 @@ public static class CostruttoreAreaProva
 {
     const string Radice = "AreaProva";
     const int LivelloTerreno = 6;
-    const int XMin = -30, XMax = 240, YMin = -24, YMax = 40;
+    const int XMin = -56, XMax = 240, YMin = -24, YMax = 40;
 
     // I metodi internal servono anche a CostruttoreGiardini.
     static readonly bool[,] pieni = new bool[XMax - XMin, YMax - YMin];
@@ -100,19 +100,25 @@ public static class CostruttoreAreaProva
         mappa.transform.SetParent(oggetto.transform);
         // Ogni tessera sta sull'incrocio di quattro blocchi, quindi la griglia è spostata di mezza unità.
         mappa.transform.localPosition = new Vector3(-0.5f, -0.5f);
+        var tilemap = mappa.GetComponent<Tilemap>();
+        DisegnaTessere(tilemap, new RectInt(XMin, YMin, XMax - XMin, YMax - YMin), inizioCastello);
+        CreaCollider(oggetto);
+        return tilemap;
+    }
+
+    // Disegna i blocchi pieni in questo momento, solo dentro la zona data.
+    internal static void DisegnaTessere(Tilemap tilemap, RectInt zona, int inizioCastello = XMin)
+    {
         var castello = CaricaTessere("Pavimento_", "Pavimento_Castello");
         var giardini = inizioCastello > XMin ? CaricaTessere("Giardini_", "Giardini_Terreno") : castello;
-        var tilemap = mappa.GetComponent<Tilemap>();
-        for (int x = XMin; x < XMax; x++)
-            for (int y = YMin; y < YMax; y++)
+        for (int x = zona.xMin; x < zona.xMax; x++)
+            for (int y = zona.yMin; y < zona.yMax; y++)
             {
                 int angoli = (Pieno(x - 1, y) ? 1 : 0) | (Pieno(x, y) ? 2 : 0)
                     | (Pieno(x - 1, y - 1) ? 4 : 0) | (Pieno(x, y - 1) ? 8 : 0);
                 if (Tessere[angoli] >= 0)
                     tilemap.SetTile(new Vector3Int(x, y, 0), (x < inizioCastello ? giardini : castello)[Tessere[angoli]]);
             }
-        CreaCollider(oggetto);
-        return tilemap;
     }
 
     // Unisce i blocchi in pochi rettangoli: prima in larghezza, poi in altezza.
