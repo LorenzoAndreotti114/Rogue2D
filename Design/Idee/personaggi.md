@@ -65,3 +65,19 @@ Creare il modello del companion su Pixellab: la classica ultima ruota del carro,
 Proposta di Claude: scudiero sgangherato a cavalcioni di un cavalluccio di legno, coi baffi, una pentola come elmo e una giubba senape; gira su se stesso e colpisce col bastone. Varianti in `Riferimenti/companion/varianti.png`, da scegliere. Il suo obiettivo è ancora da decidere.
 
 Tra le quattro varianti ho scelto la C, così com'è: cavalluccio intero e pugno alzato, senza altre modifiche.
+
+## 2026-12-28: animazioni del companion
+
+Creare tutte le animazioni che servono per portarlo in game.
+
+Le altre animazioni sono perfette, rifare solo l'attacco: dopo i due giri carica al galoppo in avanti di circa 3 unità, col bastone lungo uguale (proposta di Claude, scelta da me).
+
+Togliere i giri: deve solo caricare in avanti, trapassando i nemici e facendogli danni.
+
+La carica va bene. Manca il salto a muro: serve, se il companion ci deve seguire.
+
+La prima posa a muro non va bene: il cavallo in spalla sembrava spezzato.
+
+Nemmeno la versione ritoccata a mano va bene: rigenerarla proprio.
+
+L'asta in spalla era troppo spessa rispetto a quando è tra le gambe: deve essere uguale.
