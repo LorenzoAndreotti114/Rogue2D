@@ -82,3 +82,7 @@ Tra le due ricariche rifatte: balestra alla vita, versione 1.
 Dopo il balestriere: andare avanti con le animazioni dell'armatura vuota.
 
 Delle animazioni dell'armatura vuota: vanno bene tutte.
+
+Dopo l'armatura vuota: adesso pensare al carceriere.
+
+Delle animazioni del carceriere: vanno bene tutte, compresa la frustata in avanti; Unity resta com'è.
