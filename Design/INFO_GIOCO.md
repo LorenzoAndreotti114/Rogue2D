@@ -166,6 +166,7 @@ Scelte confermate dall'utente.
 | 2026-12-28 | Gameplay | Le guardie con l'alabarda si fermano a circa 4,5 unità da una fossa, anche mentre inseguono: chi salta i rovi ha sempre lo spazio per atterrare | Richiesta dell'utente: la seconda guardia dei giardini bloccava il salto dei rovi; distanza scelta da Claude. Provato con comandi automatici, manca la prova dell'utente |
 | 2026-12-28 | Gameplay | Segreto dei giardini, tre ondate: due cani, uno per lato; due guardie, una per lato; nemico con lo scudo davanti e un cane alle spalle. Ogni ondata parte quando è battuta la precedente | Proposta di Claude, approvata dall'utente |
 | 2026-12-28 | Gameplay | Segreto dei giardini, ingresso: al posto della sporgenza in alto c'è un gradino, e per entrare nella grotta serve la capriola, non il doppio salto o il salto a muro | Richiesta dell'utente; sostituisce "in alto un segreto che si vede ma non si raggiunge ancora" (2026-12-25) e "raggiungibile già col salto a muro" (2026-12-27) |
+| 2026-12-28 | Gameplay | Giardini chiusi in alto da un blocco invisibile a 20 unità, il bordo dell'inquadratura: con doppio salto e salto a muro non si scavalcano più i muri | Proposta di Claude, approvata dall'utente. Provato con comandi automatici sul muro iniziale e su quello del passaggio basso |
 
 ## Scartate
 

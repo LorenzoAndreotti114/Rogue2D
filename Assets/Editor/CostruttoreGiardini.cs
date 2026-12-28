@@ -26,6 +26,7 @@ public static class CostruttoreGiardini
     // Fossato davanti al castello, largo quanto il ponte.
     const int FossatoInizio = 200, FossatoFine = 210, FossatoFondo = -4;
     const int Fine = 230;
+    const float CimaInquadrata = 20f;
     // Grotta del segreto, scavata nel muro iniziale: dietro il gradino un passaggio basso, che si fa
     // solo con la capriola, e poi l'arena. Da fuori si vede solo l'inizio del passaggio.
     const int MuroInizio = -52, MuroFine = -14, MuroCima = 24;
@@ -58,6 +59,7 @@ public static class CostruttoreGiardini
         CopiaDavanti(terreno, PassaggioInizio, PassaggioFine);
         CopiaDavanti(terreno, ArenaFine, MuroFine, SoffittoPassaggio);
         Sfondo(radice);
+        LimiteAlto(radice);
         Ingresso(Figlio("1_Ingresso", radice));
         Grotta(radice, copertura);
         Cortile(Figlio("2_Cortile", radice));
@@ -95,8 +97,18 @@ public static class CostruttoreGiardini
         telecamera.clearFlags = CameraClearFlags.SolidColor;
         telecamera.backgroundColor = new Color32(0xFE, 0xB1, 0x65, 0xFF);
         // Da poco dopo il muro iniziale a poco prima della fine del castello.
-        Imposta(telecamera.GetComponent<TelecameraSegue>(), ("limiti", new Rect(-20f, -8f, Fine + 14f, 28f)));
+        Imposta(telecamera.GetComponent<TelecameraSegue>(), ("limiti", new Rect(-20f, -8f, Fine + 14f, CimaInquadrata + 8f)));
         EditorUtility.SetDirty(telecamera);
+    }
+
+    // Soffitto invisibile sul bordo dell'inquadratura: con doppio salto e salto a muro si scalerebbero i muri
+    // fino in cima, uscendo dall'area.
+    static void LimiteAlto(Transform padre)
+    {
+        const float altezza = MuroCima + 4f - CimaInquadrata;
+        var limite = Segno("LimiteAlto", padre, new Vector2((MuroInizio + Fine) * 0.5f, CimaInquadrata + altezza * 0.5f)).gameObject;
+        limite.layer = LivelloTerreno;
+        limite.AddComponent<BoxCollider2D>().size = new Vector2(Fine - MuroInizio, altezza);
     }
 
     static void DisegnaTerreno()
