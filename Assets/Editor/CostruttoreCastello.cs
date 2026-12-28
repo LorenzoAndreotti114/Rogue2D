@@ -250,7 +250,7 @@ public static class CostruttoreCastello
         Nemico("Guardia", padre, 158f, PozzoCima);
         // Chiaro di luna: dietro la parete comincia la torre.
         Luce("LuceTorre", padre, new Vector2(UscitaFine, PozzoCima + 3f), new Color(0.55f, 0.7f, 1f), 0.9f, 7f);
-        Segno("PostoTorre", padre, new Vector2(UscitaFine - 1f, PozzoCima));
+        CostruttoreTorre.PassaggioDalCastello(padre, new Vector2(UscitaFine - 2.5f, PozzoCima));
     }
 
     static void Nemico(string nome, Transform padre, float x, float quota, bool versoSinistra = true)

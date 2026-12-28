@@ -58,6 +58,8 @@ public abstract class NemicoBase : MonoBehaviour, IColpibile, INemico
 
     public int Vita => vitaAttuale;
     public abstract bool Vivo { get; }
+    public virtual bool Dormiente => false;
+    protected Vector2 Posto => posto;
 
     protected virtual void Awake()
     {
@@ -208,10 +210,12 @@ public abstract class NemicoBase : MonoBehaviour, IColpibile, INemico
     /// <summary>Ferisce il cavaliere se tocca l'area, data rispetto ai piedi guardando a destra. Vero se l'ha preso.</summary>
     protected bool ColpisciArea(Vector2 centro, Vector2 dimensioni, int danno)
     {
+        var area = new Rect(CentroArea(centro) - dimensioni * 0.5f, dimensioni);
+        Companion.ColpisciArea(area, danno);
         // Durante la capriola non conta: se si rialza mentre il colpo è ancora attivo viene preso.
         if (cavaliere == null || cavaliere.Protetto)
             return false;
-        if (!cavaliere.CorpoTocca(new Rect(CentroArea(centro) - dimensioni * 0.5f, dimensioni)))
+        if (!cavaliere.CorpoTocca(area))
             return false;
         cavaliere.Subisci(danno, transform.position.x);
         return true;

@@ -5,7 +5,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Quello che il gioco ricorda passando da un'area all'altra: bracieri accesi, ponte abbassato e cuori presi.
+/// Quello che il gioco ricorda passando da un'area all'altra: bracieri accesi, ponte abbassato, cuori presi,
+/// companion liberato e montacarichi sbloccato.
 /// Vale per la partita in corso: non è un salvataggio e si azzera cominciandone una nuova.
 /// </summary>
 [NoAutoStaticsCleanup]     // ci pensa Azzera
@@ -16,6 +17,14 @@ public static class StatoPartita
     static readonly HashSet<string> cuori = new HashSet<string>();
 
     public static bool PonteAbbassato { get; set; }
+
+    public static bool MontacarichiSbloccato { get; set; }
+
+    /// <summary>Vero da quando si rompe la gabbia del companion.</summary>
+    public static bool CompanionLibero { get; set; }
+
+    /// <summary>Tacche del companion; a zero è caduto e torna solo quando muore anche il cavaliere.</summary>
+    public static int CompanionVita { get; set; }
 
     /// <summary>Zone col braciere acceso, nell'ordine in cui si incontrano nel gioco.</summary>
     public static IEnumerable<(string scena, string nome)> Bracieri => bracieri
@@ -36,5 +45,8 @@ public static class StatoPartita
         bracieri.Clear();
         cuori.Clear();
         PonteAbbassato = false;
+        MontacarichiSbloccato = false;
+        CompanionLibero = false;
+        CompanionVita = 0;
     }
 }

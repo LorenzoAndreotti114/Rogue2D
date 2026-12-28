@@ -309,7 +309,8 @@ public static class CostruttoreGiardini
     // Poi un cane da solo, i rovi con le piattaforme, un cane insieme a una guardia e uno spiazzo.
     static void Viale(Transform padre)
     {
-        Segno("PostoScorciatoia", padre, new Vector2(94f, 0f));
+        // Fermata del montacarichi della torre: si vede solo dopo averlo sbloccato.
+        CostruttoreTorre.Fermata(padre, "Montacarichi_Giardini", new Vector2(94f, 0f), false, true);
         Guardia("Guardia", padre, 105f);
         // Troppo alta per scavalcarla; sta davanti al cavaliere come il soffitto del primo passaggio.
         SiepeSolida(padre, new Rect(ArcoInizio, 2f, ArcoFine - ArcoInizio, 5f), 5);

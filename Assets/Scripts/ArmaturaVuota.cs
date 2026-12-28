@@ -45,6 +45,7 @@ public class ArmaturaVuota : NemicoBase
     bool haColpito;
 
     public override bool Vivo => stato != Stato.Distrutta;
+    public override bool Dormiente => stato == Stato.Decorazione || stato == Stato.Risveglio;
 
     /// <summary>Se è vero resta una decorazione anche se colpita o avvicinata, finché non la si sveglia.</summary>
     public bool Incantata { get; set; }

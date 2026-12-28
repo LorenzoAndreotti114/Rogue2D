@@ -53,7 +53,9 @@ public class Dardo : MonoBehaviour
         // Tutto il tratto percorso: anche con pochi fotogrammi al secondo non salta oltre il cavaliere.
         var misura = new Vector2(dimensioni.x + passo, dimensioni.y);
         Vector2 centro = prima + new Vector2(verso * passo * 0.5f, 0f);
-        if (cavaliere != null && !cavaliere.Protetto && cavaliere.CorpoTocca(new Rect(centro - misura * 0.5f, misura)))
+        var area = new Rect(centro - misura * 0.5f, misura);
+        Companion.ColpisciArea(area, danno);
+        if (cavaliere != null && !cavaliere.Protetto && cavaliere.CorpoTocca(area))
         {
             cavaliere.Subisci(danno, transform.position.x - verso);
             gameObject.SetActive(false);

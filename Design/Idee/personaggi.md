@@ -81,3 +81,17 @@ La prima posa a muro non va bene: il cavallo in spalla sembrava spezzato.
 Nemmeno la versione ritoccata a mano va bene: rigenerarla proprio.
 
 L'asta in spalla era troppo spessa rispetto a quando è tra le gambe: deve essere uguale.
+
+## 2026-12-28: come si comporta il companion
+
+L'obiettivo è aiutare il player.
+
+Arriva alla terza zona, rinchiuso in una gabbia che rompi e liberi.
+
+La carica parte automatica: decide lui come e quando combattere.
+
+Appena preso, la sua vita compare sotto la nostra in piccolo, sempre 3 HP. Può morire; se muore torna in vita solo se moriamo anche noi.
+
+Ci segue sempre, anche durante il boss finale.
+
+Animare anche lui che fa la capriola per i passaggi bassi.

@@ -218,11 +218,12 @@ public class Guardia : MonoBehaviour, IColpibile, INemico
 
     void ColpisciCavaliere()
     {
+        var area = new Rect(CentroColpo() - dimensioniColpo * 0.5f, dimensioniColpo);
+        Companion.ColpisciArea(area, danno);
         // Durante la capriola non conta: se si rialza sotto la lama viene colpito.
         if (cavaliere == null || cavaliere.Protetto)
             return;
-        Vector2 minimo = CentroColpo() - dimensioniColpo * 0.5f;
-        if (!cavaliere.CorpoTocca(new Rect(minimo, dimensioniColpo)))
+        if (!cavaliere.CorpoTocca(area))
             return;
         haColpito = true;
         cavaliere.Subisci(danno, transform.position.x);

@@ -198,6 +198,7 @@ public class Cane : MonoBehaviour, IColpibile, INemico
         Sposta(Verso, lunghezzaBalzo / durataBalzo * Time.deltaTime);
         float fase = Mathf.Clamp01(tempo / durataBalzo);
         Alza(4f * altezzaSalto * fase * (1f - fase));
+        Companion.ColpisciArea(new Rect(corpo.bounds.min, corpo.bounds.size), 1);
         // Se lo ha preso rimbalza indietro: restandogli addosso lo ferirebbe subito un'altra volta.
         haMorso = cavaliere != null && cavaliere.InCorso;
         if (haMorso || tempo >= durataBalzo)

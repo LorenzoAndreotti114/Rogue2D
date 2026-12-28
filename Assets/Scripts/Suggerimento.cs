@@ -6,7 +6,7 @@ using UnityEngine;
 /// </summary>
 public class Suggerimento : MonoBehaviour
 {
-    public enum Condizione { Sempre, ConCapriola, ConSaltoMuro, LevaPronta, BraciereSpento, BraciereAcceso }
+    public enum Condizione { Sempre, ConCapriola, ConSaltoMuro, LevaPronta, BraciereSpento, BraciereAcceso, ConDoppioSalto, GabbiaChiusa, MontacarichiBloccato, MontacarichiPronto }
 
     [SerializeField, Tooltip("Zona rispetto a questo oggetto (unità).")] Rect area = new Rect(0f, -5f, 10f, 30f);
     [SerializeField, Tooltip("Scritte dei tasti, separate da spazi.")] string tasti;
@@ -27,6 +27,10 @@ public class Suggerimento : MonoBehaviour
             Condizione.LevaPronta => leva != null && leva.Pronta,
             Condizione.BraciereSpento => braciere != null && !braciere.Acceso,
             Condizione.BraciereAcceso => braciere != null && braciere.Acceso,
+            Condizione.ConDoppioSalto => abilita == null || abilita.Ha(Abilita.DoppioSalto),
+            Condizione.GabbiaChiusa => !StatoPartita.CompanionLibero,
+            Condizione.MontacarichiBloccato => !StatoPartita.MontacarichiSbloccato,
+            Condizione.MontacarichiPronto => StatoPartita.MontacarichiSbloccato,
             _ => true,
         };
         return adatto && cavaliere.CorpoTocca(new Rect((Vector2)transform.position + area.position, area.size));

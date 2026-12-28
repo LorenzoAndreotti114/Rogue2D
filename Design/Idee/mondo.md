@@ -37,3 +37,7 @@ A inizio gioco, come quando si entra nel castello, deve comparire la scritta dei
 ## 2026-12-28: castello più lungo e complicato
 
 Adesso lavoriamo sul castello: vorrei fosse intanto molto più lungo e complicato.
+
+## 2026-12-28: torre in Unity
+
+Generare la terza area su Unity e fare in modo che si inizi da lì per i futuri test.
