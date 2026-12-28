@@ -33,3 +33,7 @@ Tra le due varianti: l'entrata di fronte, con due torri e il grande arco, da ins
 ## 2026-12-27: scritta dei giardini
 
 A inizio gioco, come quando si entra nel castello, deve comparire la scritta dei giardini.
+
+## 2026-12-28: castello più lungo e complicato
+
+Adesso lavoriamo sul castello: vorrei fosse intanto molto più lungo e complicato.

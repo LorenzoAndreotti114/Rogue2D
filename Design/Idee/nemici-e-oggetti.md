@@ -53,3 +53,16 @@ Generare tutto quello che serve per il mastino.
 Voglio il design del ponte levatoio, e che la leva sia più visibile.
 
 Tra le due varianti: la B, ponte con trave di ferro e leva con anelli dorati.
+
+## 2026-12-28: nuovi nemici nel castello
+
+Dopo aver allungato il castello, iniziare ad aggiungere almeno altri 2 nemici.
+
+Proposta di Claude:
+
+- Balestriere: sta lontano, spesso oltre una fossa o in alto. Mira per circa mezzo secondo e tira un dardo dritto, da saltare o da passare con la capriola. Muore dopo 2 colpi, da vicino è debole.
+- Armatura vuota: sembra una decorazione, si sveglia quando ci si passa accanto. Spadone lento e largo. Dopo 3 colpi cade a pezzi e dopo circa 3 secondi si ricompone, a meno di colpirla ancora mentre è a terra.
+- Carceriere (solo prigioni): fa girare una catena rasoterra che arriva lontano, da saltare; tra un giro e l'altro è scoperto.
+- Pipistrelli: in piccoli gruppi, scendono dal soffitto e muoiono con un colpo. Rischiano di somigliare al gargoyle volante della torre.
+
+Tra i quattro: mi piacciono tutti e 3 tranne il pipistrello; segnarli ma non farli ancora.

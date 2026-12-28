@@ -462,10 +462,10 @@ public static class CostruttoreGiardini
     }
 
     internal static Suggerimento ZonaSuggerimento(Transform padre, float inizio, float fine, string tasti, string spiegazione,
-        Suggerimento.Condizione condizione)
+        Suggerimento.Condizione condizione, float basso = -5f, float alto = 20f)
     {
         var zona = Segno("Suggerimento", padre, new Vector2(inizio, 0f)).gameObject.AddComponent<Suggerimento>();
-        Imposta(zona, ("area", new Rect(0f, -5f, fine - inizio, 25f)), ("tasti", tasti), ("spiegazione", spiegazione),
+        Imposta(zona, ("area", new Rect(0f, basso, fine - inizio, alto - basso)), ("tasti", tasti), ("spiegazione", spiegazione),
             ("condizione", (int)condizione));
         return zona;
     }
