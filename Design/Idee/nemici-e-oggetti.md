@@ -66,3 +66,15 @@ Proposta di Claude:
 - Pipistrelli: in piccoli gruppi, scendono dal soffitto e muoiono con un colpo. Rischiano di somigliare al gargoyle volante della torre.
 
 Tra i quattro: mi piacciono tutti e 3 tranne il pipistrello; segnarli ma non farli ancora.
+
+## 2026-12-28: modelli dei nemici nuovi
+
+Iniziare a generare i modelli per tutti i nemici nuovi e mostrarli.
+
+Tra le quattro varianti di ognuno: balestriere B, armatura C, carceriere D.
+
+Iniziare dal balestriere: generare tutte le sue animazioni e mostrarle in movimento, senza toccare Unity.
+
+Delle animazioni del balestriere: ricreare la ricarica, il resto va benone.
+
+Tra le due ricariche rifatte: balestra alla vita, versione 1.
