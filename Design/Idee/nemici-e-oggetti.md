@@ -86,3 +86,7 @@ Delle animazioni dell'armatura vuota: vanno bene tutte.
 Dopo l'armatura vuota: adesso pensare al carceriere.
 
 Delle animazioni del carceriere: vanno bene tutte, compresa la frustata in avanti; Unity resta com'è.
+
+Dopo le animazioni di tutti e tre: ora pensare ad aggiungerli tutti sulla mappa e a testare se vanno bene.
+
+Dopo la prova: è tutto perfetto tranne un piccolo salto prima del secondo carceriere, si sbatte troppo facilmente la testa sul soffitto e viene difficile superare le spine; sistemarlo.

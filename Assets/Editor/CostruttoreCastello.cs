@@ -142,6 +142,8 @@ public static class CostruttoreCastello
         Riempi(38, 41, Prigioni + 3, Prigioni + 4);
         Riempi(32, 36, Prigioni, Prigioni + 6);
         Scava(28, 32, Prigioni - 2, Prigioni);
+        // Soffitto più alto: dalla cima del muro si salta oltre gli spuntoni senza battere la testa.
+        Scava(24, 42, SoffittoPrigioni, SoffittoPrigioni + 2);
         Scava(Cella3Inizio, Cella3Fine, Prigioni, Prigioni + 2);
 
         // Stanza del salto a muro e pozzo di ritorno.
@@ -183,14 +185,14 @@ public static class CostruttoreCastello
 
         Nemico("Guardia", padre, 14f, 0f);
         Spuntoni(padre, 24, 27, 0);
-        Nemico("Guardia", padre, 37f, 0f);
+        Nemico("Balestriere", padre, 40f, 0f);      // il secondo gradone fa da riparo
         Torce(padre, 5f, 13f, 22f, 29f, 38f);
         // Lungo la salita alla galleria.
         TorciaMuro(padre, new Vector2(6f, 9f));
         TorciaMuro(padre, new Vector2(6f, 17f));
 
         Spuntoni(padre, 54, 61, -2);
-        Nemico("Guardia", padre, 68f, 0f);
+        Nemico("ArmaturaVuota", padre, 69f, 0f);
         Nemico("GuardiaScudo", padre, 80f, 0f);
         Segno("PostoSegreto", padre, new Vector2(PassaggioFine - 2f, 7f));
         Torce(padre, 5f, 51f, 57.5f, 66f, 74f, 83f, 90f);
@@ -208,16 +210,17 @@ public static class CostruttoreCastello
     static void StanzePrigioni(Transform padre)
     {
         // Il cavaliere arriva da destra.
-        Nemico("Guardia", padre, 109f, Prigioni, false);
+        Nemico("Carceriere", padre, 108f, Prigioni, false);
         Torce(padre, Prigioni + 5f, 107f, 119f);
 
         Spuntoni(padre, 83, 96, Prigioni - 2);
-        Nemico("Guardia", padre, 72f, Prigioni, false);
+        // Abbastanza lontano da non tirare a chi è sui pilastri: cadrebbe sugli spuntoni.
+        Nemico("Balestriere", padre, 70f, Prigioni, false);
         Nemico("GuardiaScudo", padre, 59f, Prigioni, false);
         Torce(padre, Prigioni + 5f, 98f, 89.5f, 80f, 70f, 61f, 54f);
 
         Spuntoni(padre, 28, 32, Prigioni - 2);
-        Nemico("Guardia", padre, 13f, Prigioni, false);
+        Nemico("Carceriere", padre, 13f, Prigioni, false);
         Torce(padre, Prigioni + 5f, 46f, 24f, 14f, 6f);
         TorciaMuro(padre, new Vector2(34f, Prigioni + 7.5f));
 
@@ -245,8 +248,8 @@ public static class CostruttoreCastello
 
         Spuntoni(padre, 58, 62, Galleria - 2);
         Spuntoni(padre, 64, 69, Galleria - 2);
-        Nemico("Guardia", padre, 80f, Galleria);
-        Nemico("Guardia", padre, 88f, Galleria);
+        Nemico("ArmaturaVuota", padre, 79f, Galleria);
+        Nemico("Balestriere", padre, 90f, Galleria);
         Torce(padre, Galleria + 5f, 51f, 57f, 67f, 76f, 85f, 93f);
 
         // Loggia: l'ultima trappola scorre rasoterra e va saltata.
@@ -255,8 +258,8 @@ public static class CostruttoreCastello
         PallaBassa(padre, 109f, 114f, Loggia + 0.7f, 2.6f);
         Torce(padre, Loggia + 4f, 98f, 103f, 111.5f);
 
-        Nemico("Guardia", padre, 126f, Galleria);
-        Nemico("GuardiaScudo", padre, 134f, Galleria);
+        Nemico("GuardiaScudo", padre, 127f, Galleria);
+        Nemico("Balestriere", padre, 135f, Galleria);
         Torce(padre, Galleria + 5f, 121f, 130f, 139f);
     }
 
