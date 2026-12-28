@@ -32,7 +32,7 @@ static class CostruttoreArredi
     // Lo sfondo è un po' più scuro di ciò che sta davanti.
     static readonly Color Penombra = new Color(0.88f, 0.88f, 0.9f);
 
-    static Material SenzaLuce => AssetDatabase.LoadAssetAtPath<Material>(
+    internal static Material SenzaLuce => AssetDatabase.LoadAssetAtPath<Material>(
         "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
 
     internal static void Decora(Transform padre)

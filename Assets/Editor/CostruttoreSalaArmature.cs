@@ -2,6 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using static CostruttoreAreaProva;
+using static CostruttoreArredi;
 using static CostruttoreCastello;
 using static CostruttoreGiardini;
 
@@ -61,6 +62,13 @@ static class CostruttoreSalaArmature
         foreach (float x in new[] { Centro - 4f, Centro, Centro + 4f })
             TorciaMuro(luci, new Vector2(x, Quota + 3.5f), intensita: 2f);
         TorciaMuro(luci, new Vector2(46.5f, Quota + 1.5f), intensita: 1.4f, raggio: 5f);
+
+        // Richiamo per chi passa nella sala d'armi: torcia nella nicchia, sempre accesa, e luce che filtra
+        // dal muro finto. Il raggio svanisce insieme al muro quando si sale.
+        var richiamo = Segno("Richiamo", sala, new Vector2(PozzettoInizio + 1.5f, 7f));
+        TorciaMuro(richiamo, new Vector2(PozzettoInizio + 0.25f, 8f), intensita: 2.6f, raggio: 6f);
+        var raggio = Immagine("Raggio", "Castello_LuceNicchia", copertura, new Vector2(PozzettoInizio + 1.5f, 8.5f), -46);
+        raggio.GetComponent<SpriteRenderer>().sharedMaterial = SenzaLuce;
 
         // Porte sul fondo: dietro la grata c'è il buio.
         var grate = Segno("Grate", sala, sala.position);
