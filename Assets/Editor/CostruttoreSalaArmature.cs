@@ -8,7 +8,7 @@ using static CostruttoreGiardini;
 
 /// <summary>
 /// Segreto del castello: sala nascosta tra l'atrio e la galleria. Dalla nicchia della sala d'armi si sale
-/// per un pozzetto, col salto a muro. Per ora è grezza: porte, grate e parete sono provvisorie.
+/// per un pozzetto, col salto a muro. I disegni si rifanno con Design/Riferimenti/castello/sala_armature/esporta.py.
 /// </summary>
 static class CostruttoreSalaArmature
 {
@@ -16,11 +16,10 @@ static class CostruttoreSalaArmature
     const int Inizio = 20, Fine = 44, Quota = 13, Soffitto = 19;
     const int PozzettoInizio = 45, PozzettoFine = 48, NicchiaCima = 10, SoffittoIngresso = 17;
     const int LivelloTerreno = 6;
+    const float AltezzaAltare = 1.125f;
     const float Centro = (Inizio + Fine) * 0.5f;
     const float PortaSinistra = Inizio + 2f, PortaDestra = Fine - 2f;
     const float StatuaSinistra = Inizio + 5.5f, StatuaDestra = Fine - 5.5f;
-
-    static readonly Color Ferro = new Color(0.45f, 0.47f, 0.55f);
 
     internal static void ScavaSala()
     {
@@ -47,21 +46,16 @@ static class CostruttoreSalaArmature
         var sala = Segno("SalaArmature", padre, new Vector2(Centro, Quota));
         copertura.SetParent(sala);
 
-        // In due pezzi: sotto la sala si vedrebbe nell'atrio, che ha la sua parete.
-        Parete(Rect.MinMaxRect(Inizio - 0.5f, Quota - 0.5f, PozzettoFine + 0.5f, Soffitto + 0.5f));
-        Parete(Rect.MinMaxRect(PozzettoInizio - 0.5f, NicchiaCima + 1f, PozzettoFine + 0.5f, Quota - 0.5f));
-
-        void Parete(Rect area)
-        {
-            var parete = Immagine("Parete", "Prova_PareteCastello", sala, area.center, -99).GetComponent<SpriteRenderer>();
-            parete.drawMode = SpriteDrawMode.Tiled;
-            parete.size = area.size;
-        }
+        // Disegno unico, con porte, nicchie, colonne e altare; attorno è trasparente, sotto c'è l'atrio.
+        Scuro(Immagine("Parete", "Castello_Sala_Parete", sala, new Vector2(34f, 14.5f), -99));
 
         var luci = Segno("Luci", sala, sala.position);
-        foreach (float x in new[] { Centro - 4f, Centro, Centro + 4f })
-            TorciaMuro(luci, new Vector2(x, Quota + 3.5f), intensita: 2f);
-        TorciaMuro(luci, new Vector2(46.5f, Quota + 1.5f), intensita: 1.4f, raggio: 5f);
+        foreach (float x in new[] { Centro - 3.4f, Centro + 3.4f })
+            TorciaMuro(luci, new Vector2(x, Quota + 3.3f), intensita: 2.9f, raggio: 8.5f);
+        TorciaMuro(luci, new Vector2(46.5f, Quota + 1.5f), intensita: 2f, raggio: 6f);
+        foreach (float x in new[] { StatuaSinistra + 0.35f, StatuaDestra - 0.35f })
+            Luce("LuceNicchia", luci, new Vector2(x, Quota + 2.4f), new Color(1f, 0.72f, 0.45f), 0.6f, 3.5f);
+        Candele(luci, new Vector2(Centro, Quota + AltezzaAltare));
 
         // Richiamo per chi passa nella sala d'armi: torcia nella nicchia, sempre accesa, e luce che filtra
         // dal muro finto. Il raggio svanisce insieme al muro quando si sale.
@@ -70,12 +64,16 @@ static class CostruttoreSalaArmature
         var raggio = Immagine("Raggio", "Castello_LuceNicchia", copertura, new Vector2(PozzettoInizio + 1.5f, 8.5f), -46);
         raggio.GetComponent<SpriteRenderer>().sharedMaterial = SenzaLuce;
 
-        // Porte sul fondo: dietro la grata c'è il buio.
+        // Grate delle porte: salendo spariscono dietro l'arco.
         var grate = Segno("Grate", sala, sala.position);
         foreach (float x in new[] { PortaSinistra, PortaDestra })
         {
-            Pieno("Porta", sala, new Rect(x - 1.25f, Quota, 2.5f, 3f), Color.black, -12);
-            Grata("Grata", grate, new Vector2(x, Quota), 2.5f, 3f, -10);
+            var centro = new Vector2(x, Quota + 1.5f);
+            Segno("Apertura", sala, centro).gameObject.AddComponent<SpriteMask>().sprite =
+                AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Castello_Sala_Apertura.png");
+            var grata = Immagine("Grata", "Castello_Sala_Grata", grate, centro, -10).GetComponent<SpriteRenderer>();
+            grata.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+            Scuro(grata.gameObject);
         }
 
         // Saracinesca che chiude l'uscita: scende dal soffitto dell'ingresso, dietro il terreno.
@@ -86,14 +84,15 @@ static class CostruttoreSalaArmature
         barriera.offset = new Vector2(0f, altezza * 0.5f);
         barriera.size = new Vector2(1f, altezza);
         barriera.enabled = false;
-        Grata("Disegno", uscita.transform, uscita.transform.position, 1f, altezza, -2);
+        var disegno = Segno("Disegno", uscita.transform, uscita.transform.position);
+        Immagine("Ferro", "Castello_Sala_Saracinesca", disegno, disegno.position + Vector3.up * (altezza * 0.5f), -2);
 
         var ondate = Segno("Ondate", sala, sala.position);
         Ondata(("Balestriere", Centro), ("Balestriere", Centro));
         Ondata(("GuardiaScudo", Centro), ("Balestriere", Centro));
         Ondata(("ArmaturaVuota", StatuaSinistra), ("ArmaturaVuota", StatuaDestra));
 
-        var cuore = Immagine("Cuore", "Giardini_Cuore", sala, new Vector2(Centro, Quota + 1.25f), 1);
+        var cuore = Immagine("Cuore", "Castello_Cuore", sala, new Vector2(Centro, Quota + 1.95f), 1);
         Luce("Luce", cuore.transform, cuore.transform.position, new Color(1f, 0.35f, 0.35f), 1f, 4f);
         cuore.SetActive(false);
 
@@ -138,15 +137,18 @@ static class CostruttoreSalaArmature
         return buio;
     }
 
-    // Base: centro in basso.
-    static void Grata(string nome, Transform padre, Vector2 posto, float larghezza, float altezza, int ordine)
+    // Fiammelle sull'altare. Posto: centro della sua cima.
+    static void Candele(Transform padre, Vector2 posto)
     {
-        const float barra = 0.1875f, passo = 0.5f;
-        var grata = Segno(nome, padre, posto);
-        for (float x = passo * 0.5f; x < larghezza; x += passo)
-            Pieno("Barra", grata, new Rect(posto.x - larghezza * 0.5f + x - barra * 0.5f, posto.y, barra, altezza), Ferro, ordine);
-        for (float y = 0.5f; y < altezza; y += 1f)
-            Pieno("Traversa", grata, new Rect(posto.x - larghezza * 0.5f, posto.y + y, larghezza, barra), Ferro, ordine);
+        var fiamme = Fotogrammi("Castello_Sala_Candele");
+        var candele = Immagine("Candele", "Castello_Sala_Candele", padre, posto, -49);
+        var disegno = candele.GetComponent<SpriteRenderer>();
+        disegno.sprite = fiamme[0];
+        disegno.sharedMaterial = SenzaLuce;
+        var luce = Luce("Luce", candele.transform, posto + Vector2.up * 0.7f, new Color(1f, 0.72f, 0.4f), 1.5f, 4f);
+        var componente = candele.AddComponent<Torcia>();
+        Imposta(componente, ("luce", luce));
+        ImpostaElenco(componente, "fiamma", fiamme);
     }
 
     // Rettangolo di colore pieno: un quadrato bianco di 1 unità, allargato.

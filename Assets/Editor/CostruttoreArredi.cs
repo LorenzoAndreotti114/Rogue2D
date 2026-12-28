@@ -207,10 +207,10 @@ static class CostruttoreArredi
         ImpostaElenco(componente, "fiamma", fiamme);
     }
 
-    static void Scuro(GameObject oggetto) => oggetto.GetComponent<SpriteRenderer>().color = Penombra;
+    internal static void Scuro(GameObject oggetto) => oggetto.GetComponent<SpriteRenderer>().color = Penombra;
 
     // In ordine di numero: "_10" viene dopo "_9".
-    static Sprite[] Fotogrammi(string immagine) =>
+    internal static Sprite[] Fotogrammi(string immagine) =>
         AssetDatabase.LoadAllAssetsAtPath(Cartella + immagine + ".png").OfType<Sprite>()
             .OrderBy(sprite => int.Parse(sprite.name.Substring(sprite.name.LastIndexOf('_') + 1))).ToArray();
 }
