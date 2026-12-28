@@ -46,6 +46,20 @@ public class ArmaturaVuota : NemicoBase
 
     public override bool Vivo => stato != Stato.Distrutta;
 
+    /// <summary>Se è vero resta una decorazione anche se colpita o avvicinata, finché non la si sveglia.</summary>
+    public bool Incantata { get; set; }
+
+    /// <summary>Quello che sta facendo, per le prove.</summary>
+    public string Azione => stato.ToString();
+
+    /// <summary>La sveglia, ovunque sia il cavaliere.</summary>
+    public void Sveglia()
+    {
+        Incantata = false;
+        if (stato == Stato.Decorazione)
+            Passa(Stato.Risveglio);
+    }
+
     protected override void Awake()
     {
         base.Awake();
@@ -66,6 +80,8 @@ public class ArmaturaVuota : NemicoBase
         {
             case Stato.Decorazione:
                 Mostra("Decorazione");
+                if (Incantata)
+                    break;
                 Guarda();
                 if (Allerta && Mathf.Abs(Scarto.x) <= distanzaRisveglio)
                     Passa(Stato.Risveglio);
@@ -153,7 +169,7 @@ public class ArmaturaVuota : NemicoBase
     {
         switch (stato)
         {
-            case Stato.Decorazione:
+            case Stato.Decorazione when !Incantata:
                 // Il primo colpo la sveglia e basta.
                 sangue.Schizza(punto, direzione);
                 Passa(Stato.Risveglio);

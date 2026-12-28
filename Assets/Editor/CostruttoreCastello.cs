@@ -60,6 +60,9 @@ public static class CostruttoreCastello
         DisegnaTerreno();
 
         var radice = new GameObject(NomeScena).transform;
+        // Il muro finto si disegna prima di scavare la sala che nasconde.
+        var copertura = CostruttoreSalaArmature.MuroFinto(radice);
+        CostruttoreSalaArmature.ScavaSala();
         var terreno = CreaTerreno(radice);
         CopiaDavanti(terreno, AtrioFine, PassaggioFine);
         CopiaDavanti(terreno, Cella1Inizio, Cella1Fine, Prigioni + 2);
@@ -72,6 +75,7 @@ public static class CostruttoreCastello
         StanzePrigioni(Figlio("2_Prigioni", radice));
         PianoGalleria(Figlio("3_Galleria", radice));
         PozzoTorre(Figlio("4_PozzoTorre", radice));
+        CostruttoreSalaArmature.Sala(radice, copertura);
         Suggerimenti(Figlio("Suggerimenti", radice));
 
         EditorSceneManager.MarkSceneDirty(radice.gameObject.scene);
@@ -112,7 +116,7 @@ public static class CostruttoreCastello
         Riempi(PilastroInizio - 4, PilastroInizio - 2, 0, 1);
         Riempi(SalitaInizio, SalitaInizio + 1, 15, 16);
 
-        // Sala d'armi: spuntoni larghi con una piattaforma in mezzo; in alto a sinistra la nicchia del segreto.
+        // Sala d'armi: spuntoni larghi con una piattaforma in mezzo; in alto a sinistra la nicchia da cui si sale al segreto.
         Scava(PassaggioFine, SalaFine, 0, SoffittoSale);
         Scava(54, 61, -2, 0);
         Riempi(56, 59, 1, 2);
@@ -191,7 +195,6 @@ public static class CostruttoreCastello
         Spuntoni(padre, 54, 61, -2);
         Nemico("ArmaturaVuota", padre, 69f, 0f);
         Nemico("GuardiaScudo", padre, 80f, 0f);
-        Segno("PostoSegreto", padre, new Vector2(PassaggioFine - 2f, 7f));
 
         Palla(padre, 96f, 0.9f, 4.6f, SoffittoTrappole, 2.4f, 0f);
         Spuntoni(padre, 100, 103, -2);

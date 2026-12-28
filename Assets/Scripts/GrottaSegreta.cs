@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -6,6 +7,7 @@ using UnityEngine.Tilemaps;
 /// Grotta nascosta dietro un muro. Entrando, il muro davanti svanisce; arrivati in mezzo le radici chiudono
 /// l'uscita e i nemici spuntano dal terreno a ondate, attorno al cavaliere. Battuta l'ultima compare un cuore:
 /// una tacca in più per sempre e la vita piena. Se si muore si rifà tutto; preso il cuore resta aperta e vuota.
+/// SalaArmature usa le stesse regole con porte e grate al posto della terra e delle radici.
 /// </summary>
 public class GrottaSegreta : MonoBehaviour
 {
@@ -19,6 +21,8 @@ public class GrottaSegreta : MonoBehaviour
     [Header("Parti")]
     [SerializeField, Tooltip("Muro finto davanti alla grotta: svanisce con tutto quello che contiene.")] Transform copertura;
     [SerializeField, Tooltip("Chiudono l'uscita: salgono da dietro il terreno.")] Collider2D radici;
+    [SerializeField, Tooltip("Dove sta il disegno dell'uscita chiusa quando è aperta, rispetto al suo posto (unità).")]
+    Vector2 scomparsaRadici = new Vector2(0f, -3.5f);
     [SerializeField, Tooltip("Ogni figlio è un'ondata. Il suo primo nemico spunta davanti al cavaliere, il secondo alle spalle.")]
     Transform ondate;
     [SerializeField, Tooltip("Mucchi di terra che avvisano dove spunta un nemico, uno per nemico.")] Transform zolle;
@@ -33,23 +37,24 @@ public class GrottaSegreta : MonoBehaviour
     const float DurataRadici = 0.35f;
     const float DurataComparsa = 0.25f;
     const float AltezzaZolla = 0.75f;
-    const float AltezzaRadici = 3.5f;
     // Più vicino di così al cavaliere non spunta nessuno.
-    const float DistanzaMinima = 5f;
+    protected const float DistanzaMinima = 5f;
     const float RaggioCuore = 0.5f;
 
-    DannoCavaliere cavaliere;
+    protected DannoCavaliere cavaliere;
     VitaCavaliere vita;
     MovimentoCavaliere movimento;
     MorteCavaliere morte;
     TelecameraSegue telecamera;
     Rect limitiFuori;
 
+    // Elencati all'inizio: durante il gioco i balestrieri aggiungono i loro dardi agli stessi gruppi.
+    GameObject[][] schiere;
     Tilemap[] muri;
     SpriteRenderer[] decori;
     readonly List<SpriteRenderer> comparsi = new List<SpriteRenderer>();
     readonly List<INemico> nemici = new List<INemico>();
-    readonly float[] posti = new float[2];
+    protected readonly float[] posti = new float[2];
 
     Stato stato;
     int ondata;
@@ -60,18 +65,23 @@ public class GrottaSegreta : MonoBehaviour
     Vector3 postoCuore;
     bool dentro;
 
+    protected bool Presa => StatoPartita.CuorePreso(Nome);
+    protected GameObject[] Ondata => schiere[ondata];
+
     string Nome => gameObject.scene.name + "/" + name;
 
     /// <summary>Quello che sta succedendo, per le prove.</summary>
     public string Azione => stato + " " + (ondata + 1);
 
-    void Awake()
+    protected virtual void Awake()
     {
+        schiere = ondate.Cast<Transform>().Select(gruppo => gruppo.Cast<Transform>()
+            .Where(figlio => figlio.TryGetComponent<INemico>(out _)).Select(figlio => figlio.gameObject).ToArray()).ToArray();
         muri = copertura.GetComponentsInChildren<Tilemap>();
         decori = copertura.GetComponentsInChildren<SpriteRenderer>();
         quotaRadici = radici.transform.localPosition.y;
         postoCuore = cuore.transform.position;
-        atmosfera.Mostra(0f);
+        Rivela(0f);
     }
 
     void Start()
@@ -95,19 +105,21 @@ public class GrottaSegreta : MonoBehaviour
     // Com'era prima di entrare; se il cuore è già stato preso resta vuota.
     void Azzera()
     {
-        foreach (Transform gruppo in ondate)
-            foreach (Transform nemico in gruppo)
-                nemico.gameObject.SetActive(false);
-        foreach (Transform zolla in zolle)
-            zolla.gameObject.SetActive(false);
+        foreach (GameObject[] schiera in schiere)
+            foreach (GameObject nemico in schiera)
+                Riponi(nemico);
+        NascondiAvvisi();
         nemici.Clear();
         comparsi.Clear();
         cuore.SetActive(false);
         ondata = 0;
         chiusura = 0f;
-        Passa(StatoPartita.CuorePreso(Nome) ? Stato.Finita : Stato.Attesa);
+        Passa(Presa ? Stato.Finita : Stato.Attesa);
         MuoviRadici();
     }
+
+    /// <summary>Un nemico prima della sua ondata.</summary>
+    protected virtual void Riponi(GameObject nemico) => nemico.SetActive(false);
 
     void Update()
     {
@@ -138,7 +150,7 @@ public class GrottaSegreta : MonoBehaviour
                 if (tempo < pausa)
                     break;
                 ondata++;
-                if (ondata < ondate.childCount)
+                if (ondata < schiere.Length)
                     Annuncia();
                 else
                     MostraCuore();
@@ -171,8 +183,11 @@ public class GrottaSegreta : MonoBehaviour
             muro.color = colore;
         foreach (SpriteRenderer decoro in decori)
             decoro.color = colore;
-        atmosfera.Mostra(1f - velo);
+        Rivela(1f - velo);
     }
+
+    /// <summary>0 = vista da fuori; 1 = ci si è dentro.</summary>
+    protected virtual void Rivela(float quanto) => atmosfera.Mostra(quanto);
 
     void MuoviRadici()
     {
@@ -182,26 +197,22 @@ public class GrottaSegreta : MonoBehaviour
         Transform t = radici.transform;
         // Il collider sta già al suo posto: scende con il disegno solo quando è spento.
         t.localPosition = new Vector3(t.localPosition.x, quotaRadici, 0f);
-        t.GetChild(0).localPosition = Vector3.down * (AltezzaRadici * (1f - chiusura));
+        t.GetChild(0).localPosition = scomparsaRadici * (1f - chiusura);
     }
 
     // Sceglie dove spunta l'ondata: un nemico per lato, quello più importante davanti al cavaliere.
     void Annuncia()
     {
         float davanti = movimento.VersoSinistra ? -1f : 1f;
-        Transform gruppo = ondate.GetChild(ondata);
-        for (int i = 0; i < gruppo.childCount; i++)
-        {
-            posti[i] = Posto(i == 0 ? davanti : -davanti);
-            zolle.GetChild(i).gameObject.SetActive(true);
-        }
+        for (int i = 0; i < Ondata.Length; i++)
+            posti[i] = Posto(Ondata[i], i == 0 ? davanti : -davanti);
         Passa(Stato.Preavviso);
         TremaTerra();
     }
 
-    float Posto(float lato)
+    protected virtual float Posto(GameObject nemico, float lato)
     {
-        Rect zona = NelMondo(arena);
+        Rect zona = Arena;
         float x = cavaliere.transform.position.x;
         float bordo = lato < 0f ? zona.xMin : zona.xMax;
         // Con le spalle al muro non c'è posto da quel lato: spunta dall'altro.
@@ -213,29 +224,57 @@ public class GrottaSegreta : MonoBehaviour
         float salita = Mathf.Clamp01(tempo / preavviso);
         // Un pixel a destra e a sinistra.
         float tremito = Mathf.Repeat(tempo, 0.12f) < 0.06f ? 0f : 0.0625f;
-        for (int i = 0; i < ondate.GetChild(ondata).childCount; i++)
-            zolle.GetChild(i).position = new Vector3(posti[i] + tremito, NelMondo(arena).yMin - AltezzaZolla * (1f - salita));
+        Avvisa(salita, tremito);
+    }
+
+    /// <summary>Prima che arrivino i nemici, a ogni fotogramma: salita va da 0 a 1, tremito è uno spostamento in unità.</summary>
+    protected virtual void Avvisa(float salita, float tremito)
+    {
+        for (int i = 0; i < Ondata.Length; i++)
+        {
+            zolle.GetChild(i).gameObject.SetActive(true);
+            zolle.GetChild(i).position = new Vector3(posti[i] + tremito, Arena.yMin - AltezzaZolla * (1f - salita));
+        }
+    }
+
+    /// <summary>Mentre i nemici compaiono, a ogni fotogramma: t va da 0 a 1.</summary>
+    protected virtual void Arrivano(float t)
+    {
+        for (int i = 0; i < Ondata.Length; i++)
+            zolle.GetChild(i).position = new Vector3(posti[i], Arena.yMin - AltezzaZolla * t);
+        if (t >= 1f)
+            NascondiAvvisi();
+    }
+
+    protected virtual void NascondiAvvisi()
+    {
+        foreach (Transform zolla in zolle)
+            zolla.gameObject.SetActive(false);
     }
 
     void Spunta()
     {
         nemici.Clear();
         comparsi.Clear();
-        Transform gruppo = ondate.GetChild(ondata);
-        for (int i = 0; i < gruppo.childCount; i++)
+        for (int i = 0; i < Ondata.Length; i++)
         {
-            GameObject oggetto = gruppo.GetChild(i).gameObject;
-            var posto = new Vector3(posti[i], NelMondo(arena).yMin);
-            // Prima di attivarlo, altrimenti per un attimo la fisica lo vede dov'era e può ferire da lontano.
-            oggetto.transform.position = posto;
-            oggetto.SetActive(true);
-            var nemico = oggetto.GetComponent<INemico>();
-            nemico.Schiera(posto, posti[i] > cavaliere.transform.position.x);
-            nemici.Add(nemico);
-            comparsi.Add(oggetto.GetComponent<SpriteRenderer>());
+            GameObject oggetto = Ondata[i];
+            if (Schiera(oggetto, new Vector3(posti[i], Arena.yMin)))
+                comparsi.Add(oggetto.GetComponent<SpriteRenderer>());
+            nemici.Add(oggetto.GetComponent<INemico>());
         }
         Passa(Stato.Combattimento);
         Compari();
+    }
+
+    /// <summary>Fa entrare un nemico nel combattimento. Vero se deve comparire a poco a poco.</summary>
+    protected virtual bool Schiera(GameObject oggetto, Vector3 posto)
+    {
+        // Prima di attivarlo, altrimenti per un attimo la fisica lo vede dov'era e può ferire da lontano.
+        oggetto.transform.position = posto;
+        oggetto.SetActive(true);
+        oggetto.GetComponent<INemico>().Schiera(posto, posto.x > cavaliere.transform.position.x);
+        return true;
     }
 
     // I nemici si vedono a poco a poco mentre la terra si riabbassa.
@@ -244,13 +283,9 @@ public class GrottaSegreta : MonoBehaviour
         if (comparsi.Count == 0)
             return;
         float t = Mathf.Clamp01(tempo / DurataComparsa);
-        for (int i = 0; i < comparsi.Count; i++)
-        {
-            comparsi[i].color = new Color(1f, 1f, 1f, t);
-            Transform zolla = zolle.GetChild(i);
-            zolla.position = new Vector3(posti[i], NelMondo(arena).yMin - AltezzaZolla * t);
-            zolla.gameObject.SetActive(t < 1f);
-        }
+        foreach (SpriteRenderer disegno in comparsi)
+            disegno.color = new Color(1f, 1f, 1f, t);
+        Arrivano(t);
         if (t >= 1f)
             comparsi.Clear();
     }
@@ -284,6 +319,8 @@ public class GrottaSegreta : MonoBehaviour
         stato = nuovo;
         tempo = 0f;
     }
+
+    protected Rect Arena => NelMondo(arena);
 
     Rect NelMondo(Rect area) => new Rect((Vector2)transform.position + area.position, area.size);
 
