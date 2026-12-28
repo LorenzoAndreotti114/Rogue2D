@@ -213,7 +213,10 @@ public static class CostruttoreCastello
         Nemico("Carceriere", padre, 108f, Prigioni, false);
         Torce(padre, Prigioni + 5f, 107f, 119f);
 
-        Spuntoni(padre, 83, 96, Prigioni - 2);
+        // Tre file separate: in mezzo ci sono i pilastri.
+        Spuntoni(padre, 83, 86, Prigioni - 2);
+        Spuntoni(padre, 88, 91, Prigioni - 2);
+        Spuntoni(padre, 93, 96, Prigioni - 2);
         // Abbastanza lontano da non tirare a chi è sui pilastri: cadrebbe sugli spuntoni.
         Nemico("Balestriere", padre, 70f, Prigioni, false);
         Nemico("GuardiaScudo", padre, 59f, Prigioni, false);
