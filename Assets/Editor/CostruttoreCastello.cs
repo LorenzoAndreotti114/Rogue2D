@@ -197,11 +197,11 @@ public static class CostruttoreCastello
         Segno("PostoSegreto", padre, new Vector2(PassaggioFine - 2f, 7f));
         Torce(padre, 5f, 51f, 57.5f, 66f, 74f, 83f, 90f);
 
-        Palla(padre, 96f, 0.9f, 4.6f, 2.4f, 0f);
+        Palla(padre, 96f, 0.9f, 4.6f, SoffittoTrappole, 2.4f, 0f);
         Spuntoni(padre, 100, 103, -2);
-        Palla(padre, 106f, 0.9f, 4.6f, 2.2f, 0.3f);
+        Palla(padre, 106f, 0.9f, 4.6f, SoffittoTrappole, 2.2f, 0.3f);
         Spuntoni(padre, 109, 112, -2);
-        Palla(padre, 115f, 0.9f, 4.6f, 2f, 0.6f);
+        Palla(padre, 115f, 0.9f, 4.6f, SoffittoTrappole, 2f, 0.6f);
         Torce(padre, 4f, 98f, 107.5f, 117f);
         // Nella caduta la luce fa vedere che in fondo c'è un pavimento.
         TorciaMuro(padre, new Vector2((CadutaInizio + CadutaFine) * 0.5f, -5f));
@@ -256,9 +256,9 @@ public static class CostruttoreCastello
         Torce(padre, Galleria + 5f, 51f, 57f, 67f, 76f, 85f, 93f);
 
         // Loggia: l'ultima trappola scorre rasoterra e va saltata.
-        Palla(padre, 101f, Loggia + 0.9f, Loggia + 4.6f, 2.2f, 0f);
-        Palla(padre, 105f, Loggia + 0.9f, Loggia + 4.6f, 2.2f, 0.5f);
-        PallaBassa(padre, 109f, 114f, Loggia + 0.7f, 2.6f);
+        Palla(padre, 101f, Loggia + 0.9f, Loggia + 4.6f, SoffittoGalleria, 2.2f, 0f);
+        Palla(padre, 105f, Loggia + 0.9f, Loggia + 4.6f, SoffittoGalleria, 2.2f, 0.5f);
+        PallaBassa(padre, 109f, 114f, Loggia, 2.6f);
         Torce(padre, Loggia + 4f, 98f, 103f, 111.5f);
 
         Nemico("GuardiaScudo", padre, 127f, Galleria);
@@ -291,32 +291,41 @@ public static class CostruttoreCastello
             TorciaMuro(padre, new Vector2(x, quota));
     }
 
-    // Palla chiodata che sale e scende: si passa quando è in alto.
-    static void Palla(Transform padre, float x, float basso, float alto, float durata, float fase) =>
-        PallaMobile(padre, new Vector2(x, basso), new Vector2(0f, alto - basso), durata, fase);
-
-    // Palla chiodata che va avanti e indietro vicino a terra.
-    static void PallaBassa(Transform padre, float x0, float x1, float quota, float durata) =>
-        PallaMobile(padre, new Vector2(x0, quota), new Vector2(x1 - x0, 0f), durata, 0f);
-
-    static void PallaMobile(Transform padre, Vector2 partenza, Vector2 spostamento, float durata, float fase)
+    // Palla chiodata appesa che sale e scende: si passa quando è in alto.
+    static void Palla(Transform padre, float x, float basso, float alto, float soffitto, float durata, float fase)
     {
-        // Guida lungo tutto il percorso, così si capisce dove passa.
-        var guida = Immagine("Guida", "Giardini_Catena", padre, partenza + spostamento * 0.5f, -4);
-        guida.transform.right = spostamento;
-        var maglie = guida.GetComponent<SpriteRenderer>();
-        maglie.drawMode = SpriteDrawMode.Tiled;
-        maglie.size = new Vector2(spostamento.magnitude, maglie.sprite.bounds.size.y);
+        var palla = PallaMobile("Castello_PallaChiodata", padre, new Vector2(x, basso), new Vector2(0f, alto - basso), durata, fase);
 
-        var palla = Immagine("PallaChiodata", "Prova_PallaChiodata", padre, partenza, 1);
+        // La catena si muove con la palla: la parte di troppo sparisce dietro la pietra del soffitto.
+        var catena = Immagine("Catena", "Castello_Catena", palla.transform, new Vector2(x, basso + 0.875f), -4);
+        var maglie = catena.GetComponent<SpriteRenderer>();
+        maglie.drawMode = SpriteDrawMode.Tiled;
+        maglie.size = new Vector2(maglie.sprite.bounds.size.x, soffitto - basso);
+    }
+
+    // Palla chiodata che rotola avanti e indietro sul pavimento.
+    static void PallaBassa(Transform padre, float x0, float x1, float pavimento, float durata)
+    {
+        var palla = PallaMobile("Castello_PallaRotola", padre, new Vector2(x0, pavimento + 0.9f), new Vector2(x1 - x0, 0f), durata, 0f);
+        palla.GetComponent<CircleCollider2D>().offset = new Vector2(0f, -0.2f);     // più bassa del disegno: è più facile da saltare
+        ImpostaElenco(palla.AddComponent<Rotolamento>(), "fotogrammi",
+            AssetDatabase.LoadAllAssetsAtPath("Assets/Sprites/Castello_PallaRotola.png")
+                .OfType<Sprite>().OrderBy(sprite => sprite.name).ToArray());
+    }
+
+    static GameObject PallaMobile(string sprite, Transform padre, Vector2 partenza, Vector2 spostamento, float durata, float fase)
+    {
+        var palla = Immagine("PallaChiodata", sprite, padre, partenza, 1);
         var cerchio = palla.AddComponent<CircleCollider2D>();
         cerchio.isTrigger = true;
         cerchio.radius = 0.55f;             // un po' meno del disegno: sfiorare le punte non fa male
+        cerchio.offset = Vector2.zero;      // Unity lo centrerebbe sul disegno, anello compreso
         palla.AddComponent<FerisceAlContatto>();
         var corpo = palla.AddComponent<Rigidbody2D>();
         corpo.bodyType = RigidbodyType2D.Kinematic;
         corpo.interpolation = RigidbodyInterpolation2D.Interpolate;
         Imposta(palla.AddComponent<OstacoloMobile>(), ("spostamento", spostamento), ("durata", durata), ("fase", fase));
+        return palla;
     }
 
     static void Ambiente(Transform padre)
