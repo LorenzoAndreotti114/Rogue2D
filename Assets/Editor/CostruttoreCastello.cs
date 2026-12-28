@@ -67,6 +67,7 @@ public static class CostruttoreCastello
         CopiaDavanti(terreno, Cella3Inizio, Cella3Fine, Prigioni + 2);
         CopiaDavanti(terreno, AtrioFine, PassaggioFine, Galleria + 2);
         Ambiente(radice);
+        CostruttoreArredi.Decora(Figlio("Arredi", radice));
         PianoTerra(Figlio("1_PianoTerra", radice));
         StanzePrigioni(Figlio("2_Prigioni", radice));
         PianoGalleria(Figlio("3_Galleria", radice));
@@ -186,32 +187,23 @@ public static class CostruttoreCastello
         Nemico("Guardia", padre, 14f, 0f);
         Spuntoni(padre, 24, 27, 0);
         Nemico("Balestriere", padre, 40f, 0f);      // il secondo gradone fa da riparo
-        Torce(padre, 5f, 13f, 22f, 29f, 38f);
-        // Lungo la salita alla galleria.
-        TorciaMuro(padre, new Vector2(6f, 9f));
-        TorciaMuro(padre, new Vector2(6f, 17f));
 
         Spuntoni(padre, 54, 61, -2);
         Nemico("ArmaturaVuota", padre, 69f, 0f);
         Nemico("GuardiaScudo", padre, 80f, 0f);
         Segno("PostoSegreto", padre, new Vector2(PassaggioFine - 2f, 7f));
-        Torce(padre, 5f, 51f, 57.5f, 66f, 74f, 83f, 90f);
 
         Palla(padre, 96f, 0.9f, 4.6f, SoffittoTrappole, 2.4f, 0f);
         Spuntoni(padre, 100, 103, -2);
         Palla(padre, 106f, 0.9f, 4.6f, SoffittoTrappole, 2.2f, 0.3f);
         Spuntoni(padre, 109, 112, -2);
         Palla(padre, 115f, 0.9f, 4.6f, SoffittoTrappole, 2f, 0.6f);
-        Torce(padre, 4f, 98f, 107.5f, 117f);
-        // Nella caduta la luce fa vedere che in fondo c'è un pavimento.
-        TorciaMuro(padre, new Vector2((CadutaInizio + CadutaFine) * 0.5f, -5f));
     }
 
     static void StanzePrigioni(Transform padre)
     {
         // Il cavaliere arriva da destra.
         Nemico("Carceriere", padre, 108f, Prigioni, false);
-        Torce(padre, Prigioni + 5f, 107f, 119f);
 
         // Tre file separate: in mezzo ci sono i pilastri.
         Spuntoni(padre, 83, 86, Prigioni - 2);
@@ -220,59 +212,39 @@ public static class CostruttoreCastello
         // Abbastanza lontano da non tirare a chi è sui pilastri: cadrebbe sugli spuntoni.
         Nemico("Balestriere", padre, 70f, Prigioni, false);
         Nemico("GuardiaScudo", padre, 59f, Prigioni, false);
-        Torce(padre, Prigioni + 5f, 98f, 89.5f, 80f, 70f, 61f, 54f);
 
         Spuntoni(padre, 28, 32, Prigioni - 2);
         Nemico("Carceriere", padre, 13f, Prigioni, false);
-        Torce(padre, Prigioni + 5f, 46f, 24f, 14f, 6f);
-        TorciaMuro(padre, new Vector2(34f, Prigioni + 7.5f));
 
-        // Provvisorio: è il medaglione della capriola con un altro colore.
         var posto = new Vector2(-7.5f, Prigioni + 3.25f);
         var verde = new Color(0.6f, 1f, 0.75f);
-        var salto = Immagine("OggettoSaltoMuro", "Giardini_Medaglione", padre, posto, 1);
-        salto.GetComponent<SpriteRenderer>().color = verde;
+        var salto = Immagine("OggettoSaltoMuro", "Castello_Medaglione", padre, posto, 1);
         Imposta(salto.AddComponent<OggettoAbilita>(), ("abilita", (int)Abilita.SaltoMuro));
         Luce("LuceOggetto", padre, posto, verde, 0.8f, 3.5f);
-        TorciaMuro(padre, new Vector2(-2.5f, Prigioni + 5f));
-
-        // Le torce segnano la strada verso l'alto.
-        foreach (float y in new[] { -13f, -6f, 1f, 7.5f })
-            TorciaMuro(padre, new Vector2((RitornoInizio + RitornoFine) * 0.5f, y));
-        TorciaMuro(padre, new Vector2(-9f, RitornoQuota + 2f));
     }
 
     static void PianoGalleria(Transform padre)
     {
         Nemico("GuardiaScudo", padre, 20f, Galleria);
         Spuntoni(padre, 34, 38, Galleria - 2);
-        Torce(padre, Galleria + 5f, 11f, 19f, 27f, 41f);
-        TorciaMuro(padre, new Vector2(32f, Galleria + 9f));
 
         Spuntoni(padre, 58, 62, Galleria - 2);
         Spuntoni(padre, 64, 69, Galleria - 2);
         Nemico("ArmaturaVuota", padre, 79f, Galleria);
         Nemico("Balestriere", padre, 90f, Galleria);
-        Torce(padre, Galleria + 5f, 51f, 57f, 67f, 76f, 85f, 93f);
 
         // Loggia: l'ultima trappola scorre rasoterra e va saltata.
         Palla(padre, 101f, Loggia + 0.9f, Loggia + 4.6f, SoffittoGalleria, 2.2f, 0f);
         Palla(padre, 105f, Loggia + 0.9f, Loggia + 4.6f, SoffittoGalleria, 2.2f, 0.5f);
         PallaBassa(padre, 109f, 114f, Loggia, 2.6f);
-        Torce(padre, Loggia + 4f, 98f, 103f, 111.5f);
 
         Nemico("GuardiaScudo", padre, 127f, Galleria);
         Nemico("Balestriere", padre, 135f, Galleria);
-        Torce(padre, Galleria + 5f, 121f, 130f, 139f);
     }
 
     static void PozzoTorre(Transform padre)
     {
-        foreach (float y in new[] { 25f, 32f, 39f, 46f })
-            TorciaMuro(padre, new Vector2((PozzoInizio + PozzoFine) * 0.5f, y));
-
         Nemico("Guardia", padre, 158f, PozzoCima);
-        Torce(padre, PozzoCima + 3.5f, 151f, 162f);
         // Chiaro di luna: dietro la parete comincia la torre.
         Luce("LuceTorre", padre, new Vector2(UscitaFine, PozzoCima + 3f), new Color(0.55f, 0.7f, 1f), 0.9f, 7f);
         Segno("PostoTorre", padre, new Vector2(UscitaFine - 1f, PozzoCima));
@@ -283,12 +255,6 @@ public static class CostruttoreCastello
         var nemico = Guardia(nome, padre, x);
         nemico.transform.position = new Vector3(x, quota);
         nemico.GetComponent<SpriteRenderer>().flipX = versoSinistra;
-    }
-
-    static void Torce(Transform padre, float quota, params float[] posti)
-    {
-        foreach (float x in posti)
-            TorciaMuro(padre, new Vector2(x, quota));
     }
 
     // Palla chiodata appesa che sale e scende: si passa quando è in alto.
@@ -330,11 +296,6 @@ public static class CostruttoreCastello
 
     static void Ambiente(Transform padre)
     {
-        var area = new Rect(Inizio, Fondo, Fine - Inizio, Cima - Fondo);
-        var parete = Immagine("Parete", "Prova_PareteCastello", padre, area.center, -100).GetComponent<SpriteRenderer>();
-        parete.drawMode = SpriteDrawMode.Tiled;
-        parete.size = area.size;
-
         // Penombra: il resto lo fanno le torce.
         var globale = Object.FindObjectsByType<Light2D>().First(luce => luce.lightType == Light2D.LightType.Global);
         globale.intensity = 0.6f;
@@ -371,7 +332,7 @@ public static class CostruttoreCastello
         ImpostaElenco(componente, "fiamma", fiamma);
     }
 
-    static Light2D Luce(string nome, Transform padre, Vector2 posizione, Color colore, float intensita, float raggio)
+    internal static Light2D Luce(string nome, Transform padre, Vector2 posizione, Color colore, float intensita, float raggio)
     {
         var luce = Segno(nome, padre, posizione).gameObject.AddComponent<Light2D>();
         luce.lightType = Light2D.LightType.Point;
@@ -382,7 +343,7 @@ public static class CostruttoreCastello
         return luce;
     }
 
-    static GameObject Immagine(string nome, string sprite, Transform padre, Vector2 posizione, int ordine)
+    internal static GameObject Immagine(string nome, string sprite, Transform padre, Vector2 posizione, int ordine)
     {
         var oggetto = Segno(nome, padre, posizione).gameObject;
         var disegno = oggetto.AddComponent<SpriteRenderer>();

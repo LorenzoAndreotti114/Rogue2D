@@ -21,3 +21,11 @@ Lo sfondo non deve avere il castello in lontananza: ci stiamo andando ora.
 ## 2026-12-28: grafica del segreto dei giardini
 
 La grafica del segreto non mi piace molto, non sembra molto una grotta: lavorarci e sistemarla, aggiungendo magari anche qualche piattaforma.
+
+## 2026-12-28: abbellire il castello
+
+Adesso vorrei abbellire un po' il castello.
+
+Continuare per tutto il restante livello del castello, non solo nel primo pezzo.
+
+Rendere tutto omogeneo e continuativo: la sala con le finestre sembra che stacchi sul nulla.
