@@ -163,6 +163,9 @@ public class Gargoyle : NemicoBase
     {
         disegno.sprite = picchiata;
         float passo = velocitaPicchiata * Time.deltaTime;
+        for (float avanti = 0.9f; avanti < 3f; avanti += 0.9f)
+            Companion.Avverti(new Rect(Centro + direzione * avanti - Vector2.one * Raggio, Vector2.one * (2f * Raggio)),
+                avanti / velocitaPicchiata, direzione.x < 0f ? -1f : 1f);
         float fatto = Muovi(direzione, passo);
         Companion.ColpisciArea(new Rect(Centro - Vector2.one * Raggio, Vector2.one * (2f * Raggio)), contatto.Danno);
         // Se lo ha preso risale: restandogli addosso lo ferirebbe subito un'altra volta.

@@ -98,6 +98,8 @@ public class ArmaturaVuota : NemicoBase
             case Stato.Guardia: Insegui(); break;
             case Stato.Attacca:
                 Mostra("Attacco");
+                if (tempo < InizioColpo)
+                    Preannuncia(centroColpo, dimensioniColpo, InizioColpo - tempo);
                 if (!haColpito && tempo >= InizioColpo && tempo < FineColpo)
                     haColpito = ColpisciArea(centroColpo, dimensioniColpo, danno);
                 if (tempo >= DurataAttacco)

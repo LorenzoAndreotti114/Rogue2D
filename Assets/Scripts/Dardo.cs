@@ -44,6 +44,12 @@ public class Dardo : MonoBehaviour
 
         float passo = velocita * Time.deltaTime;
         Vector2 prima = transform.position;
+        // Il companion gli rotola incontro: scappando il dardo lo raggiungerebbe.
+        float tratto = velocita * 0.2f;
+        RaycastHit2D davanti = Physics2D.Raycast(prima, Vector2.right * verso, tratto, terreno);
+        if (davanti)
+            tratto = davanti.distance;
+        Companion.Avverti(new Rect(prima.x + Mathf.Min(0f, verso * tratto), prima.y - dimensioni.y * 0.5f, tratto, dimensioni.y), 0f, -verso);
         RaycastHit2D muro = Physics2D.Raycast(prima, Vector2.right * verso, passo + dimensioni.x * 0.5f, terreno);
         if (muro)
             passo = Mathf.Max(0f, muro.distance - dimensioni.x * 0.5f);

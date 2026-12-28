@@ -188,6 +188,7 @@ public class Cane : MonoBehaviour, IColpibile, INemico
         // Nella seconda metà la direzione è decisa: chi rotola alle sue spalle lo lascia saltare a vuoto.
         if (tempo < ringhio * 0.5f && cavaliere != null)
             GiraVerso(cavaliere.transform.position.x - transform.position.x);
+        AvvertiBalzo(ringhio - tempo);
         if (tempo >= ringhio)
             Passa(Stato.Balza);
     }
@@ -195,6 +196,7 @@ public class Cane : MonoBehaviour, IColpibile, INemico
     void Balza()
     {
         Mostra("Balzo");
+        AvvertiBalzo(0f);
         Sposta(Verso, lunghezzaBalzo / durataBalzo * Time.deltaTime);
         float fase = Mathf.Clamp01(tempo / durataBalzo);
         Alza(4f * altezzaSalto * fase * (1f - fase));
@@ -203,6 +205,17 @@ public class Cane : MonoBehaviour, IColpibile, INemico
         haMorso = cavaliere != null && cavaliere.InCorso;
         if (haMorso || tempo >= durataBalzo)
             Passa(Stato.Scoperto);
+    }
+
+    // Il tratto che sta per attraversare saltando.
+    void AvvertiBalzo(float traQuanto)
+    {
+        const float anticipo = 2f;
+        Rect area = new Rect(corpo.bounds.min, corpo.bounds.size);
+        area.width += anticipo;
+        if (Verso < 0f)
+            area.x -= anticipo;
+        Companion.Avverti(area, traQuanto, Verso);
     }
 
     void Scivola()

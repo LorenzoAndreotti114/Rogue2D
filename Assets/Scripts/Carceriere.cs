@@ -51,6 +51,8 @@ public class Carceriere : NemicoBase
             case Stato.Insegue: Insegui(); break;
             case Stato.Attacca:
                 Mostra("Attacco");
+                if (tempo < InizioColpo)
+                    Preannuncia(CentroCatena, DimensioniCatena, InizioColpo - tempo);
                 if (!haColpito && tempo >= InizioColpo && tempo < FineColpo)
                     haColpito = ColpisciArea(CentroCatena, DimensioniCatena, danno);
                 if (tempo >= DurataAttacco)

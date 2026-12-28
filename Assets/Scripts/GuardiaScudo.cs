@@ -282,6 +282,8 @@ public class GuardiaScudo : MonoBehaviour, IColpibile, INemico
     void Attacca()
     {
         Mostra("Attacco");
+        if (tempo < InizioColpo)
+            Companion.Avverti(AreaColpo(), InizioColpo - tempo, Verso);
         if (tempo >= InizioColpo && tempo < FineColpo)
             Companion.ColpisciArea(AreaColpo(), danno);
         if (!haColpito && tempo >= InizioColpo && tempo < FineColpo && cavaliere != null && !cavaliere.Protetto

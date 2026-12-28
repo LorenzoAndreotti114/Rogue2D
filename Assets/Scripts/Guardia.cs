@@ -210,6 +210,8 @@ public class Guardia : MonoBehaviour, IColpibile, INemico
     void Attacca()
     {
         Mostra("Attacco");
+        if (tempo < InizioColpo)
+            Companion.Avverti(AreaColpo(), InizioColpo - tempo, Verso);
         if (!haColpito && tempo >= InizioColpo && tempo < FineColpo)
             ColpisciCavaliere();
         if (tempo >= DurataAttacco)
@@ -218,7 +220,7 @@ public class Guardia : MonoBehaviour, IColpibile, INemico
 
     void ColpisciCavaliere()
     {
-        var area = new Rect(CentroColpo() - dimensioniColpo * 0.5f, dimensioniColpo);
+        Rect area = AreaColpo();
         Companion.ColpisciArea(area, danno);
         // Durante la capriola non conta: se si rialza sotto la lama viene colpito.
         if (cavaliere == null || cavaliere.Protetto)
@@ -338,6 +340,8 @@ public class Guardia : MonoBehaviour, IColpibile, INemico
         animazione = nome;
         animator.Play(nome, 0, 0f);
     }
+
+    Rect AreaColpo() => new Rect(CentroColpo() - dimensioniColpo * 0.5f, dimensioniColpo);
 
     Vector2 CentroColpo()
     {

@@ -221,6 +221,10 @@ public abstract class NemicoBase : MonoBehaviour, IColpibile, INemico
         return true;
     }
 
+    /// <summary>Avvisa il companion del colpo in arrivo, con le stesse misure di ColpisciArea.</summary>
+    protected void Preannuncia(Vector2 centro, Vector2 dimensioni, float traQuanto) =>
+        Companion.Avverti(new Rect(CentroArea(centro) - dimensioni * 0.5f, dimensioni), traQuanto, Verso);
+
     protected Vector2 CentroArea(Vector2 centro)
     {
         float verso = disegno != null && disegno.flipX ? -1f : 1f;

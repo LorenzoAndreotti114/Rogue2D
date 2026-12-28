@@ -6,14 +6,15 @@ using UnityEngine;
 /// <summary>
 /// Lo scudiero che aiuta il cavaliere. Lo segue rifacendo con un po' di ritardo il suo stesso percorso, così passa
 /// ovunque passi lui: salti, muri e passaggi bassi. Quando un nemico è a tiro decide da solo di caricarlo.
+/// Rotola solo quando serve a lui: sotto un soffitto basso, o per schivare un colpo che sta per arrivargli.
 /// I nemici mirano sempre al cavaliere, ma i loro colpi feriscono anche lui; trappole e contatto no.
 /// Se cade torna solo quando muore, e ricomincia, anche il cavaliere.
 /// </summary>
 [RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
 public class Companion : MonoBehaviour
 {
-    enum Stato { Segue, Carica, Rientra, Ferito, Caduto }
-    enum Posa { Corsa, Aria, Muro, Capriola }
+    enum Stato { Segue, Carica, Schiva, Rientra, Ferito, Caduto }
+    enum Posa { Corsa, Aria, Muro, Basso }        // Basso: lì sotto in piedi non ci si sta
 
     // Un tratto del percorso del cavaliere, lungo un fotogramma.
     struct Passo
@@ -41,6 +42,12 @@ public class Companion : MonoBehaviour
     [SerializeField, Min(1f), Tooltip("Con una sola tacca è più prudente: l'attesa si allunga di tanto.")] float prudenza = 1.8f;
     [SerializeField, Tooltip("Zona colpita dal cavalluccio, rispetto ai piedi.")] Rect areaCarica = new Rect(-0.4f, 0.1f, 1.9f, 1.9f);
 
+    [Header("Schivata")]
+    [SerializeField, Min(0f), Tooltip("Quanto prima del colpo comincia a rotolare (secondi).")] float prontezza = 0.2f;
+    [SerializeField, Min(0f), Tooltip("Lunghezza della schivata (unità).")] float lunghezzaSchivata = 4.5f;
+    [SerializeField, Tooltip("Attesa minima e massima prima di poter schivare ancora: ogni volta ne sceglie una (secondi).")]
+    Vector2 attesaSchivata = new Vector2(1.5f, 3f);
+
     [Header("Danno")]
     [SerializeField] Vector2 centroCorpo = new Vector2(0f, 1.2f);
     [SerializeField] Vector2 dimensioniCorpo = new Vector2(1f, 2.2f);
@@ -53,8 +60,12 @@ public class Companion : MonoBehaviour
     const float DurataScomparsa = 0.6f, DurataComparsa = 0.3f;
     // Companion_Salto: 3 fotogrammi di stacco, 9 in aria, 3 di atterraggio.
     const int FotogrammiSalto = 15, PrimoInAria = 3, InAria = 9;
+    const float VelocitaCorsa = 5.5f;       // del cavaliere, unità al secondo
+    const float DurataCapriola = 0.6f, VelocitaCapriola = 10f;
+    const float AnticipoCapriola = 0.9f;    // comincia a chinarsi poco prima del soffitto basso (unità)
+    const float SpazioSchivata = 1.5f;      // con meno strada libera di così non schiva
     // Companion_Capriola: 12 fotogrammi, il giro completo sono gli 8 dal terzo al decimo.
-    const float PrimoGiro = 2.1f / 12f, RipetiDa = 9.7f / 12f;
+    const float RipetiDa = 10f / 12f;
     const float VelocitaStacco = 16.7f;     // del cavaliere, per ricavare la fase del salto
     const float RitardoMassimo = 5f;        // oltre questi secondi di strada arretrata riappare vicino
     const float RitmoLampeggio = 0.08f;
@@ -87,6 +98,9 @@ public class Companion : MonoBehaviour
     float consumato;            // parte già fatta del primo passo in coda
     Vector2 origine;            // da dove è cominciato il primo passo in coda
     float prossimaCarica;
+    float prossimaSchivata;
+    bool rotola;                // sta passando sotto un soffitto basso
+    float faseCapriola;         // da 0 a 1
     float slancio;              // lunghezza della carica in corso
     float verso;
     Vector2 meta;               // dove torna dopo una carica
@@ -110,7 +124,8 @@ public class Companion : MonoBehaviour
         if (Attuale == null)
             Attuale = Instantiate(Resources.Load<Companion>("Companion"));
         Attuale.transform.position = posto;
-        Attuale.percorso.Clear();
+        Attuale.Svuota();
+        Attuale.rotola = false;
     }
 
     /// <summary>Un colpo che ferisce tutto quello che c'è nell'area, in coordinate mondo: qui conta solo per il companion.</summary>
@@ -118,6 +133,16 @@ public class Companion : MonoBehaviour
     {
         if (Attuale != null)
             Attuale.Subisci(area, danno);
+    }
+
+    /// <summary>
+    /// Un nemico sta per colpire quest'area, in coordinate mondo, tra tot secondi: se il companion è lì può schivare.
+    /// "Lato" è da che parte conviene spostarsi.
+    /// </summary>
+    public static void Avverti(Rect area, float traQuanto, float lato)
+    {
+        if (Attuale != null && traQuanto <= Attuale.prontezza)
+            Attuale.ProvaSchivata(area, lato);
     }
 
     void Awake()
@@ -201,7 +226,7 @@ public class Companion : MonoBehaviour
             // Il cavaliere è a terra: finisce quello che stava facendo e aspetta.
             if (stato == Stato.Segue && appoggiato)
                 Mostra("Idle");
-            if (stato != Stato.Carica && stato != Stato.Ferito)
+            if (stato != Stato.Carica && stato != Stato.Schiva && stato != Stato.Ferito)
                 return;
         }
         else
@@ -216,10 +241,11 @@ public class Companion : MonoBehaviour
         {
             case Stato.Segue:
                 Segui(dt);
-                if (appoggiato && Time.time >= prossimaCarica)
+                if (appoggiato && !rotola && Time.time >= prossimaCarica)
                     ProvaCarica();
                 break;
             case Stato.Carica: Avanza(dt); break;
+            case Stato.Schiva: Schiva(dt); break;
             case Stato.Rientra: Rientra(dt); break;
             case Stato.Ferito:
                 if (tempo >= DurataFerito)
@@ -235,16 +261,19 @@ public class Companion : MonoBehaviour
         Vector2 posizione = cavaliere.position;
         Vector2 spostamento = posizione - ultimaPosizione;
         bool aTerra = salto.ATerra;
-        if (aTerra && !capriola.InCorso && spostamento.sqrMagnitude < 1e-6f)
+        if (aTerra && spostamento.sqrMagnitude < 1e-6f)
             return;
 
         float lunga = spostamento.magnitude;
+        // La capriola del cavaliere non si imita: lui quel tratto lo fa di corsa, se c'è spazio per stare in piedi.
+        bool rotolava = capriola.InCorso && aTerra;
+        float durata = rotolava ? lunga / VelocitaCorsa : dt;
         percorso.Enqueue(new Passo
         {
             Posizione = posizione,
-            Durata = dt,
+            Durata = durata,
             Lunghezza = lunga,
-            Posa = capriola.InCorso ? Posa.Capriola : salto.SulMuro ? Posa.Muro : aTerra ? Posa.Corsa : Posa.Aria,
+            Posa = rotolava && !movimento.PuoStareInPiedi() ? Posa.Basso : salto.SulMuro ? Posa.Muro : aTerra ? Posa.Corsa : Posa.Aria,
             Fase = Mathf.Clamp01(0.5f - 0.5f * spostamento.y / dt / VelocitaStacco),
             VersoSinistra = movimento.VersoSinistra,
         });
@@ -254,7 +283,7 @@ public class Companion : MonoBehaviour
             consumato = 0f;
         }
         strada += lunga;
-        arretrato += dt;
+        arretrato += durata;
         ultimaPosizione = posizione;
     }
 
@@ -265,14 +294,19 @@ public class Companion : MonoBehaviour
             appoggiato = true;
 
         // Si ferma solo dove può stare in piedi: un salto o un passaggio basso cominciati vanno finiti.
-        if (percorso.Count == 0 || (appoggiato && strada <= distanza))
+        if (!rotola && (percorso.Count == 0 || (appoggiato && strada <= distanza)))
         {
             if (appoggiato)
                 Mostra("Idle");
             return;
         }
 
-        float ritmo = strada > distanza + 1.5f ? recupero : 1f;
+        if (!rotola && BassoDavanti(AnticipoCapriola))
+        {
+            rotola = true;
+            faseCapriola = 0f;
+        }
+        float ritmo = rotola ? VelocitaCapriola / VelocitaCorsa : strada > distanza + 1.5f ? recupero : 1f;
         float resto = dt * ritmo;
         Passo passo = default;
         while (resto > 0f && percorso.Count > 0)
@@ -288,11 +322,47 @@ public class Companion : MonoBehaviour
             resto -= manca;
             Togli();
             transform.position = passo.Posizione;
-            if (appoggiato && strada <= distanza)
+            if (appoggiato && !rotola && strada <= distanza)
                 break;
         }
-        disegno.flipX = passo.VersoSinistra;
+        if (passo.Durata > 0f)
+            disegno.flipX = passo.VersoSinistra;
+        if (rotola)
+        {
+            if (passo.Durata <= 0f || passo.Posa == Posa.Corsa || passo.Posa == Posa.Basso)
+            {
+                Rotola(dt);
+                return;
+            }
+            rotola = false;     // è finito il terreno
+        }
+        if (passo.Durata <= 0f)
+            return;
         MostraPosa(passo, ritmo);
+    }
+
+    // Un giro dopo l'altro finché il soffitto è basso, poi si rialza.
+    void Rotola(float dt)
+    {
+        faseCapriola += dt / DurataCapriola;
+        if (faseCapriola > RipetiDa && (!appoggiato || BassoDavanti(0.3f)))
+            faseCapriola -= 8f / 12f;
+        MostraCapriola(faseCapriola);
+        rotola = faseCapriola < 1f;
+    }
+
+    // Vero se entro questa distanza il percorso passa sotto un soffitto basso, senza salti prima.
+    bool BassoDavanti(float entro)
+    {
+        foreach (Passo passo in percorso)
+        {
+            if (passo.Posa != Posa.Corsa)
+                return passo.Posa == Posa.Basso;
+            entro -= passo.Lunghezza;
+            if (entro < 0f)
+                return false;
+        }
+        return false;
     }
 
     // Toglie il primo passo dalla coda: da qui comincia il prossimo.
@@ -325,20 +395,11 @@ public class Companion : MonoBehaviour
             case Posa.Muro:
                 Mostra("Muro");
                 break;
-            case Posa.Capriola:
-                Mostra("Capriola", ritmo);
-                // Sotto un soffitto lungo continua a rotolare invece di alzarsi.
-                AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
-                if (info.shortNameHash == StatoCapriola && info.normalizedTime > RipetiDa && !PuoAlzarsi())
-                    animator.Play(StatoCapriola, 0, Mathf.Max(PrimoGiro, info.normalizedTime - 8f / 12f));
-                break;
             default:
                 Mostra("Corsa", ritmo);
                 break;
         }
     }
-
-    bool PuoAlzarsi() => !Physics2D.OverlapBox((Vector2)transform.position + centroCorpo, new Vector2(1f, 2.1f), 0f, terreno);
 
     // Un punto del percorso in cui può stare in piedi, non troppo addosso al cavaliere.
     Vector2 PostoVicino()
@@ -437,7 +498,7 @@ public class Companion : MonoBehaviour
         for (float x = passo; x <= massima + 0.001f; x += passo)
         {
             Vector2 punto = piedi + new Vector2(lato * (x + mezzaLarghezza), 0f);
-            if (Physics2D.OverlapBox(punto + Vector2.up * 1.1f, new Vector2(0.1f, 1.8f), 0f, terreno))
+            if (Physics2D.OverlapBox(punto + Vector2.up * 1.25f, new Vector2(0.1f, 2.1f), 0f, terreno))
                 break;
             RaycastHit2D suolo = Physics2D.Raycast(punto + Vector2.up * 0.4f, Vector2.down, 0.5f, terreno);
             if (!suolo)
@@ -445,6 +506,49 @@ public class Companion : MonoBehaviour
             libera = x;
         }
         return libera;
+    }
+
+    // ---------- Schivata
+
+    void ProvaSchivata(Rect area, float lato)
+    {
+        bool puo = (stato == Stato.Segue && appoggiato && !rotola) || stato == Stato.Rientra;
+        if (!puo || Protetto || morte.InCorso || Time.time < prossimaSchivata || !area.Overlaps(Corpo))
+            return;
+
+        float libera = StradaLibera(lato, lunghezzaSchivata);
+        if (libera < SpazioSchivata)
+        {
+            lato = -lato;
+            libera = StradaLibera(lato, lunghezzaSchivata);
+            if (libera < SpazioSchivata)
+                return;
+        }
+        if (stato == Stato.Segue)
+            meta = transform.position;
+        verso = lato;
+        slancio = libera;
+        disegno.flipX = lato < 0f;
+        prossimaSchivata = Time.time + UnityEngine.Random.Range(attesaSchivata.x, attesaSchivata.y);
+        Passa(Stato.Schiva);
+        MostraCapriola(0f);
+    }
+
+    void Schiva(float dt)
+    {
+        float passo = Mathf.Min(dt, DurataCapriola - (tempo - dt)) / DurataCapriola;
+        transform.Translate(verso * slancio * Mathf.Max(0f, passo), 0f, 0f, Space.World);
+        MostraCapriola(tempo / DurataCapriola);
+        if (tempo >= DurataCapriola)
+            TornaDaLui();
+    }
+
+    // Il fotogramma lo sceglie la fase, così il giro si può ripetere senza scatti.
+    void MostraCapriola(float fase)
+    {
+        animazione = "Capriola";
+        animator.speed = 0f;
+        animator.Play("Capriola", 0, Mathf.Min(fase, 0.999f));
     }
 
     // ---------- Tornare dal cavaliere
@@ -478,7 +582,7 @@ public class Companion : MonoBehaviour
         {
             disegno.flipX = scarto < 0f;
             transform.Translate(Mathf.Sign(scarto) * passo, 0f, 0f, Space.World);
-            Mostra("Corsa", velocitaRientro / 5.5f);
+            Mostra("Corsa", velocitaRientro / VelocitaCorsa);
             return;
         }
         transform.position = meta;
@@ -492,14 +596,15 @@ public class Companion : MonoBehaviour
 
     bool Protetto => stato == Stato.Caduto || Time.time - ultimoDanno < protezione
         || (stato == Stato.Carica && tempo < FineSlancio)
-        || (stato == Stato.Segue && animazione == "Capriola");
+        || stato == Stato.Schiva || rotola;
+
+    Rect Corpo => new Rect((Vector2)transform.position + centroCorpo - dimensioniCorpo * 0.5f, dimensioniCorpo);
 
     void Subisci(Rect area, int danno)
     {
         if (Protetto || morte.InCorso)
             return;
-        Vector2 minimo = (Vector2)transform.position + centroCorpo - dimensioniCorpo * 0.5f;
-        if (!area.Overlaps(new Rect(minimo, dimensioniCorpo)))
+        if (!area.Overlaps(Corpo))
             return;
 
         ultimoDanno = Time.time;
@@ -538,6 +643,7 @@ public class Companion : MonoBehaviour
     void Passa(Stato nuovo)
     {
         stato = nuovo;
+        rotola = false;
         tempo = 0f;
     }
 

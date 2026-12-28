@@ -95,3 +95,7 @@ Appena preso, la sua vita compare sotto la nostra in piccolo, sempre 3 HP. Può 
 Ci segue sempre, anche durante il boss finale.
 
 Animare anche lui che fa la capriola per i passaggi bassi.
+
+## 2026-12-28: capriola del companion
+
+Non mi piace che rotola nell'istante in cui rotolo io. Deve farlo automaticamente, solo quando deve superare degli ostacoli o schivare autonomamente gli attacchi nemici.
