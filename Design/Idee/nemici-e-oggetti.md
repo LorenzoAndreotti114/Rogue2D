@@ -78,3 +78,7 @@ Iniziare dal balestriere: generare tutte le sue animazioni e mostrarle in movime
 Delle animazioni del balestriere: ricreare la ricarica, il resto va benone.
 
 Tra le due ricariche rifatte: balestra alla vita, versione 1.
+
+Dopo il balestriere: andare avanti con le animazioni dell'armatura vuota.
+
+Delle animazioni dell'armatura vuota: vanno bene tutte.
