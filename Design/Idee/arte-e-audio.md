@@ -17,3 +17,7 @@ Fare una prova in Pixellab, generando solo il personaggio principale. Della graf
 Dopo aver provato la versione grezza dei giardini (va tutto benissimo): ora renderli un giardino vero e proprio. Servono erba, siepi, alberi, fiori e un background adatto. Prima di far partire tutto fare una stima dei token.
 
 Lo sfondo non deve avere il castello in lontananza: ci stiamo andando ora.
+
+## 2026-12-28: grafica del segreto dei giardini
+
+La grafica del segreto non mi piace molto, non sembra molto una grotta: lavorarci e sistemarla, aggiungendo magari anche qualche piattaforma.

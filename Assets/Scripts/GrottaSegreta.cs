@@ -23,6 +23,7 @@ public class GrottaSegreta : MonoBehaviour
     Transform ondate;
     [SerializeField, Tooltip("Mucchi di terra che avvisano dove spunta un nemico, uno per nemico.")] Transform zolle;
     [SerializeField] GameObject cuore;
+    [SerializeField, Tooltip("Luci, gocce e fondo: si accendono entrando.")] AtmosferaGrotta atmosfera;
 
     [Header("Tempi, in secondi")]
     [SerializeField, Min(0f), Tooltip("Per quanto la terra trema prima che spuntino i nemici.")] float preavviso = 1f;
@@ -70,6 +71,7 @@ public class GrottaSegreta : MonoBehaviour
         decori = copertura.GetComponentsInChildren<SpriteRenderer>();
         quotaRadici = radici.transform.localPosition.y;
         postoCuore = cuore.transform.position;
+        atmosfera.Mostra(0f);
     }
 
     void Start()
@@ -154,9 +156,9 @@ public class GrottaSegreta : MonoBehaviour
         {
             dentro = ora;
             Rect grotta = NelMondo(interno);
-            // Un paio di unità di terra oltre il fondo, il resto come fuori.
+            // Un paio di unità di roccia oltre il fondo e il soffitto: anche dalle piattaforme si vede il pavimento.
             telecamera.Limiti = dentro
-                ? Rect.MinMaxRect(grotta.xMin - 2f, limitiFuori.yMin, limitiFuori.xMax, limitiFuori.yMax)
+                ? Rect.MinMaxRect(grotta.xMin - 2f, limitiFuori.yMin, limitiFuori.xMax, grotta.yMax + 2f)
                 : limitiFuori;
         }
 
@@ -169,6 +171,7 @@ public class GrottaSegreta : MonoBehaviour
             muro.color = colore;
         foreach (SpriteRenderer decoro in decori)
             decoro.color = colore;
+        atmosfera.Mostra(1f - velo);
     }
 
     void MuoviRadici()

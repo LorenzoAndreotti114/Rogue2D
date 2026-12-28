@@ -31,7 +31,12 @@ public static class CostruttoreGiardini
     // solo con la capriola, e poi l'arena. Da fuori si vede solo l'inizio del passaggio.
     const int MuroInizio = -52, MuroFine = -14, MuroCima = 24;
     const int ArenaInizio = -42, ArenaFine = -18, NicchiaInizio = -16;
-    const int GrottaQuota = 2, SoffittoPassaggio = 4, SoffittoArena = 10;
+    const int GrottaQuota = 2, SoffittoPassaggio = 4, SoffittoArena = 12;
+    // Il terreno attorno alla grotta è un disegno unico, che sfuma nel buio: queste tessere non si disegnano.
+    // Disegno, masso e piattaforme vengono da Design/Riferimenti/grotta/anteprima.py: vanno cambiati insieme.
+    static readonly RectInt RocciaDisegnata = new RectInt(-46, -4, 33, 25);
+
+    const int PiattaformaCuore = 8;
 
     [MenuItem("Rogue2D/Ricostruisci giardini")]
     public static void Ricostruisci()
@@ -55,9 +60,11 @@ public static class CostruttoreGiardini
         var copertura = MuroFinto(radice);
         Scava(ArenaFine, MuroFine, GrottaQuota, SoffittoPassaggio);
         Scava(ArenaInizio, ArenaFine, GrottaQuota, SoffittoArena);
+        InternoGrotta();
         var terreno = CreaTerreno(radice, FossatoFine);
         CopiaDavanti(terreno, PassaggioInizio, PassaggioFine);
-        CopiaDavanti(terreno, ArenaFine, MuroFine, SoffittoPassaggio);
+        foreach (Vector2Int casella in RocciaDisegnata.allPositionsWithin)
+            terreno.SetTile((Vector3Int)casella, null);
         Sfondo(radice);
         LimiteAlto(radice);
         Ingresso(Figlio("1_Ingresso", radice));
@@ -144,6 +151,20 @@ public static class CostruttoreGiardini
         Riempi(FossatoInizio, FossatoInizio + 2, FossatoFondo, -2);
     }
 
+    // Soffitto irregolare, un masso per salire e tre piattaforme: bastano i salti normali partendo dal masso.
+    static void InternoGrotta()
+    {
+        Riempi(-42, -39, 11, 12);
+        Riempi(-36, -34, 11, 12);
+        Riempi(-23, -21, 11, 12);
+        Riempi(-21, -18, 10, 12);
+
+        Riempi(-42, -40, 2, 4);
+        Riempi(-38, -34, 5, 6);
+        Riempi(-32, -28, 7, PiattaformaCuore);
+        Riempi(-26, -22, 5, 6);
+    }
+
     static void Ingresso(Transform padre)
     {
         SiepeSolida(padre, new Rect(20f, 0f, 2f, 2f), 0);
@@ -159,9 +180,9 @@ public static class CostruttoreGiardini
         oggetto.transform.SetParent(copertura);
         oggetto.transform.localPosition = new Vector3(-0.5f, -0.5f);
         oggetto.GetComponent<TilemapRenderer>().sortingOrder = 6;    // davanti a tutto, cavaliere compreso
-        // Una tessera in più per lato; in basso si ferma al pavimento.
-        DisegnaTessere(oggetto.GetComponent<Tilemap>(), new RectInt(ArenaInizio, GrottaQuota,
-            NicchiaInizio - ArenaInizio + 1, SoffittoArena - GrottaQuota + 1), Fine);
+        // Copre tutta la roccia disegnata, fino alla nicchia che si vede da fuori.
+        DisegnaTessere(oggetto.GetComponent<Tilemap>(), new RectInt(RocciaDisegnata.xMin, RocciaDisegnata.yMin,
+            NicchiaInizio - RocciaDisegnata.xMin + 1, RocciaDisegnata.height), Fine);
         return copertura;
     }
 
@@ -172,8 +193,7 @@ public static class CostruttoreGiardini
         var grotta = Segno("Grotta", padre, new Vector2(centro, GrottaQuota));
         copertura.SetParent(grotta);
 
-        TerraScura(grotta, Rect.MinMaxRect(ArenaInizio, GrottaQuota, ArenaFine, SoffittoArena));
-        TerraScura(grotta, Rect.MinMaxRect(ArenaFine, GrottaQuota, MuroFine, SoffittoPassaggio));
+        var atmosfera = Atmosfera(grotta);
         // Indizio: qualche radice che pende all'imbocco.
         Disegno("RadiciPendenti", "RadiciPendenti", grotta, new Vector2(MuroFine - 1f, SoffittoPassaggio - 0.5f), -3);
 
@@ -196,7 +216,7 @@ public static class CostruttoreGiardini
         Ondata("Guardia", "Guardia");
         Ondata("GuardiaScudo", "Cane");
 
-        var cuore = Disegno("Cuore", "Cuore", grotta, new Vector2(centro, GrottaQuota + 1.25f), 1);
+        var cuore = Disegno("Cuore", "Cuore", grotta, new Vector2(centro, PiattaformaCuore + 1.25f), 1);
         var luce = Segno("Luce", cuore.transform, cuore.transform.position).gameObject.AddComponent<Light2D>();
         luce.lightType = Light2D.LightType.Point;
         luce.color = new Color(1f, 0.35f, 0.35f);
@@ -209,7 +229,8 @@ public static class CostruttoreGiardini
             ("interno", Rect.MinMaxRect(ArenaInizio - centro, 0f, MuroFine - centro, SoffittoArena - GrottaQuota)),
             ("innesco", new Rect(-larghezza * 0.5f, 0f, larghezza * 0.5f + 1f, SoffittoArena - GrottaQuota)),
             ("arena", new Rect(3f - larghezza * 0.5f, 0f, larghezza - 6f, 1f)),
-            ("copertura", copertura), ("radici", barriera), ("ondate", ondate), ("zolle", zolle), ("cuore", cuore));
+            ("copertura", copertura), ("radici", barriera), ("ondate", ondate), ("zolle", zolle), ("cuore", cuore),
+            ("atmosfera", atmosfera));
 
         // Il primo spunta davanti al cavaliere, il secondo alle spalle.
         void Ondata(params string[] nomi)
@@ -232,6 +253,43 @@ public static class CostruttoreGiardini
                 nemico.SetActive(false);
             }
         }
+    }
+
+    // Roccia, parete di fondo, funghi che fanno luce e gocce.
+    static AtmosferaGrotta Atmosfera(Transform grotta)
+    {
+        var padre = Segno("Atmosfera", grotta, grotta.position);
+        var fondo = Disegno("Fondo", "GrottaFondo", padre, new Vector2(-30f, 7f), -7).transform;
+        Disegno("Parete", "GrottaParete", padre, new Vector2(-28.25f, 7f), -5);
+        Disegno("Roccia", "GrottaRoccia", padre, new Vector2(-30f, 8f), 0);
+        // Il soffitto del passaggio basso va davanti al cavaliere che rotola.
+        Disegno("SoffittoPassaggio", "GrottaSoffitto", padre, new Vector2(-16f, 6f), 5);
+
+        var funghi = Segno("Funghi", padre, grotta.position);
+        foreach (var (x, quota) in new[] { (-41f, 4f), (-36f, 6f), (-33.6875f, 2f), (-23f, 6f), (-20f, 2f) })
+        {
+            var fungo = Disegno("Funghi", "GrottaFunghi", funghi, new Vector2(x, quota), -4);
+            float altezza = fungo.GetComponent<SpriteRenderer>().sprite.bounds.extents.y;
+            fungo.transform.position += Vector3.up * (altezza - Affondo);
+            var luce = fungo.AddComponent<Light2D>();
+            luce.lightType = Light2D.LightType.Point;
+            luce.color = new Color(0.3f, 0.95f, 1f);
+            luce.intensity = 0f;    // la accende AtmosferaGrotta, solo quando si è dentro
+            luce.pointLightInnerRadius = 0.3f;
+            luce.pointLightOuterRadius = 4.2f;
+        }
+
+        // Ogni goccia cade dalla punta di una stalattite: il figlio segna dove si rompe.
+        var gocce = Segno("Gocce", padre, grotta.position);
+        foreach (var (x, partenza, arrivo) in new[] { (-37.3125f, 9.25f, 6f), (-30.6875f, 10.25f, 8f), (-24f, 10.25f, 6f) })
+        {
+            var goccia = Disegno("Goccia", "GrottaGoccia", gocce, new Vector2(x, partenza), -3);
+            Disegno("Schizzo", "GrottaGoccia", goccia.transform, new Vector2(x, arrivo + 0.125f), -3);
+        }
+
+        var atmosfera = padre.gameObject.AddComponent<AtmosferaGrotta>();
+        Imposta(atmosfera, ("fondo", fondo), ("funghi", funghi), ("gocce", gocce));
+        return atmosfera;
     }
 
     static void Cortile(Transform padre)
