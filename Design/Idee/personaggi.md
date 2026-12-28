@@ -57,3 +57,11 @@ Tra le due versioni a terra: la 1 (si tuffa dalla corsa) credo vada bene, ma vor
 Vorrei che fosse una capriola con tuffo, un po' alla Dark Souls.
 
 Scelto il tuffo corto: 6 unità in 0,60 s, anche verso sinistra, tasto K, solo a terra.
+
+## 2026-12-28: companion
+
+Creare il modello del companion su Pixellab: la classica ultima ruota del carro, qualcuno che ti porti dietro tanto per, con un obiettivo specifico. Deve fare un attacco rotante e come tecnica di combattimento usare un bastone di legno tra le gambe, ben visibile. Nessuna allusione sessuale. Per il resto libera scelta. Per ora solo l'immagine iniziale, le animazioni si vedono dopo.
+
+Proposta di Claude: scudiero sgangherato a cavalcioni di un cavalluccio di legno, coi baffi, una pentola come elmo e una giubba senape; gira su se stesso e colpisce col bastone. Varianti in `Riferimenti/companion/varianti.png`, da scegliere. Il suo obiettivo è ancora da decidere.
+
+Tra le quattro varianti ho scelto la C, così com'è: cavalluccio intero e pugno alzato, senza altre modifiche.
