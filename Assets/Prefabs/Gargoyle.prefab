@@ -87,12 +87,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: ac7f63a89d57643479f949495d0c7226, type: 3}
+  m_Sprite: {fileID: 4867766629911862834, guid: 48d0c46dbd8c1ff4185d02a0500222e3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 4, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -108,7 +108,7 @@ Animator:
   m_GameObject: {fileID: 1001495067112560573}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 28b6119b28fe83549bd3d38ec6598092, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -154,17 +154,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 1.1}
+  m_Offset: {x: 0.2, y: 0.8}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 4, y: 3}
-    newSize: {x: 6, y: 6}
+    pivot: {x: 0.5, y: 0.125}
+    oldSize: {x: 4, y: 4}
+    newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.4, y: 1.9}
+  m_Size: {x: 1.2, y: 1.6}
   m_EdgeRadius: 0
 --- !u!50 &2444942595844606209
 Rigidbody2D:
@@ -231,19 +231,14 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   velocitaVolo: 5
-  quota: 4
+  quota: 2.5
   fianco: 3
   raggio: 14
   pausa: 1
+  tetto: 1000
   preavviso: 0.5
   velocitaPicchiata: 14
   scoperto: 1
-  statua: {fileID: 21300000, guid: ac7f63a89d57643479f949495d0c7226, type: 3}
-  sveglia: {fileID: 21300000, guid: 6079cb536d869724e91f4c22a9faa0e2, type: 3}
-  aliAperte: {fileID: 21300000, guid: 3f16e11b2d8ccda42aa04cc7130dd378, type: 3}
-  aliBasse: {fileID: 21300000, guid: 1c4cb3bfc40fbf745860c4f9b7a046df, type: 3}
-  picchiata: {fileID: 21300000, guid: df5f3aed2f73fcc44b5ef44ad314054d, type: 3}
-  aTerra: {fileID: 21300000, guid: 5c77092e217e22d49a0e32431c6cae8f, type: 3}
 --- !u!1 &8599531007166593959
 GameObject:
   m_ObjectHideFlags: 0
@@ -2561,10 +2556,10 @@ MonoBehaviour:
   velocitaMassima: 11
   colori:
   - serializedVersion: 2
-    rgba: 4278977610
+    rgba: 4283713587
   - serializedVersion: 2
-    rgba: 4279240826
+    rgba: 4285228622
   - serializedVersion: 2
-    rgba: 4279504552
+    rgba: 4287661929
   - serializedVersion: 2
-    rgba: 4280032462
+    rgba: 4290228628

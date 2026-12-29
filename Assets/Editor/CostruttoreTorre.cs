@@ -181,7 +181,19 @@ public static class CostruttoreTorre
         // Si arriva da destra: guarda da quella parte, e il balestriere tira da oltre il vuoto.
         Nemico("GuardiaScudo", padre, 50f, 45f, false);
         Nemico("Balestriere", padre, 66f, 45f);
-        Nemico("Gargoyle", padre, 66.5f, 53f);
+        SottoLaStanzetta(padre, Nemico("Gargoyle", padre, 66.5f, 53f));
+    }
+
+    // L'ultimo gargoyle vola a ridosso del solaio: non sale nella stanzetta e le sue ali non si vedono là dentro.
+    static void SottoLaStanzetta(Transform padre, GameObject gargoyle)
+    {
+        Imposta(gargoyle.GetComponent<Gargoyle>(), ("tetto", Stanzetta - 1f));
+        gargoyle.GetComponent<SpriteRenderer>().maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
+
+        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Prova_Bianco.png");
+        var maschera = Segno("NascondiAli", padre, new Vector2((Sinistra + Destra) * 0.5f, (Stanzetta + SoffittoStanzetta) * 0.5f));
+        maschera.gameObject.AddComponent<SpriteMask>().sprite = sprite;
+        maschera.localScale = new Vector3((Destra - Sinistra) / sprite.bounds.size.x, (SoffittoStanzetta - Stanzetta) / sprite.bounds.size.y, 1f);
     }
 
     static void PrimaDelRe(Transform padre)
@@ -250,11 +262,12 @@ public static class CostruttoreTorre
             ("area", new Rect(0f, 0f, 2.5f, 6f)), ("centro", 1.2f));
     }
 
-    static void Nemico(string nome, Transform padre, float x, float quota, bool versoSinistra = true)
+    static GameObject Nemico(string nome, Transform padre, float x, float quota, bool versoSinistra = true)
     {
         var nemico = Guardia(nome, padre, x);
         nemico.transform.position = new Vector3(x, quota);
         nemico.GetComponent<SpriteRenderer>().flipX = versoSinistra;
+        return nemico;
     }
 
     // ---------- Una volta sola: immagini, prefab e scena
@@ -262,28 +275,11 @@ public static class CostruttoreTorre
     [MenuItem("Rogue2D/Prepara prefab della torre")]
     public static void PreparaPrefab()
     {
-        foreach (string nome in new[] { "Gargoyle_Statua", "Gargoyle_Sveglia", "Gargoyle_AliAperte", "Gargoyle_AliBasse",
-            "Gargoyle_Picchiata", "Gargoyle_ATerra", "Gabbia", "GabbiaRotta", "Montacarichi", "Campana", "PortaRe" })
-            ImpostaImmagine($"Assets/Sprites/Prova_{nome}.png", nome.StartsWith("Gargoyle"));
+        foreach (string nome in new[] { "Gabbia", "GabbiaRotta", "Montacarichi", "Campana", "PortaRe" })
+            ImpostaImmagine($"Assets/Sprites/Prova_{nome}.png", false);
         ImpostaImmagine("Assets/Resources/BarraCompanion_Faccia.png", false);
 
-        // Il gargoyle parte dal balestriere, che ha già sangue, corpo e contatto.
         var modello = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Balestriere.prefab");
-        var gargoyle = Object.Instantiate(modello);
-        Object.DestroyImmediate(gargoyle.GetComponent<Balestriere>());
-        gargoyle.name = "Gargoyle";
-        gargoyle.GetComponent<Animator>().runtimeAnimatorController = null;
-        gargoyle.GetComponent<SpriteRenderer>().sprite = Posa("Statua");
-        var corpo = gargoyle.GetComponent<BoxCollider2D>();
-        corpo.offset = new Vector2(0f, 1.1f);
-        corpo.size = new Vector2(1.4f, 1.9f);
-        var mente = gargoyle.AddComponent<Gargoyle>();
-        Imposta(mente, ("sangue", gargoyle.GetComponentInChildren<SchizziSangue>()), ("vista", 7f), ("udito", 7f),
-            ("altezzaVista", 9f), ("memoria", 3f), ("statua", Posa("Statua")), ("sveglia", Posa("Sveglia")),
-            ("aliAperte", Posa("AliAperte")), ("aliBasse", Posa("AliBasse")), ("picchiata", Posa("Picchiata")), ("aTerra", Posa("ATerra")));
-        PrefabUtility.SaveAsPrefabAsset(gargoyle, "Assets/Prefabs/Gargoyle.prefab");
-        Object.DestroyImmediate(gargoyle);
-
         var companion = new GameObject("Companion");
         var disegno = companion.AddComponent<SpriteRenderer>();
         disegno.sortingOrder = -1;          // dietro al cavaliere
@@ -295,8 +291,6 @@ public static class CostruttoreTorre
         companion.AddComponent<Companion>();
         PrefabUtility.SaveAsPrefabAsset(companion, "Assets/Resources/Companion.prefab");
         Object.DestroyImmediate(companion);
-
-        static Sprite Posa(string nome) => AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Sprites/Prova_Gargoyle_{nome}.png");
     }
 
     internal static void ImpostaImmagine(string percorso, bool piediInBasso)

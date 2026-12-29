@@ -90,3 +90,23 @@ Delle animazioni del carceriere: vanno bene tutte, compresa la frustata in avant
 Dopo le animazioni di tutti e tre: ora pensare ad aggiungerli tutti sulla mappa e a testare se vanno bene.
 
 Dopo la prova: è tutto perfetto tranne un piccolo salto prima del secondo carceriere, si sbatte troppo facilmente la testa sul soffitto e viene difficile superare le spine; sistemarlo.
+
+## 2026-12-29: gargoyle e altri due nemici
+
+Preparare il gargoyle e altri 2 nemici, con consigli.
+
+Proposta di Claude, per la torre:
+
+- Campanaro (campanile): gobbo grosso con un martello da campana. Lo alza per circa 0,8 secondi e batte a terra: un'onda bassa parte dai due lati e si salta col salto normale. Il martello resta incastrato e lui scoperto per circa un secondo. Muore dopo 4 colpi. Prepara all'onda del re, che è più alta e chiede il doppio salto.
+- Lanterniere (scala crollata e campanile): magro, incappucciato, con lanterne a olio appese a un bastone. Le tira ad arco, anche verso il basso; dove cadono il fuoco resta circa 2 secondi. Muore dopo 2 colpi. Obbliga a spostarsi mentre si sale, a differenza del balestriere che tira dritto.
+- Di riserva, picchiere del re: tiene la picca verso l'alto e colpisce chi prova a scavalcarlo col doppio salto. Somiglia un po' alla guardia con lo scudo.
+
+Tra le quattro varianti del gargoyle: la D, corna all'indietro; animarla. Campanaro e lanterniere restano da approvare.
+
+Delle animazioni del gargoyle: decollo, volo e danno sono orrende, rifarle.
+
+Delle animazioni rifatte: sì, metterlo in Unity.
+
+Dopo averli visti in Unity: i gargoyle sono generalmente troppo grossi, farli molto più piccoli per comodità.
+
+Tra le due misure più piccole: la B, metà di adesso (30 pixel).
