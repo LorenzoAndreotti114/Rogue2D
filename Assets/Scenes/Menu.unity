@@ -536,8 +536,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c02e82d1e47f1749b17b2e778b92396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPrincipale
-  primaArea: Torre
-  nomePrimaArea: La torre
+  primaArea: Giardini
+  nomePrimaArea: I giardini
 --- !u!4 &1375769713
 Transform:
   m_ObjectHideFlags: 0
