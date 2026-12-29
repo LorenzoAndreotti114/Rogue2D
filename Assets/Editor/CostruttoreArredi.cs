@@ -111,7 +111,7 @@ static class CostruttoreArredi
         Polvere(padre, posto + new Vector2(0.8f, 6.3f), Color.Lerp(colore, Color.white, 0.4f));
     }
 
-    static ParticleSystem Particelle(string nome, Transform padre, Vector2 posto, int ordine, Color colore, float durata)
+    internal static ParticleSystem Particelle(string nome, Transform padre, Vector2 posto, int ordine, Color colore, float durata)
     {
         var particelle = Segno(nome, padre, posto).gameObject.AddComponent<ParticleSystem>();
         var generale = particelle.main;
@@ -128,7 +128,7 @@ static class CostruttoreArredi
     }
 
     // Granelli che scendono lungo il raggio, con la sua stessa pendenza. Dietro al terreno, che li nasconde alla fine.
-    static void Polvere(Transform padre, Vector2 posto, Color colore)
+    internal static void Polvere(Transform padre, Vector2 posto, Color colore)
     {
         colore.a = 0.45f;
         var particelle = Particelle("Polvere", padre, posto, -45, colore, 18f);
@@ -186,13 +186,14 @@ static class CostruttoreArredi
     }
 
     // Posto: centro dell'asta.
-    static void Stendardo(Transform padre, string immagine, Vector2 posto)
+    internal static GameObject Stendardo(Transform padre, string immagine, Vector2 posto)
     {
         var onda = Fotogrammi(immagine);
         var stendardo = Immagine("Stendardo", immagine, padre, posto + Vector2.down * 2.5f, -92);
         stendardo.GetComponent<SpriteRenderer>().sprite = onda[0];
         ImpostaElenco(stendardo.AddComponent<AnimazioneContinua>(), "fotogrammi", onda);
         Scuro(stendardo);
+        return stendardo;
     }
 
     // Posto: punta della catena disegnata sulla parete.

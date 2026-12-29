@@ -1,0 +1,484 @@
+fileFormatVersion: 2
+guid: 857a3d4f5ce04c64e80344bc122852ef
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6298539527824890408
+    second: Torre_Raggi_0
+  - first:
+      213: 4366973097582472694
+    second: Torre_Raggi_1
+  - first:
+      213: -5892531059984910086
+    second: Torre_Raggi_2
+  - first:
+      213: -968824435807907512
+    second: Torre_Raggi_3
+  - first:
+      213: -5358935571263664725
+    second: Torre_Raggi_4
+  - first:
+      213: 5029171954741009814
+    second: Torre_Raggi_5
+  - first:
+      213: 1638936488626063044
+    second: Torre_Raggi_6
+  - first:
+      213: -8058796644588856006
+    second: Torre_Raggi_7
+  - first:
+      213: 1612211496699567329
+    second: Torre_Raggi_8
+  - first:
+      213: 4453292026224588916
+    second: Torre_Raggi_9
+  - first:
+      213: -592257885149473748
+    second: Torre_Raggi_10
+  - first:
+      213: 7256916850078576767
+    second: Torre_Raggi_11
+  - first:
+      213: -2799027812818674215
+    second: Torre_Raggi_12
+  - first:
+      213: -4650633064831914136
+    second: Torre_Raggi_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Torre_Raggi_0
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 847
+        width: 101
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a52c75458e86750800000000000000
+      internalID: 6298539527824890408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_1
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 816
+        width: 114
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd271125ea9a9c30800000000000000
+      internalID: 4366973097582472694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_2
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 847
+        width: 101
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af8b4ad8836893ea0800000000000000
+      internalID: -5892531059984910086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_3
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 816
+        width: 55
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84193f50f4b0e82f0800000000000000
+      internalID: -968824435807907512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_4
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 816
+        width: 52
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: badcf94ad7c31a5b0800000000000000
+      internalID: -5358935571263664725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_5
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 713
+        width: 77
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69dd1b44f353bc540800000000000000
+      internalID: 5029171954741009814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_6
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 655
+        width: 112
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c68bfd8d0caeb610800000000000000
+      internalID: 1638936488626063044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_7
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 655
+        width: 112
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ddb2a2627692090800000000000000
+      internalID: -8058796644588856006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_8
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 655
+        width: 79
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec149b70d9bf5610800000000000000
+      internalID: 1612211496699567329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_9
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 479
+        width: 142
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4783238d0854dcd30800000000000000
+      internalID: 4453292026224588916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_10
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 479
+        width: 108
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c24dd346790e7c7f0800000000000000
+      internalID: -592257885149473748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_11
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 479
+        width: 107
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f70fa752d6fb5b460800000000000000
+      internalID: 7256916850078576767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_12
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 303
+        width: 71
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd118cb80bd729d0800000000000000
+      internalID: -2799027812818674215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Raggi_13
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 127
+        width: 108
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86fe10e1ed1a57fb0800000000000000
+      internalID: -4650633064831914136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Torre_Raggi_0: 6298539527824890408
+      Torre_Raggi_1: 4366973097582472694
+      Torre_Raggi_10: -592257885149473748
+      Torre_Raggi_11: 7256916850078576767
+      Torre_Raggi_12: -2799027812818674215
+      Torre_Raggi_13: -4650633064831914136
+      Torre_Raggi_2: -5892531059984910086
+      Torre_Raggi_3: -968824435807907512
+      Torre_Raggi_4: -5358935571263664725
+      Torre_Raggi_5: 5029171954741009814
+      Torre_Raggi_6: 1638936488626063044
+      Torre_Raggi_7: -8058796644588856006
+      Torre_Raggi_8: 1612211496699567329
+      Torre_Raggi_9: 4453292026224588916
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -29,3 +29,7 @@ Adesso vorrei abbellire un po' il castello.
 Continuare per tutto il restante livello del castello, non solo nel primo pezzo.
 
 Rendere tutto omogeneo e continuativo: la sala con le finestre sembra che stacchi sul nulla.
+
+## 2026-12-29: grafica della torre
+
+Iniziare a lavorare alla grafica e al design della torre.

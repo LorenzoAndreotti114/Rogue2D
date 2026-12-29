@@ -1,0 +1,978 @@
+fileFormatVersion: 2
+guid: 5113d513d1a1b0c44bd4bf64d2cef6c3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3854082879649334652
+    second: Torre_Davanti_0
+  - first:
+      213: 5566187147271877860
+    second: Torre_Davanti_1
+  - first:
+      213: -97321557782194509
+    second: Torre_Davanti_2
+  - first:
+      213: 4055091940345615534
+    second: Torre_Davanti_3
+  - first:
+      213: -1281244107832764238
+    second: Torre_Davanti_4
+  - first:
+      213: 412474139306007880
+    second: Torre_Davanti_5
+  - first:
+      213: -5548584493948469725
+    second: Torre_Davanti_6
+  - first:
+      213: 5443447774140750564
+    second: Torre_Davanti_7
+  - first:
+      213: 180199430515632804
+    second: Torre_Davanti_8
+  - first:
+      213: 549620764440410455
+    second: Torre_Davanti_9
+  - first:
+      213: -2672452121313002292
+    second: Torre_Davanti_10
+  - first:
+      213: 7125067156060887046
+    second: Torre_Davanti_11
+  - first:
+      213: 3404068579375718739
+    second: Torre_Davanti_12
+  - first:
+      213: -9088237574217097232
+    second: Torre_Davanti_13
+  - first:
+      213: -8560482181065176499
+    second: Torre_Davanti_14
+  - first:
+      213: 7448881784324563736
+    second: Torre_Davanti_15
+  - first:
+      213: 4284773989567118094
+    second: Torre_Davanti_16
+  - first:
+      213: -3987012373107656862
+    second: Torre_Davanti_17
+  - first:
+      213: -7756038069873796488
+    second: Torre_Davanti_18
+  - first:
+      213: 5835853715490574394
+    second: Torre_Davanti_19
+  - first:
+      213: 462026184506381307
+    second: Torre_Davanti_20
+  - first:
+      213: -4697855425881641342
+    second: Torre_Davanti_21
+  - first:
+      213: -1915476676447542558
+    second: Torre_Davanti_22
+  - first:
+      213: -6659345394932043985
+    second: Torre_Davanti_23
+  - first:
+      213: -3106866408943190531
+    second: Torre_Davanti_24
+  - first:
+      213: -4288719531095306337
+    second: Torre_Davanti_25
+  - first:
+      213: 2329722838095294183
+    second: Torre_Davanti_26
+  - first:
+      213: -3123044154863313829
+    second: Torre_Davanti_27
+  - first:
+      213: -7495963052068109197
+    second: Torre_Davanti_28
+  - first:
+      213: 9139171762284442207
+    second: Torre_Davanti_29
+  - first:
+      213: -1900139175755992201
+    second: Torre_Davanti_30
+  - first:
+      213: 2230913047233272305
+    second: Torre_Davanti_31
+  - first:
+      213: -5064372942093487548
+    second: Torre_Davanti_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Torre_Davanti_0
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 959
+        width: 82
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a369f6a0c838ac0800000000000000
+      internalID: -3854082879649334652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_1
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 975
+        width: 66
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e43c7238b11f3d40800000000000000
+      internalID: 5566187147271877860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_2
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 959
+        width: 50
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b6976f0f8e36aef0800000000000000
+      internalID: -97321557782194509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_3
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 922
+        width: 32
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea499db82a4964830800000000000000
+      internalID: 4055091940345615534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_4
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 895
+        width: 82
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8d012b54b183ee0800000000000000
+      internalID: -1281244107832764238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_5
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 831
+        width: 178
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84d9e585b0769b500800000000000000
+      internalID: 412474139306007880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_6
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 831
+        width: 82
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ef5f7ecc77ff2b0800000000000000
+      internalID: -5548584493948469725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_7
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 794
+        width: 32
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eadc03f8e20b8b40800000000000000
+      internalID: 5443447774140750564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_8
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 767
+        width: 50
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aaac946d62308200800000000000000
+      internalID: 180199430515632804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_9
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 730
+        width: 32
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75936a95c25a0a700800000000000000
+      internalID: 549620764440410455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_10
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 767
+        width: 82
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccc36e574fa89ead0800000000000000
+      internalID: -2672452121313002292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_11
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 703
+        width: 82
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 608dfc504d251e260800000000000000
+      internalID: 7125067156060887046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_12
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 559
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35122c0665ead3f20800000000000000
+      internalID: 3404068579375718739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 559
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff9e6ae31810e180800000000000000
+      internalID: -9088237574217097232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_14
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 559
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a8c8bcfce033980800000000000000
+      internalID: -8560482181065176499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_15
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 559
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8132b88548ebf5760800000000000000
+      internalID: 7448881784324563736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_16
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b3bf6ed33967b30800000000000000
+      internalID: 4284773989567118094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_17
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267b4d9ee594ba8c0800000000000000
+      internalID: -3987012373107656862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_18
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a14ccf7740d5490800000000000000
+      internalID: -7756038069873796488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_19
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3095f8d80e1df050800000000000000
+      internalID: 5835853715490574394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_20
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf39e6ced52796600800000000000000
+      internalID: 462026184506381307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_21
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28eee26616dddceb0800000000000000
+      internalID: -4697855425881641342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_22
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e26cc48c1cda65e0800000000000000
+      internalID: -1915476676447542558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_23
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f217265a04593a0800000000000000
+      internalID: -6659345394932043985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_24
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfdf852467132e4d0800000000000000
+      internalID: -3106866408943190531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_25
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9fc8cf1f486b74c0800000000000000
+      internalID: -4288719531095306337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_26
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eee8cde396d45020800000000000000
+      internalID: 2329722838095294183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_27
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c138343e7b8a4d0800000000000000
+      internalID: -3123044154863313829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_28
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3740708c15df8f790800000000000000
+      internalID: -7495963052068109197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_29
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f52be30eb4cd4de70800000000000000
+      internalID: 9139171762284442207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_30
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773b24dac7951a5e0800000000000000
+      internalID: -1900139175755992201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_31
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 173
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f99f19b89bc5fe10800000000000000
+      internalID: 2230913047233272305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torre_Davanti_32
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 173
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442fa6034abb7b9b0800000000000000
+      internalID: -5064372942093487548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Torre_Davanti_0: -3854082879649334652
+      Torre_Davanti_1: 5566187147271877860
+      Torre_Davanti_10: -2672452121313002292
+      Torre_Davanti_11: 7125067156060887046
+      Torre_Davanti_12: 3404068579375718739
+      Torre_Davanti_13: -9088237574217097232
+      Torre_Davanti_14: -8560482181065176499
+      Torre_Davanti_15: 7448881784324563736
+      Torre_Davanti_16: 4284773989567118094
+      Torre_Davanti_17: -3987012373107656862
+      Torre_Davanti_18: -7756038069873796488
+      Torre_Davanti_19: 5835853715490574394
+      Torre_Davanti_2: -97321557782194509
+      Torre_Davanti_20: 462026184506381307
+      Torre_Davanti_21: -4697855425881641342
+      Torre_Davanti_22: -1915476676447542558
+      Torre_Davanti_23: -6659345394932043985
+      Torre_Davanti_24: -3106866408943190531
+      Torre_Davanti_25: -4288719531095306337
+      Torre_Davanti_26: 2329722838095294183
+      Torre_Davanti_27: -3123044154863313829
+      Torre_Davanti_28: -7495963052068109197
+      Torre_Davanti_29: 9139171762284442207
+      Torre_Davanti_3: 4055091940345615534
+      Torre_Davanti_30: -1900139175755992201
+      Torre_Davanti_31: 2230913047233272305
+      Torre_Davanti_32: -5064372942093487548
+      Torre_Davanti_4: -1281244107832764238
+      Torre_Davanti_5: 412474139306007880
+      Torre_Davanti_6: -5548584493948469725
+      Torre_Davanti_7: 5443447774140750564
+      Torre_Davanti_8: 180199430515632804
+      Torre_Davanti_9: 549620764440410455
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

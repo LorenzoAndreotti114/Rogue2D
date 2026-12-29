@@ -9,7 +9,7 @@ using static CostruttoreGiardini;
 using static CostruttoreCastello;
 
 /// <summary>
-/// Ricostruisce la torre grezza nella scena Torre: menu Rogue2D > Ricostruisci torre.
+/// Ricostruisce la torre nella scena Torre: menu Rogue2D > Ricostruisci torre.
 /// Misure in blocchi da 1 unità, come nelle altre aree. Ciò che si aggiunge a mano dentro "Torre" va perso.
 /// Si sale quasi sempre in verticale: camminamento, scala crollata, campanile, stanzetta prima del re.
 /// Ogni piano è chiuso da un solaio con un'apertura, altrimenti col salto a muro si scalerebbe la torre d'un fiato.
@@ -29,6 +29,8 @@ public static class CostruttoreTorre
     const int VuotoInizio = 54, VuotoFine = 59;
     // Sala dei due gargoyle, a sinistra della torre.
     const int SalaInizio = 14, SalaSoffitto = 33;
+    // Dalla pedana alla carrucola, dove comincia la catena.
+    const float AltezzaMontacarichi = 4.5f;
 
     [MenuItem("Rogue2D/Ricostruisci torre")]
     public static void Ricostruisci()
@@ -50,6 +52,7 @@ public static class CostruttoreTorre
         var terreno = CreaTerreno(radice);
         CopiaDavanti(terreno, MuroSinistro, Sinistra);
         Ambiente(radice);
+        CostruttoreArrediTorre.Decora(Figlio("Arredi", radice));
         Camminamento(Figlio("1_Camminamento", radice));
         ScalaCrollata(Figlio("2_ScalaCrollata", radice));
         TerzaStanza(Figlio("3_Campanile", radice));
@@ -110,8 +113,8 @@ public static class CostruttoreTorre
     {
         // Notte: fuori la luna, dentro le torce.
         var globale = Object.FindObjectsByType<Light2D>().First(luce => luce.lightType == Light2D.LightType.Global);
-        globale.intensity = 0.8f;
-        globale.color = new Color(0.72f, 0.82f, 1f);
+        globale.intensity = CostruttoreArrediTorre.LuceDiFondo;
+        globale.color = CostruttoreArrediTorre.Notte;
         EditorUtility.SetDirty(globale);
 
         var telecamera = Camera.main;
@@ -127,21 +130,10 @@ public static class CostruttoreTorre
         cavaliere.Sblocca(Abilita.SaltoMuro);
         EditorUtility.SetDirty(cavaliere);
 
-        Parete(padre, Rect.MinMaxRect(MuroSinistro, 0f, Destra, SoffittoStanzetta));
-        Parete(padre, Rect.MinMaxRect(SalaInizio, Vuoto, MuroSinistro, SalaSoffitto));
-
         // Soffitto invisibile: da fuori non si scala la torre.
         var limite = Segno("LimiteAlto", padre, new Vector2((Inizio + MuroSinistro) * 0.5f, SoffittoInvisibile + 4f)).gameObject;
         limite.layer = LivelloTerreno;
         limite.AddComponent<BoxCollider2D>().size = new Vector2(MuroSinistro - Inizio, 8f);
-    }
-
-    static void Parete(Transform padre, Rect area)
-    {
-        var disegno = Immagine("Parete", "Prova_PareteCastello", padre, area.center, -60).GetComponent<SpriteRenderer>();
-        disegno.drawMode = SpriteDrawMode.Tiled;
-        disegno.size = area.size;
-        disegno.color = new Color(0.9f, 0.95f, 1f);
     }
 
     // Un gargoyle da solo per impararlo, una guardia, poi la gabbia del companion davanti al portone.
@@ -149,6 +141,8 @@ public static class CostruttoreTorre
     {
         CreaBraciere(padre, -3f, "La torre");
         Fermata(padre, "Montacarichi_Base", new Vector2(3f, 0f), false, false);
+        // Sale fuori dalla vista, verso la cima.
+        CostruttoreArrediTorre.Catena(padre, new Vector2(3f, AltezzaMontacarichi), Cima - AltezzaMontacarichi);
         Nemico("Gargoyle", padre, 15.5f, 5f);
         Nemico("Guardia", padre, 26f, 0f);
 
@@ -156,32 +150,21 @@ public static class CostruttoreTorre
         ZonaSuggerimento(padre, 32f, 38f, "J", "Rompi la gabbia", Suggerimento.Condizione.GabbiaChiusa, 0f, 9f);
         ZonaSuggerimento(padre, 38f, Sinistra, "K", "Passa sotto rotolando", Suggerimento.Condizione.ConCapriola, 0f, 3f);
 
-        Luce("Luna", padre, new Vector2(8f, 9f), new Color(0.6f, 0.75f, 1f), 0.5f, 16f);
-        TorciaMuro(padre, new Vector2(31f, 3f));
     }
 
     static void ScalaCrollata(Transform padre)
     {
-        TorciaMuro(padre, new Vector2(47f, 6f));
-        TorciaMuro(padre, new Vector2(59f, 5f));
         Nemico("Balestriere", padre, 46.5f, 4f, false);
 
-        TorciaMuro(padre, new Vector2(51f, 15f));
-        TorciaMuro(padre, new Vector2(62f, 15f));
         Nemico("ArmaturaVuota", padre, 55f, Pianerottolo, false);
 
-        TorciaMuro(padre, new Vector2(50f, 26f));
-        TorciaMuro(padre, new Vector2(64f, 26f));
 
         // Sala dei gargoyle: il medaglione compare quando sono battuti tutti e due.
         var nemici = Figlio("Gargoyle", padre);
         Nemico("Gargoyle", nemici, 19.5f, 29f, false);
         Nemico("Gargoyle", nemici, 34.5f, 29f);
-        TorciaMuro(padre, new Vector2(23f, 26f));
-        TorciaMuro(padre, new Vector2(30f, 26f));
         var posto = new Vector2(26.5f, Vuoto + 3.25f);
-        var oggetto = Immagine("OggettoDoppioSalto", "Castello_Medaglione", padre, posto, 1);
-        oggetto.GetComponent<SpriteRenderer>().color = new Color(0.7f, 0.85f, 1f);
+        var oggetto = Immagine("OggettoDoppioSalto", "Torre_Medaglione", padre, posto, 1);
         Imposta(oggetto.AddComponent<OggettoAbilita>(), ("abilita", (int)Abilita.DoppioSalto));
         Luce("Luce", oggetto.transform, posto, new Color(0.6f, 0.8f, 1f), 0.8f, 3.5f);
         oggetto.SetActive(false);
@@ -193,12 +176,6 @@ public static class CostruttoreTorre
 
     static void TerzaStanza(Transform padre)
     {
-        Immagine("Campana", "Prova_Campana", padre, new Vector2(55f, 51f), -20).transform.localScale = Vector3.one * 2f;
-        TorciaMuro(padre, new Vector2(48f, 36f));
-        TorciaMuro(padre, new Vector2(65f, 38f));
-        TorciaMuro(padre, new Vector2(47f, 48f));
-        TorciaMuro(padre, new Vector2(65f, 48f));
-        TorciaMuro(padre, new Vector2(46f, 55f));
 
         Nemico("Gargoyle", padre, 45.5f, 41f, false);
         // Si arriva da destra: guarda da quella parte, e il balestriere tira da oltre il vuoto.
@@ -209,11 +186,10 @@ public static class CostruttoreTorre
 
     static void PrimaDelRe(Transform padre)
     {
-        TorciaMuro(padre, new Vector2(52f, 61f));
-        TorciaMuro(padre, new Vector2(61f, 61f));
         Fermata(padre, "Montacarichi_Cima", new Vector2(48f, Stanzetta), true, false);
+        CostruttoreArrediTorre.Catena(padre, new Vector2(48f, Stanzetta + AltezzaMontacarichi), SoffittoStanzetta - Stanzetta - AltezzaMontacarichi);
         // Chiusa: l'arena del re verrà dopo.
-        Immagine("PortaRe", "Prova_PortaRe", padre, new Vector2(66f, Stanzetta + 2.5f), -10);
+        Immagine("PortaRe", "Torre_PortaRe", padre, new Vector2(66f, Stanzetta), -10);
     }
 
     static void CreaGabbia(Transform padre, Vector2 posizione)
@@ -227,9 +203,8 @@ public static class CostruttoreTorre
         prigioniero.AddComponent<Animator>().runtimeAnimatorController =
             AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animations/Companion.controller");
 
-        var centro = posizione + Vector2.up * 2f;
-        var sbarre = Immagine("Sbarre", "Prova_Gabbia", gabbia.transform, centro, -1).GetComponent<SpriteRenderer>();
-        var rotta = Immagine("Rotta", "Prova_GabbiaRotta", gabbia.transform, centro, -3).GetComponent<SpriteRenderer>();
+        var sbarre = Immagine("Sbarre", "Torre_Gabbia", gabbia.transform, posizione, -1).GetComponent<SpriteRenderer>();
+        var rotta = Immagine("Rotta", "Torre_GabbiaRotta", gabbia.transform, posizione, -3).GetComponent<SpriteRenderer>();
         rotta.enabled = false;
         var bersaglio = gabbia.AddComponent<BoxCollider2D>();
         bersaglio.isTrigger = true;
@@ -242,7 +217,7 @@ public static class CostruttoreTorre
     internal static void Fermata(Transform padre, string nome, Vector2 posizione, bool sblocca, bool nascosta)
     {
         var fermata = Segno(nome, padre, posizione).gameObject;
-        Immagine("Piattaforma", "Prova_Montacarichi", fermata.transform, posizione + Vector2.up * 2.375f, -12);
+        Immagine("Piattaforma", "Torre_Montacarichi", fermata.transform, posizione, -12);
         var posto = posizione + Vector2.right * 2.5f;
         Immagine("Base", "Giardini_LevaBase", fermata.transform, posto - Vector2.up * 0.0625f, -2);
         var manico = Immagine("Manico", "Giardini_LevaManico", fermata.transform, posto + Vector2.up * 0.25f, -3).transform;
@@ -324,7 +299,7 @@ public static class CostruttoreTorre
         static Sprite Posa(string nome) => AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Sprites/Prova_Gargoyle_{nome}.png");
     }
 
-    static void ImpostaImmagine(string percorso, bool piediInBasso)
+    internal static void ImpostaImmagine(string percorso, bool piediInBasso)
     {
         var importatore = (TextureImporter)AssetImporter.GetAtPath(percorso);
         importatore.textureType = TextureImporterType.Sprite;
