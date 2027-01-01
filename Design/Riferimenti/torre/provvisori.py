@@ -42,5 +42,5 @@ for x in (12, 23, 34): d.line((x, 4, x, 79), fill='#2e1d14')
 for y in (24, 56): d.rectangle((2, y, 45, y + 3), fill=FE1)
 d.polygon([(16, 44), (16, 36), (20, 40), (23, 34), (27, 40), (31, 36), (31, 44)], fill=ORO); bordo(im).save(S + 'Prova_PortaRe.png')
 
-f = Image.open('../companion_animazioni/Companion_Idle.png').convert('RGBA').crop((39, 40, 54, 58))   # testa del companion
+f = Image.open('../cucciolo.png').convert('RGBA').crop((33, 20, 48, 36))   # testa del companion
 f.crop(f.getbbox()).save('../../../Assets/Resources/BarraCompanion_Faccia.png')

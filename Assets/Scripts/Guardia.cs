@@ -211,7 +211,7 @@ public class Guardia : MonoBehaviour, IColpibile, INemico
     {
         Mostra("Attacco");
         if (tempo < InizioColpo)
-            Companion.Avverti(AreaColpo(), InizioColpo - tempo, Verso);
+            Companion.Avverti(AreaColpo(), InizioColpo - tempo);
         if (!haColpito && tempo >= InizioColpo && tempo < FineColpo)
             ColpisciCavaliere();
         if (tempo >= DurataAttacco)

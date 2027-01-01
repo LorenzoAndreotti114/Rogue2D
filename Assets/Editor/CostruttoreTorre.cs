@@ -210,10 +210,8 @@ public static class CostruttoreTorre
         var prigioniero = Segno("Prigioniero", gabbia.transform, posizione).gameObject;
         prigioniero.AddComponent<SpriteRenderer>().sortingOrder = -2;
         prigioniero.GetComponent<SpriteRenderer>().flipX = true;        // guarda da dove arriva il cavaliere
-        prigioniero.GetComponent<SpriteRenderer>().sprite = AssetDatabase.LoadAllAssetsAtPath("Assets/Sprites/Companion_Idle.png")
-            .OfType<Sprite>().First(sprite => sprite.name == "Companion_Idle_0");
-        prigioniero.AddComponent<Animator>().runtimeAnimatorController =
-            AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animations/Companion.controller");
+        prigioniero.GetComponent<SpriteRenderer>().sprite = PreparaCompanion.NellaGabbia;
+        prigioniero.AddComponent<Animator>().runtimeAnimatorController = PreparaCompanion.Controller;
 
         var sbarre = Immagine("Sbarre", "Torre_Gabbia", gabbia.transform, posizione, -1).GetComponent<SpriteRenderer>();
         var rotta = Immagine("Rotta", "Torre_GabbiaRotta", gabbia.transform, posizione, -3).GetComponent<SpriteRenderer>();
@@ -277,20 +275,6 @@ public static class CostruttoreTorre
     {
         foreach (string nome in new[] { "Gabbia", "GabbiaRotta", "Montacarichi", "Campana", "PortaRe" })
             ImpostaImmagine($"Assets/Sprites/Prova_{nome}.png", false);
-        ImpostaImmagine("Assets/Resources/BarraCompanion_Faccia.png", false);
-
-        var modello = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Balestriere.prefab");
-        var companion = new GameObject("Companion");
-        var disegno = companion.AddComponent<SpriteRenderer>();
-        disegno.sortingOrder = -1;          // dietro al cavaliere
-        disegno.sprite = AssetDatabase.LoadAllAssetsAtPath("Assets/Sprites/Companion_Idle.png").OfType<Sprite>()
-            .First(sprite => sprite.name == "Companion_Idle_0");
-        disegno.sharedMaterial = modello.GetComponent<SpriteRenderer>().sharedMaterial;
-        companion.AddComponent<Animator>().runtimeAnimatorController =
-            AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animations/Companion.controller");
-        companion.AddComponent<Companion>();
-        PrefabUtility.SaveAsPrefabAsset(companion, "Assets/Resources/Companion.prefab");
-        Object.DestroyImmediate(companion);
     }
 
     internal static void ImpostaImmagine(string percorso, bool piediInBasso)

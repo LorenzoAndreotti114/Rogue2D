@@ -119,10 +119,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 96
-        height: 96
+        width: 64
+        height: 64
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.546875, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -139,12 +139,12 @@ TextureImporter:
       name: Companion_Danno_1
       rect:
         serializedVersion: 2
-        x: 96
+        x: 64
         y: 0
-        width: 96
-        height: 96
+        width: 64
+        height: 64
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.546875, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -161,12 +161,12 @@ TextureImporter:
       name: Companion_Danno_2
       rect:
         serializedVersion: 2
-        x: 192
+        x: 128
         y: 0
-        width: 96
-        height: 96
+        width: 64
+        height: 64
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.546875, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -183,12 +183,12 @@ TextureImporter:
       name: Companion_Danno_3
       rect:
         serializedVersion: 2
-        x: 288
+        x: 192
         y: 0
-        width: 96
-        height: 96
+        width: 64
+        height: 64
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.546875, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: Companion_Danno_4
       rect:
         serializedVersion: 2
-        x: 384
+        x: 256
         y: 0
-        width: 96
-        height: 96
+        width: 64
+        height: 64
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.546875, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -219,6 +219,50 @@ TextureImporter:
       bones: []
       spriteID: 2949015bd014d7c4fab1f63daef277b2
       internalID: 7215387651054689904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Companion_Danno_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.546875, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cb744d821bba124a841d9823921546b
+      internalID: 2066363926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Companion_Danno_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.546875, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e6dbcb28e4dcd240bf853b390a4ef7e
+      internalID: -38637607
       vertices: []
       indices: 
       edges: []
@@ -242,6 +286,8 @@ TextureImporter:
       Companion_Danno_2: -7737036647559839100
       Companion_Danno_3: 7940944946749868004
       Companion_Danno_4: 7215387651054689904
+      Companion_Danno_5: 2066363926
+      Companion_Danno_6: -38637607
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

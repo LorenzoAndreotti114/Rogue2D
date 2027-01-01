@@ -215,7 +215,7 @@ public class Cane : MonoBehaviour, IColpibile, INemico
         area.width += anticipo;
         if (Verso < 0f)
             area.x -= anticipo;
-        Companion.Avverti(area, traQuanto, Verso);
+        Companion.Avverti(area, traQuanto);
     }
 
     void Scivola()

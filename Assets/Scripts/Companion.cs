@@ -4,106 +4,89 @@ using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 /// <summary>
-/// Lo scudiero che aiuta il cavaliere. Lo segue rifacendo con un po' di ritardo il suo stesso percorso, così passa
-/// ovunque passi lui: salti, muri e passaggi bassi. Quando un nemico è a tiro decide da solo di caricarlo.
-/// Rotola solo quando serve a lui: sotto un soffitto basso, o per schivare un colpo che sta per arrivargli.
+/// Il cucciolo di gargoyle che aiuta il cavaliere. Lo segue in volo lungo la sua stessa strada, tagliando dove può,
+/// così passa ovunque passi lui. Quando un nemico è vicino decide da solo di andare a graffiarlo.
+/// Se sta per essere colpito diventa di pietra: cade a terra e per un attimo non prende danni.
 /// I nemici mirano sempre al cavaliere, ma i loro colpi feriscono anche lui; trappole e contatto no.
 /// Se cade torna solo quando muore, e ricomincia, anche il cavaliere.
 /// </summary>
 [RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
 public class Companion : MonoBehaviour
 {
-    enum Stato { Segue, Carica, Schiva, Rientra, Ferito, Caduto }
-    enum Posa { Corsa, Aria, Muro, Basso }        // Basso: lì sotto in piedi non ci si sta
-
-    // Un tratto del percorso del cavaliere, lungo un fotogramma.
-    struct Passo
-    {
-        public Vector2 Posizione;
-        public float Durata;
-        public float Lunghezza;
-        public Posa Posa;
-        public float Fase;          // del salto: 0 allo stacco, 1 all'atterraggio
-        public bool VersoSinistra;
-    }
+    enum Stato { Liberato, Segue, Avvicina, Attacca, Statua, Risveglio, Ferito, Caduto }
 
     public const int VitaMassima = 3;
 
     [Header("Seguire")]
     [SerializeField, Min(0.5f), Tooltip("Quanta strada lascia tra sé e il cavaliere (unità).")] float distanza = 2f;
-    [SerializeField, Min(1f), Tooltip("Quanto va più veloce del cavaliere se è rimasto indietro.")] float recupero = 1.35f;
-    [SerializeField, Min(0.1f), Tooltip("Velocità quando torna dal cavaliere dopo una carica (unità al secondo).")] float velocitaRientro = 7f;
+    [SerializeField, Min(0f), Tooltip("Quanto vola più in alto dei piedi del cavaliere, se c'è spazio (unità).")] float quota = 1.2f;
+    [SerializeField, Min(1f), Tooltip("Velocità massima in volo (unità al secondo).")] float velocitaVolo = 9f;
+    [SerializeField, Min(1f), Tooltip("La stessa quando è rimasto indietro.")] float velocitaRecupero = 16f;
     [SerializeField, Min(5f), Tooltip("Se è più lontano di così gli riappare vicino (unità).")] float distanzaMassima = 20f;
 
-    [Header("Carica")]
-    [SerializeField, Min(0f), Tooltip("Lunghezza della carica (unità).")] float lunghezzaCarica = 6f;
-    [SerializeField, Tooltip("Distanza minima e massima del nemico per caricarlo (unità).")] Vector2 tiro = new Vector2(1f, 4.8f);
-    [SerializeField, Tooltip("Attesa minima e massima tra due cariche: ogni volta ne sceglie una (secondi).")] Vector2 attesa = new Vector2(2.5f, 4f);
+    [Header("Attacco")]
+    [SerializeField, Min(0f), Tooltip("Distanza a cui va a cercare un nemico (unità).")] float tiro = 5.5f;
+    [SerializeField, Tooltip("Attesa minima e massima tra due attacchi: ogni volta ne sceglie una (secondi).")] Vector2 attesa = new Vector2(2.5f, 4f);
     [SerializeField, Min(1f), Tooltip("Con una sola tacca è più prudente: l'attesa si allunga di tanto.")] float prudenza = 1.8f;
-    [SerializeField, Tooltip("Zona colpita dal cavalluccio, rispetto ai piedi.")] Rect areaCarica = new Rect(-0.4f, 0.1f, 1.9f, 1.9f);
+    [SerializeField, Min(0f), Tooltip("Lunghezza dello scatto con cui graffia (unità).")] float scatto = 1.2f;
+    [SerializeField, Tooltip("Zona colpita dagli artigli, rispetto al centro del corpo guardando a destra.")]
+    Rect areaArtigli = new Rect(-0.2f, -0.9f, 1.8f, 1.8f);
 
-    [Header("Schivata")]
-    [SerializeField, Min(0f), Tooltip("Quanto prima del colpo comincia a rotolare (secondi).")] float prontezza = 0.2f;
-    [SerializeField, Min(0f), Tooltip("Lunghezza della schivata (unità).")] float lunghezzaSchivata = 4.5f;
-    [SerializeField, Tooltip("Attesa minima e massima prima di poter schivare ancora: ogni volta ne sceglie una (secondi).")]
-    Vector2 attesaSchivata = new Vector2(1.5f, 3f);
+    [Header("Statua")]
+    [SerializeField, Min(0f), Tooltip("Quanto prima del colpo diventa di pietra (secondi).")] float prontezza = 0.2f;
+    [SerializeField, Min(0.2f), Tooltip("Per quanto resta di pietra (secondi).")] float durataStatua = 0.7f;
+    [SerializeField, Tooltip("Attesa minima e massima prima di poterlo rifare: ogni volta ne sceglie una (secondi).")]
+    Vector2 attesaStatua = new Vector2(1.5f, 3f);
 
     [Header("Danno")]
-    [SerializeField] Vector2 centroCorpo = new Vector2(0f, 1.2f);
-    [SerializeField] Vector2 dimensioniCorpo = new Vector2(1f, 2.2f);
+    [SerializeField] Vector2 dimensioniCorpo = new Vector2(1f, 1.3f);
     [SerializeField, Min(0f), Tooltip("Per quanto non può essere ferito di nuovo (secondi).")] float protezione = 1.5f;
     [SerializeField] LayerMask terreno = 1 << 6;
 
     // Tempi delle clip Companion_*, in secondi.
-    const float DurataCarica = 1.67f, InizioSlancio = 0.1f, FineSlancio = 1.4f;
-    const float DurataFerito = 0.33f;
-    const float DurataScomparsa = 0.6f, DurataComparsa = 0.3f;
-    // Companion_Salto: 3 fotogrammi di stacco, 9 in aria, 3 di atterraggio.
-    const int FotogrammiSalto = 15, PrimoInAria = 3, InAria = 9;
-    const float VelocitaCorsa = 5.5f;       // del cavaliere, unità al secondo
-    const float DurataCapriola = 0.6f, VelocitaCapriola = 10f;
-    const float AnticipoCapriola = 0.9f;    // comincia a chinarsi poco prima del soffitto basso (unità)
-    const float SpazioSchivata = 1.5f;      // con meno strada libera di così non schiva
-    // Companion_Capriola: 12 fotogrammi, il giro completo sono gli 8 dal terzo al decimo.
-    const float RipetiDa = 10f / 12f;
-    const float VelocitaStacco = 16.7f;     // del cavaliere, per ricavare la fase del salto
-    const float RitardoMassimo = 5f;        // oltre questi secondi di strada arretrata riappare vicino
+    const float DurataDecollo = 0.37f, DurataAttacco = 0.81f, DurataRisveglio = 0.21f, DurataFerito = 0.44f;
+    const float InizioScatto = 0.24f, FineScatto = 0.38f;       // la scia degli artigli compare a 0,30
+    const float InizioColpo = 0.3f, FineColpo = 0.42f;
+    const float AltezzaCentro = 0.8f;       // dai piedi al centro del corpo
+    const float Raggio = 0.4f;              // ingombro
+    const float SpazioTesta = 0.8f;         // quanto testa e ali superano l'ingombro
+    const float DistanzaColpo = 1f;         // tra lui e il nemico, a fine scatto
+    const float DurataMassimaAvvicinamento = 1.2f;
+    const float PassoScia = 0.3f;
+    const float AttesaBloccato = 1.5f;      // se non trova la strada per tanto, riappare vicino
+    const float Gravita = 40f;
+    const float AttesaScomparsa = 2f, DurataScomparsa = 0.6f, DurataComparsa = 0.3f;
     const float RitmoLampeggio = 0.08f;
-
-    static readonly int StatoCapriola = Animator.StringToHash("Capriola");
 
     /// <summary>Il companion in scena, se è già stato liberato.</summary>
     [NoAutoStaticsCleanup]      // si azzera da solo in OnDestroy
     public static Companion Attuale { get; private set; }
 
-    readonly Queue<Passo> percorso = new Queue<Passo>();
+    readonly List<Vector2> scia = new List<Vector2>();      // strada del cavaliere ancora da fare, dal punto più vecchio
     readonly List<Collider2D> toccati = new List<Collider2D>();
     readonly HashSet<IColpibile> giaColpiti = new HashSet<IColpibile>();
 
     Animator animator;
     SpriteRenderer disegno;
     Transform cavaliere;
-    SaltoCavaliere salto;
-    CapriolaCavaliere capriola;
     MovimentoCavaliere movimento;
     MorteCavaliere morte;
 
     Stato stato;
     string animazione;
     float tempo;                // da quando è cominciato lo stato attuale
-    float strada;               // lunghezza del percorso ancora da fare
-    float arretrato;            // la stessa, in secondi
-    Vector2 ultimaPosizione;    // del cavaliere, all'ultimo passo registrato
-    bool appoggiato = true;     // è a terra e può fermarsi qui
-    float consumato;            // parte già fatta del primo passo in coda
-    Vector2 origine;            // da dove è cominciato il primo passo in coda
-    float prossimaCarica;
-    float prossimaSchivata;
-    bool rotola;                // sta passando sotto un soffitto basso
-    float faseCapriola;         // da 0 a 1
-    float slancio;              // lunghezza della carica in corso
-    float verso;
-    Vector2 meta;               // dove torna dopo una carica
+    Vector2 centro;             // del corpo, senza l'ondeggiare del volo
+    Vector2 velocita;
+    float bloccatoDa;
+    Collider2D preda;
+    INemico nemico;
+    float verso = 1f;           // lato verso cui attacca
+    float caduta;               // velocità verso il basso
+    float aTerraDa;             // da quando è steso, dopo essere caduto
+    bool atterrato;
+    bool daSistemare;           // deve ancora prendere posto accanto al cavaliere
+    float prossimoAttacco;
+    float prossimaStatua;
     float ultimoDanno = float.NegativeInfinity;
     float comparsa;
 
@@ -114,18 +97,37 @@ public class Companion : MonoBehaviour
     public bool Vivo => stato != Stato.Caduto;
 
     /// <summary>Quello che sta facendo, per le prove.</summary>
-    public string Azione => stato == Stato.Segue ? $"{stato} {animazione}" : stato.ToString();
+    public string Azione => stato.ToString();
 
     /// <summary>Se è già stato liberato lo fa comparire accanto al cavaliere, per esempio entrando in una nuova area.</summary>
     public static void Accompagna(Vector3 posto)
     {
         if (!StatoPartita.CompanionLibero)
             return;
+        Crea(posto);
+        Attuale.daSistemare = true;
+    }
+
+    /// <summary>Esce dalla gabbia: si alza in volo da terra.</summary>
+    public static void Libera(Vector3 posto)
+    {
+        StatoPartita.CompanionLibero = true;
+        StatoPartita.CompanionVita = VitaMassima;
+        Crea(posto);
+        Attuale.comparsa = DurataComparsa;
+        Attuale.disegno.flipX = true;       // come nella gabbia
+        Attuale.Passa(Stato.Liberato);
+        Attuale.Mostra("Decollo", true);
+    }
+
+    static void Crea(Vector3 posto)
+    {
         if (Attuale == null)
             Attuale = Instantiate(Resources.Load<Companion>("Companion"));
-        Attuale.transform.position = posto;
-        Attuale.Svuota();
-        Attuale.rotola = false;
+        Attuale.centro = (Vector2)posto + Vector2.up * AltezzaCentro;
+        Attuale.scia.Clear();
+        Attuale.velocita = Vector2.zero;
+        Attuale.Posa(false);
     }
 
     /// <summary>Un colpo che ferisce tutto quello che c'è nell'area, in coordinate mondo: qui conta solo per il companion.</summary>
@@ -135,14 +137,11 @@ public class Companion : MonoBehaviour
             Attuale.Subisci(area, danno);
     }
 
-    /// <summary>
-    /// Un nemico sta per colpire quest'area, in coordinate mondo, tra tot secondi: se il companion è lì può schivare.
-    /// "Lato" è da che parte conviene spostarsi.
-    /// </summary>
-    public static void Avverti(Rect area, float traQuanto, float lato)
+    /// <summary>Un nemico sta per colpire quest'area, in coordinate mondo, tra tot secondi: se il companion è lì può difendersi.</summary>
+    public static void Avverti(Rect area, float traQuanto)
     {
         if (Attuale != null && traQuanto <= Attuale.prontezza)
-            Attuale.ProvaSchivata(area, lato);
+            Attuale.ProvaStatua(area);
     }
 
     void Awake()
@@ -162,24 +161,18 @@ public class Companion : MonoBehaviour
             return;
         }
         cavaliere = danno.transform;
-        salto = danno.GetComponent<SaltoCavaliere>();
-        capriola = danno.GetComponent<CapriolaCavaliere>();
         movimento = danno.GetComponent<MovimentoCavaliere>();
         morte = danno.GetComponent<MorteCavaliere>();
         morte.Ricominciato += Risorgi;
-        ultimaPosizione = cavaliere.position;
-        disegno.flipX = movimento.VersoSinistra;
-        prossimaCarica = Time.time + attesa.x;
+        prossimoAttacco = Time.time + attesa.x;
 
         BarraCompanion.Crea(this);
-        // Caduto in un'altra area: resta a terra finché non si ricomincia.
+        // Caduto in un'altra area: non si vede finché non si ricomincia.
         if (Vita <= 0)
         {
             Passa(Stato.Caduto);
             disegno.enabled = false;
         }
-        else
-            Mostra("Idle");
     }
 
     void OnDestroy()
@@ -196,20 +189,26 @@ public class Companion : MonoBehaviour
         StatoPartita.CompanionVita = VitaMassima;
         Cambiata?.Invoke();
         ultimoDanno = float.NegativeInfinity;
-        Riappari(cavaliere.position);
+        Riappari();
     }
 
-    void Riappari(Vector2 posto)
+    // Accanto al cavaliere, alle sue spalle, per quanto lo permettono i muri.
+    void Riappari()
     {
-        Svuota();
-        transform.position = posto;
-        ultimaPosizione = cavaliere.position;
-        appoggiato = true;
+        daSistemare = false;
+        Vector2 sopra = PuntoInVolo();
+        float lato = movimento.VersoSinistra ? 1f : -1f;
+        centro = sopra + Vector2.right * (lato * Spazio(sopra, Vector2.right * lato, distanza));
+        scia.Clear();
+        scia.Add(centro);
+        velocita = Vector2.zero;
+        bloccatoDa = 0f;
         disegno.enabled = true;
         disegno.flipX = movimento.VersoSinistra;
         comparsa = 0f;
         Passa(Stato.Segue);
-        Mostra("Idle");
+        Mostra("Volo");
+        Posa(true);
     }
 
     // Dopo il cavaliere, che si muove in Update.
@@ -220,410 +219,320 @@ public class Companion : MonoBehaviour
             return;
         tempo += dt;
         comparsa += dt;
-        Colora();
-        if (stato == Stato.Caduto || morte.InCorso)
+        if (stato != Stato.Caduto && !morte.InCorso)
         {
-            // Il cavaliere è a terra: finisce quello che stava facendo e aspetta.
-            if (stato == Stato.Segue && appoggiato)
-                Mostra("Idle");
-            if (stato != Stato.Carica && stato != Stato.Schiva && stato != Stato.Ferito)
-                return;
-        }
-        else
-        {
-            Registra(dt);
-            if (((Vector2)cavaliere.position - (Vector2)transform.position).sqrMagnitude > distanzaMassima * distanzaMassima
-                || arretrato > RitardoMassimo)
-                Riappari(PostoVicino());
+            if (daSistemare || ((Vector2)cavaliere.position - centro).sqrMagnitude > distanzaMassima * distanzaMassima
+                || bloccatoDa > AttesaBloccato)
+                Riappari();
+            Registra();
         }
 
         switch (stato)
         {
+            case Stato.Liberato:
+                Muovi(Vector2.up * (quota / DurataDecollo * dt));
+                if (tempo >= DurataDecollo)
+                {
+                    // La strada comincia da qui: resta a distanza invece di finire addosso al cavaliere.
+                    scia.Clear();
+                    scia.Add(centro);
+                    Torna();
+                }
+                break;
             case Stato.Segue:
+                Mostra("Volo");
+                if (morte.InCorso)
+                    break;          // il cavaliere è a terra: lo aspetta lì
                 Segui(dt);
-                if (appoggiato && !rotola && Time.time >= prossimaCarica)
-                    ProvaCarica();
+                if (Time.time >= prossimoAttacco)
+                    CercaPreda();
                 break;
-            case Stato.Carica: Avanza(dt); break;
-            case Stato.Schiva: Schiva(dt); break;
-            case Stato.Rientra: Rientra(dt); break;
+            case Stato.Avvicina: Avvicinati(dt); break;
+            case Stato.Attacca: Graffia(dt); break;
+            case Stato.Statua:
+                Cadi(dt);
+                if (tempo >= durataStatua)
+                {
+                    Passa(Stato.Risveglio);
+                    Mostra("Risveglio", true);
+                }
+                break;
+            case Stato.Risveglio:
+                if (tempo >= DurataRisveglio)
+                    Torna();
+                break;
             case Stato.Ferito:
+                Muovi(Vector2.right * (-verso * 2.5f * Mathf.Clamp01(1f - tempo / 0.3f) * dt));
                 if (tempo >= DurataFerito)
-                    TornaDaLui();
+                    Torna();
                 break;
+            case Stato.Caduto: Precipita(dt); break;
         }
+        Posa(stato == Stato.Segue || stato == Stato.Avvicina);
+        Colora();
     }
 
     // ---------- Seguire
 
-    void Registra(float dt)
+    // Sopra il cavaliere alla quota di volo, più in basso se il soffitto non lo permette.
+    Vector2 PuntoInVolo()
     {
-        Vector2 posizione = cavaliere.position;
-        Vector2 spostamento = posizione - ultimaPosizione;
-        bool aTerra = salto.ATerra;
-        if (aTerra && spostamento.sqrMagnitude < 1e-6f)
-            return;
-
-        float lunga = spostamento.magnitude;
-        // La capriola del cavaliere non si imita: lui quel tratto lo fa di corsa, se c'è spazio per stare in piedi.
-        bool rotolava = capriola.InCorso && aTerra;
-        float durata = rotolava ? lunga / VelocitaCorsa : dt;
-        percorso.Enqueue(new Passo
+        Vector2 basso = (Vector2)cavaliere.position + Vector2.up * AltezzaCentro;
+        // Guarda anche poco più in qua e in là: si abbassa prima di infilarsi sotto un soffitto.
+        float spazio = Spazio(basso, Vector2.up, quota + SpazioTesta);
+        for (float lato = -1f; lato <= 1f; lato += 2f)
         {
-            Posizione = posizione,
-            Durata = durata,
-            Lunghezza = lunga,
-            Posa = rotolava && !movimento.PuoStareInPiedi() ? Posa.Basso : salto.SulMuro ? Posa.Muro : aTerra ? Posa.Corsa : Posa.Aria,
-            Fase = Mathf.Clamp01(0.5f - 0.5f * spostamento.y / dt / VelocitaStacco),
-            VersoSinistra = movimento.VersoSinistra,
-        });
-        if (percorso.Count == 1)
-        {
-            origine = transform.position;
-            consumato = 0f;
+            Vector2 accanto = basso + Vector2.right * (lato * Spazio(basso, Vector2.right * lato, 1f));
+            spazio = Mathf.Min(spazio, Spazio(accanto, Vector2.up, quota + SpazioTesta));
         }
-        strada += lunga;
-        arretrato += durata;
-        ultimaPosizione = posizione;
+        return basso + Vector2.up * Mathf.Max(0f, spazio - SpazioTesta);
+    }
+
+    void Registra()
+    {
+        Vector2 punto = PuntoInVolo();
+        if (scia.Count == 0 || (punto - scia[^1]).sqrMagnitude >= PassoScia * PassoScia)
+            scia.Add(punto);
     }
 
     void Segui(float dt)
     {
-        // Percorso finito dove il cavaliere sta in piedi: può starci anche lui, qualunque cosa stesse facendo.
-        if (percorso.Count == 0 && salto.ATerra && !capriola.InCorso)
-            appoggiato = true;
-
-        // Si ferma solo dove può stare in piedi: un salto o un passaggio basso cominciati vanno finiti.
-        if (!rotola && (percorso.Count == 0 || (appoggiato && strada <= distanza)))
+        // Il punto della strada a "distanza" dal cavaliere.
+        Vector2 meta = scia[0], ultimo = PuntoInVolo();
+        float resto = distanza;
+        int indice = scia.Count - 1;
+        for (; indice >= 0; indice--)
         {
-            if (appoggiato)
-                Mostra("Idle");
-            return;
-        }
-
-        if (!rotola && BassoDavanti(AnticipoCapriola))
-        {
-            rotola = true;
-            faseCapriola = 0f;
-        }
-        float ritmo = rotola ? VelocitaCapriola / VelocitaCorsa : strada > distanza + 1.5f ? recupero : 1f;
-        float resto = dt * ritmo;
-        Passo passo = default;
-        while (resto > 0f && percorso.Count > 0)
-        {
-            passo = percorso.Peek();
-            float manca = passo.Durata - consumato;
-            if (resto < manca)
+            float tratto = (scia[indice] - ultimo).magnitude;
+            if (tratto >= resto)
             {
-                consumato += resto;
-                transform.position = Vector2.Lerp(origine, passo.Posizione, consumato / passo.Durata);
+                meta = Vector2.Lerp(ultimo, scia[indice], resto / tratto);
                 break;
             }
-            resto -= manca;
-            Togli();
-            transform.position = passo.Posizione;
-            if (appoggiato && !rotola && strada <= distanza)
-                break;
+            resto -= tratto;
+            ultimo = scia[indice];
         }
-        if (passo.Durata > 0f)
-            disegno.flipX = passo.VersoSinistra;
-        if (rotola)
+        indice = Mathf.Max(0, indice);
+
+        // Se ci arriva dritto taglia, altrimenti va al punto più avanti della strada che riesce a raggiungere.
+        bool diretto = StradaLibera(meta);
+        if (!diretto)
         {
-            if (passo.Durata <= 0f || passo.Posa == Posa.Corsa || passo.Posa == Posa.Basso)
-            {
-                Rotola(dt);
-                return;
-            }
-            rotola = false;     // è finito il terreno
+            while (indice > 0 && !StradaLibera(scia[indice]))
+                indice--;
+            meta = scia[indice];
         }
-        if (passo.Durata <= 0f)
-            return;
-        MostraPosa(passo, ritmo);
+        scia.RemoveRange(0, indice);
+        if (!diretto && scia.Count > 1 && (meta - centro).sqrMagnitude < 0.04f)
+            scia.RemoveAt(0);
+
+        Vector2 manca = meta - centro;
+        bool indietro = ((Vector2)cavaliere.position - centro).sqrMagnitude > 25f;
+        float massima = indietro ? velocitaRecupero : velocitaVolo;
+        Vector2 voluta = diretto ? Vector2.ClampMagnitude(manca * 8f, massima) : manca.normalized * massima;
+        velocita = Vector2.MoveTowards(velocita, voluta, 60f * dt);
+        Vector2 passo = velocita * dt;
+        if (passo.sqrMagnitude > manca.sqrMagnitude)
+            passo = manca;
+        centro += passo;
+        bloccatoDa = !diretto && passo.magnitude < 0.2f * dt ? bloccatoDa + dt : 0f;
+
+        // Vicino al cavaliere guarda dalla sua stessa parte.
+        if (Mathf.Abs(velocita.x) > 1f)
+            disegno.flipX = velocita.x < 0f;
+        else if (diretto)
+            disegno.flipX = movimento.VersoSinistra;
     }
 
-    // Un giro dopo l'altro finché il soffitto è basso, poi si rialza.
-    void Rotola(float dt)
+    void Torna()
     {
-        faseCapriola += dt / DurataCapriola;
-        if (faseCapriola > RipetiDa && (!appoggiato || BassoDavanti(0.3f)))
-            faseCapriola -= 8f / 12f;
-        MostraCapriola(faseCapriola);
-        rotola = faseCapriola < 1f;
+        velocita = Vector2.zero;
+        Passa(Stato.Segue);
+        Mostra("Volo");
     }
 
-    // Vero se entro questa distanza il percorso passa sotto un soffitto basso, senza salti prima.
-    bool BassoDavanti(float entro)
-    {
-        foreach (Passo passo in percorso)
-        {
-            if (passo.Posa != Posa.Corsa)
-                return passo.Posa == Posa.Basso;
-            entro -= passo.Lunghezza;
-            if (entro < 0f)
-                return false;
-        }
-        return false;
-    }
+    // ---------- Attacco
 
-    // Toglie il primo passo dalla coda: da qui comincia il prossimo.
-    void Togli()
-    {
-        Passo passo = percorso.Dequeue();
-        strada = percorso.Count == 0 ? 0f : strada - passo.Lunghezza;
-        arretrato = percorso.Count == 0 ? 0f : arretrato - passo.Durata;
-        origine = passo.Posizione;
-        consumato = 0f;
-        appoggiato = passo.Posa == Posa.Corsa;
-    }
-
-    void Svuota()
-    {
-        percorso.Clear();
-        strada = arretrato = consumato = 0f;
-    }
-
-    void MostraPosa(Passo passo, float ritmo)
-    {
-        switch (passo.Posa)
-        {
-            case Posa.Aria:
-                int fotogramma = PrimoInAria + Mathf.Min(InAria - 1, (int)(passo.Fase * InAria));
-                animazione = "Salto";
-                animator.speed = 0f;
-                animator.Play("Salto", 0, (fotogramma + 0.5f) / FotogrammiSalto);
-                break;
-            case Posa.Muro:
-                Mostra("Muro");
-                break;
-            default:
-                Mostra("Corsa", ritmo);
-                break;
-        }
-    }
-
-    // Un punto del percorso in cui può stare in piedi, non troppo addosso al cavaliere.
-    Vector2 PostoVicino()
-    {
-        Vector2 migliore = cavaliere.position;
-        float coda = strada;
-        foreach (Passo passo in percorso)
-        {
-            coda -= passo.Lunghezza;
-            if (passo.Posa != Posa.Corsa)
-                continue;
-            migliore = passo.Posizione;
-            if (coda <= distanza)
-                break;
-        }
-        return migliore;
-    }
-
-    // ---------- Carica
-
-    void ProvaCarica()
+    void CercaPreda()
     {
         // Ricontrolla qualche volta al secondo, non a ogni fotogramma.
-        prossimaCarica = Time.time + 0.15f;
-
-        Vector2 piedi = transform.position;
-        Physics2D.OverlapBox(piedi + Vector2.up * 1.1f, new Vector2(2f * tiro.y, 1.8f), 0f, ContactFilter2D.noFilter, toccati);
+        prossimoAttacco = Time.time + 0.15f;
+        Physics2D.OverlapCircle(centro, tiro, ContactFilter2D.noFilter, toccati);
         float vicino = float.PositiveInfinity;
         foreach (Collider2D toccato in toccati)
         {
-            if (!toccato.TryGetComponent(out INemico nemico) || !nemico.Vivo || nemico.Dormiente)
+            if (!toccato.TryGetComponent(out INemico candidato) || !candidato.Vivo || candidato.Dormiente)
                 continue;
-            float scarto = toccato.bounds.center.x - piedi.x;
-            if (Mathf.Abs(scarto) >= tiro.x && Mathf.Abs(scarto) < Mathf.Abs(vicino))
-                vicino = scarto;
+            Vector2 scarto = (Vector2)toccato.bounds.center - centro;
+            if (scarto.sqrMagnitude >= vicino || !StradaLibera(toccato.bounds.center))
+                continue;
+            vicino = scarto.sqrMagnitude;
+            preda = toccato;
+            nemico = candidato;
         }
         if (float.IsInfinity(vicino))
             return;
+        verso = preda.bounds.center.x < centro.x ? -1f : 1f;
+        Passa(Stato.Avvicina);
+    }
 
-        // Deve poterlo trapassare e avere ancora terreno dall'altra parte.
-        float lato = Mathf.Sign(vicino);
-        float libera = StradaLibera(lato, lunghezzaCarica);
-        if (libera < Mathf.Abs(vicino) + 1f)
+    // Prende posizione davanti al nemico, alla distanza dello scatto.
+    void Avvicinati(float dt)
+    {
+        Mostra("Volo");
+        if (preda == null || !nemico.Vivo || nemico.Dormiente || morte.InCorso || tempo >= DurataMassimaAvvicinamento)
+        {
+            prossimoAttacco = Time.time + 1f;
+            Torna();
             return;
-
-        verso = lato;
-        slancio = libera;
-        meta = piedi;
+        }
+        disegno.flipX = verso < 0f;
+        Vector2 meta = (Vector2)preda.bounds.center - Vector2.right * (verso * (DistanzaColpo + scatto));
+        Vector2 manca = meta - centro;
+        Muovi(Vector2.ClampMagnitude(manca, velocitaVolo * dt));
+        // Se il nemico gli è già addosso non arretra: graffia subito.
+        bool addosso = Mathf.Abs(manca.y) < 0.4f && manca.x * verso < 0.3f;
+        if (manca.sqrMagnitude > 0.09f && !addosso)
+            return;
         giaColpiti.Clear();
-        disegno.flipX = lato < 0f;
-        Passa(Stato.Carica);
-        Mostra("Carica", 1f, true);
+        Passa(Stato.Attacca);
+        Mostra("Attacco", true);
     }
 
-    void Avanza(float dt)
+    void Graffia(float dt)
     {
-        float passo = slancio * (Percorso(tempo) - Percorso(tempo - dt));
-        transform.Translate(verso * passo, 0f, 0f, Space.World);
-
-        if (tempo >= InizioSlancio && tempo <= FineSlancio)
+        float passo = 0f;
+        if (tempo > InizioScatto && tempo - dt < FineScatto)
         {
-            Vector2 centro = (Vector2)transform.position + new Vector2(areaCarica.center.x * verso, areaCarica.center.y);
-            // Più larga del tratto appena fatto: anche con pochi fotogrammi al secondo non salta nessuno.
-            Physics2D.OverlapBox(centro, areaCarica.size + Vector2.right * passo, 0f, ContactFilter2D.noFilter, toccati);
+            passo = scatto / (FineScatto - InizioScatto) * Mathf.Min(dt, tempo - InizioScatto, FineScatto - (tempo - dt));
+            Muovi(Vector2.right * (verso * passo));
+        }
+        else if (tempo > FineColpo)
+            Muovi(Vector2.right * (-verso * 2f * dt));       // si stacca piano
+
+        // Anche con pochi fotogrammi al secondo il colpo non si perde.
+        if (tempo >= InizioColpo && tempo - dt < FineColpo)
+        {
+            Vector2 punto = centro + new Vector2(areaArtigli.center.x * verso, areaArtigli.center.y);
+            Physics2D.OverlapBox(punto, areaArtigli.size + Vector2.right * passo, 0f, ContactFilter2D.noFilter, toccati);
             foreach (Collider2D toccato in toccati)
-                if (toccato.TryGetComponent(out INemico nemico) && nemico.Vivo && !nemico.Dormiente
-                    && nemico is IColpibile bersaglio && giaColpiti.Add(bersaglio))
-                    bersaglio.Colpisci(toccato.ClosestPoint(centro), new Vector2(verso, 0.2f).normalized);
+                if (toccato.TryGetComponent(out INemico colpito) && colpito.Vivo && !colpito.Dormiente
+                    && colpito is IColpibile bersaglio && giaColpiti.Add(bersaglio))
+                    bersaglio.Colpisci(toccato.ClosestPoint(punto), new Vector2(verso, 0.2f).normalized);
         }
 
-        if (tempo < DurataCarica)
+        if (tempo < DurataAttacco)
             return;
-        prossimaCarica = Time.time + UnityEngine.Random.Range(attesa.x, attesa.y) * (Vita == 1 ? prudenza : 1f);
-        TornaDaLui();
+        RimandaAttacco();
+        Torna();
     }
 
-    // Da 0 a 1: galoppo costante e frenata finale.
-    static float Percorso(float t)
-    {
-        float x = Mathf.Clamp01((t - InizioSlancio) / (FineSlancio - InizioSlancio));
-        const float frenata = 0.8f;
-        // Dopo la frenata la velocità scende a zero.
-        float totale = frenata + (1f - frenata) * 0.5f;
-        if (x <= frenata)
-            return x / totale;
-        float y = (x - frenata) / (1f - frenata);
-        return (frenata + (1f - frenata) * (y - 0.5f * y * y)) / totale;
-    }
+    void RimandaAttacco() =>
+        prossimoAttacco = Time.time + UnityEngine.Random.Range(attesa.x, attesa.y) * (Vita == 1 ? prudenza : 1f);
 
-    // Quanta strada piana e senza muri c'è da questo lato, al massimo pari a "massima".
-    float StradaLibera(float lato, float massima)
-    {
-        const float passo = 0.25f, mezzaLarghezza = 0.5f;
-        Vector2 piedi = transform.position;
-        float libera = 0f;
-        for (float x = passo; x <= massima + 0.001f; x += passo)
-        {
-            Vector2 punto = piedi + new Vector2(lato * (x + mezzaLarghezza), 0f);
-            if (Physics2D.OverlapBox(punto + Vector2.up * 1.25f, new Vector2(0.1f, 2.1f), 0f, terreno))
-                break;
-            RaycastHit2D suolo = Physics2D.Raycast(punto + Vector2.up * 0.4f, Vector2.down, 0.5f, terreno);
-            if (!suolo)
-                break;
-            libera = x;
-        }
-        return libera;
-    }
+    // ---------- Statua
 
-    // ---------- Schivata
-
-    void ProvaSchivata(Rect area, float lato)
+    void ProvaStatua(Rect area)
     {
-        bool puo = (stato == Stato.Segue && appoggiato && !rotola) || stato == Stato.Rientra;
-        if (!puo || Protetto || morte.InCorso || Time.time < prossimaSchivata || !area.Overlaps(Corpo))
+        bool puo = stato == Stato.Segue || stato == Stato.Avvicina;
+        if (!puo || morte == null || morte.InCorso || Protetto || Time.time < prossimaStatua || !area.Overlaps(Corpo))
             return;
-
-        float libera = StradaLibera(lato, lunghezzaSchivata);
-        if (libera < SpazioSchivata)
-        {
-            lato = -lato;
-            libera = StradaLibera(lato, lunghezzaSchivata);
-            if (libera < SpazioSchivata)
-                return;
-        }
-        if (stato == Stato.Segue)
-            meta = transform.position;
-        verso = lato;
-        slancio = libera;
-        disegno.flipX = lato < 0f;
-        prossimaSchivata = Time.time + UnityEngine.Random.Range(attesaSchivata.x, attesaSchivata.y);
-        Passa(Stato.Schiva);
-        MostraCapriola(0f);
+        prossimaStatua = Time.time + durataStatua + UnityEngine.Random.Range(attesaStatua.x, attesaStatua.y);
+        Passa(Stato.Statua);
+        Mostra("Statua", true);
     }
 
-    void Schiva(float dt)
+    // Di pietra pesa: va giù finché non tocca terra. Vero quando è appoggiato.
+    bool Cadi(float dt)
     {
-        float passo = Mathf.Min(dt, DurataCapriola - (tempo - dt)) / DurataCapriola;
-        transform.Translate(verso * slancio * Mathf.Max(0f, passo), 0f, 0f, Space.World);
-        MostraCapriola(tempo / DurataCapriola);
-        if (tempo >= DurataCapriola)
-            TornaDaLui();
-    }
-
-    // Il fotogramma lo sceglie la fase, così il giro si può ripetere senza scatti.
-    void MostraCapriola(float fase)
-    {
-        animazione = "Capriola";
-        animator.speed = 0f;
-        animator.Play("Capriola", 0, Mathf.Min(fase, 0.999f));
-    }
-
-    // ---------- Tornare dal cavaliere
-
-    // Cerca il punto più avanti del percorso che si raggiunge correndo in piano; se non c'è torna da dove era partito.
-    void TornaDaLui()
-    {
-        Vector2 piedi = transform.position;
-        float destra = StradaLibera(1f, distanzaMassima), sinistra = StradaLibera(-1f, distanzaMassima);
-        int quale = -1, indice = 0;
-        foreach (Passo passo in percorso)
-        {
-            float scarto = passo.Posizione.x - piedi.x;
-            if (passo.Posa == Posa.Corsa && Mathf.Abs(passo.Posizione.y - piedi.y) < 0.1f && scarto <= destra && scarto >= -sinistra)
-            {
-                quale = indice;
-                meta = passo.Posizione;
-            }
-            indice++;
-        }
-        for (int i = 0; i <= quale; i++)
-            Togli();
-        Passa(Stato.Rientra);
-    }
-
-    void Rientra(float dt)
-    {
-        float scarto = meta.x - transform.position.x;
-        float passo = velocitaRientro * dt;
-        if (Mathf.Abs(scarto) > passo)
-        {
-            disegno.flipX = scarto < 0f;
-            transform.Translate(Mathf.Sign(scarto) * passo, 0f, 0f, Space.World);
-            Mostra("Corsa", velocitaRientro / VelocitaCorsa);
-            return;
-        }
-        transform.position = meta;
-        origine = meta;
-        consumato = 0f;
-        appoggiato = true;
-        Passa(Stato.Segue);
+        if (atterrato)
+            return true;
+        caduta += Gravita * dt;
+        float passo = caduta * dt;
+        RaycastHit2D suolo = Physics2D.Raycast(centro, Vector2.down, AltezzaCentro + passo, terreno);
+        atterrato = suolo;
+        centro += Vector2.down * (suolo ? suolo.distance - AltezzaCentro : passo);
+        return atterrato;
     }
 
     // ---------- Danno
 
-    bool Protetto => stato == Stato.Caduto || Time.time - ultimoDanno < protezione
-        || (stato == Stato.Carica && tempo < FineSlancio)
-        || stato == Stato.Schiva || rotola;
+    bool Protetto => stato == Stato.Caduto || stato == Stato.Statua || stato == Stato.Risveglio || stato == Stato.Liberato
+        || Time.time - ultimoDanno < protezione;
 
-    Rect Corpo => new Rect((Vector2)transform.position + centroCorpo - dimensioniCorpo * 0.5f, dimensioniCorpo);
+    Rect Corpo => new Rect(centro - dimensioniCorpo * 0.5f, dimensioniCorpo);
 
     void Subisci(Rect area, int danno)
     {
-        if (Protetto || morte.InCorso)
+        if (morte == null || morte.InCorso || Protetto || !area.Overlaps(Corpo))
             return;
-        if (!area.Overlaps(Corpo))
-            return;
-
         ultimoDanno = Time.time;
         StatoPartita.CompanionVita = Mathf.Max(0, Vita - danno);
         Cambiata?.Invoke();
+        if (stato == Stato.Attacca)
+            RimandaAttacco();
         if (Vita == 0)
         {
-            Svuota();
             Passa(Stato.Caduto);
-            Mostra("Danno", 1f, true);
+            Mostra("Caduta", true);
             return;
         }
-        // In aria e sul muro finisce il movimento: fermandosi resterebbe sospeso.
-        if (stato == Stato.Segue && !appoggiato)
-            return;
-        if (stato == Stato.Segue)
-            meta = transform.position;
+        // Il contraccolpo lo porta indietro rispetto a dove guarda.
+        verso = disegno.flipX ? -1f : 1f;
         Passa(Stato.Ferito);
-        Mostra("Danno", 1f, true);
+        Mostra("Danno", true);
+    }
+
+    void Precipita(float dt)
+    {
+        if (!disegno.enabled)
+            return;
+        bool prima = atterrato;
+        if (Cadi(dt))
+        {
+            if (!prima)
+            {
+                aTerraDa = tempo;
+                Mostra("ATerra", true);
+            }
+        }
+        else
+            aTerraDa = tempo;
+    }
+
+    // ---------- Movimento e disegno
+
+    // Quanto può spostarsi da qui in questa direzione prima di toccare il terreno.
+    float Spazio(Vector2 da, Vector2 direzione, float massimo)
+    {
+        const float margine = 0.05f;
+        RaycastHit2D muro = Physics2D.CircleCast(da, Raggio, direzione, massimo + margine, terreno);
+        // Già a contatto e in allontanamento: il muro non conta.
+        if (!muro || Vector2.Dot(muro.normal, direzione) >= 0f)
+            return massimo;
+        return Mathf.Clamp(muro.distance - margine, 0f, massimo);
+    }
+
+    bool StradaLibera(Vector2 meta)
+    {
+        Vector2 strada = meta - centro;
+        float lunga = strada.magnitude;
+        return lunga < 0.01f || !Physics2D.BoxCast(centro, new Vector2(0.7f, 1.3f), 0f, strada / lunga, lunga, terreno);
+    }
+
+    // Un asse alla volta: contro un muro scivola lungo il bordo.
+    void Muovi(Vector2 passo)
+    {
+        if (passo.x != 0f)
+            centro.x += Mathf.Sign(passo.x) * Spazio(centro, Vector2.right * Mathf.Sign(passo.x), Mathf.Abs(passo.x));
+        if (passo.y != 0f)
+            centro.y += Mathf.Sign(passo.y) * Spazio(centro, Vector2.up * Mathf.Sign(passo.y), Mathf.Abs(passo.y));
+    }
+
+    void Posa(bool ondeggia)
+    {
+        float onda = ondeggia ? 0.08f * Mathf.Sin(Time.time * 4f) : 0f;
+        transform.position = centro + Vector2.up * (onda - AltezzaCentro);
     }
 
     void Colora()
@@ -631,7 +540,7 @@ public class Companion : MonoBehaviour
         float alfa = Mathf.Clamp01(comparsa / DurataComparsa);
         if (stato == Stato.Caduto)
         {
-            alfa = 1f - Mathf.Clamp01((tempo - DurataFerito) / DurataScomparsa);
+            alfa = 1f - Mathf.Clamp01((tempo - aTerraDa - AttesaScomparsa) / DurataScomparsa);
             if (alfa <= 0f)
                 disegno.enabled = false;
         }
@@ -643,13 +552,14 @@ public class Companion : MonoBehaviour
     void Passa(Stato nuovo)
     {
         stato = nuovo;
-        rotola = false;
         tempo = 0f;
+        caduta = 0f;
+        aTerraDa = 0f;
+        atterrato = false;
     }
 
-    void Mostra(string nome, float ritmo = 1f, bool daCapo = false)
+    void Mostra(string nome, bool daCapo = false)
     {
-        animator.speed = ritmo;
         if (animazione == nome && !daCapo)
             return;
         animazione = nome;
@@ -658,9 +568,10 @@ public class Companion : MonoBehaviour
 
     void OnDrawGizmosSelected()
     {
+        Vector2 qui = (Vector2)transform.position + Vector2.up * AltezzaCentro;
         Gizmos.color = Color.cyan;
-        Gizmos.DrawWireCube((Vector2)transform.position + centroCorpo, dimensioniCorpo);
+        Gizmos.DrawWireCube(qui, dimensioniCorpo);
         Gizmos.color = Color.red;
-        Gizmos.DrawWireCube((Vector2)transform.position + areaCarica.center, areaCarica.size);
+        Gizmos.DrawWireCube(qui + areaArtigli.center, areaArtigli.size);
     }
 }

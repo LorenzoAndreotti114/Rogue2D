@@ -99,3 +99,36 @@ Animare anche lui che fa la capriola per i passaggi bassi.
 ## 2026-12-28: capriola del companion
 
 Non mi piace che rotola nell'istante in cui rotolo io. Deve farlo automaticamente, solo quando deve superare degli ostacoli o schivare autonomamente gli attacchi nemici.
+
+## 2027-01-01: companion da rifare
+
+Ricreiamo da zero il companion: tutto, cioè personaggio, animazioni e modo di seguirci e combattere. Le idee di partenza le propone Claude.
+
+Proposta di Claude, quattro idee tra cui scegliere:
+
+- A, cucciolo di gargoyle: piccolo, di pietra, con un'ala scheggiata, vola storto. Il re lo ha chiuso in gabbia perché non fa paura a nessuno. Segue in volo; si butta a testa in giù sui nemici e rimbalza; quando sta per essere colpito diventa una statua per un attimo.
+- B, giullare di corte: imprigionato per una battuta sul re. Segue a piedi; lancia palle da giocoliere da lontano; ogni tanto fa un numero e i nemici vicini guardano lui per circa 2 secondi.
+- C, vecchio cane da guardia: un mastino dei giardini, anziano e mite, cacciato perché non morde più nessuno. Segue di corsa; morde la gamba del nemico e lo tiene fermo per circa 1 secondo. Sui muri si aggrappa alla schiena del cavaliere.
+- D, armatura vuota piccola: un'armatura da bambino che cammina da sola e perde i pezzi. Segue a piedi; lancia il proprio elmo, che torna indietro; colpita, si smonta e si ricompone.
+
+Scelta dell'utente: A, cucciolo di gargoyle. Preparare quattro varianti del suo aspetto con Pixellab; niente animazioni per ora.
+
+Varianti da scegliere in `Riferimenti/cucciolo/varianti.png`. Occhi azzurri e sciarpa rossa sono una proposta di Claude, per distinguerlo dai gargoyle nemici.
+
+La D mi piace, ma si vede poco la sciarpa rossa.
+
+Ritocco di Claude in `Riferimenti/cucciolo/sciarpa.png`, coi rossi del mantello del cavaliere: D1 sciarpa più spessa e accesa; D2 uguale, con in più una coda al vento. Da scegliere.
+
+D1 e D2 no: rifarla in Pixellab.
+
+Quattro versioni rifatte con Pixellab in `Riferimenti/cucciolo/sciarpa_pixellab.png`, da scegliere.
+
+Scelta la 2 (un capo della sciarpa pende sul petto). Fare le animazioni.
+
+Rifare quando attacca e quando subisce danno.
+
+Rifatti con Pixellab, due versioni ciascuno, in `Riferimenti/cucciolo_animazioni/anteprima_attacco_danno.gif`: attacco 1 testata, attacco 2 artigli; danno 1 leggero, danno 2 forte. Da scegliere.
+
+Scelti attacco 2 (artigli) e danno 2 (forte).
+
+Sì, metterlo in Unity: animazioni e comportamento come proposti; distanze e tempi li regoliamo dopo la prova.

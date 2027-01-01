@@ -83,12 +83,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -7108548940292088412, guid: 1db23929cd327794da257c396a052da5, type: 3}
+  m_Sprite: {fileID: 2110552038371544998, guid: faae0d77dfc618f4aa096603c37176bd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 4, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -129,21 +129,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Companion
   distanza: 2
-  recupero: 1.35
-  velocitaRientro: 7
+  quota: 1.2
+  velocitaVolo: 9
+  velocitaRecupero: 16
   distanzaMassima: 20
-  lunghezzaCarica: 6
-  tiro: {x: 1, y: 4.8}
+  tiro: 5.5
   attesa: {x: 2.5, y: 4}
   prudenza: 1.8
-  areaCarica:
+  scatto: 1.2
+  areaArtigli:
     serializedVersion: 2
-    x: -0.4
-    y: 0.1
-    width: 1.9
-    height: 1.9
-  centroCorpo: {x: 0, y: 1.2}
-  dimensioniCorpo: {x: 1, y: 2.2}
+    x: -0.2
+    y: -0.9
+    width: 1.8
+    height: 1.8
+  prontezza: 0.2
+  durataStatua: 0.7
+  attesaStatua: {x: 1.5, y: 3}
+  dimensioniCorpo: {x: 1, y: 1.3}
   protezione: 1.5
   terreno:
     serializedVersion: 2

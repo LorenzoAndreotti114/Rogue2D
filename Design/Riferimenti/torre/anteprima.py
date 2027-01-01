@@ -17,7 +17,7 @@ ter = pav(); ter.alpha_composite(dav)
 def striscia(n, w):
     im = A.apri(S + n + '.png'); return [im.crop((i*w, 0, i*w+w, im.height)) for i in range(im.width // w)]
 sp = {k: striscia(n, w) for k, n, w in (('torcia', 'Prova_Torcia', 16), ('braciere', 'Braciere', 48), ('guardia', 'Guardia_Idle', 96), ('scudo', 'GuardiaScudo_Idle', 96),
-    ('balestra', 'Balestriere_Idle', 96), ('armatura', 'Armatura_Decorazione', 128), ('cav', 'Cavaliere_Idle_Destra', 64), ('corsa', 'Cavaliere_Corsetta_Destra', 64), ('comp', 'Companion_Idle', 96),
+    ('balestra', 'Balestriere_Idle', 96), ('armatura', 'Armatura_Decorazione', 128), ('cav', 'Cavaliere_Idle_Destra', 64), ('corsa', 'Cavaliere_Corsetta_Destra', 64), ('comp', 'Companion_Volo', 64),
     ('lamp', 'Castello_Lampadario', 64), ('gar', 'Gargoyle_Statua', 64))}
 w_re = A.apri(S + 'Castello_StendardoRe.png').width // 16; sp['re'] = striscia('Castello_StendardoRe', w_re)
 pezzi = {n: A.apri(S + f'Torre_{n}.png') for n in ('Campana', 'Montacarichi', 'PortaRe', 'Medaglione', 'Gabbia', 'GabbiaRotta')}

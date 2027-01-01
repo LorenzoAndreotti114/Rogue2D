@@ -15,7 +15,7 @@ public static class PreparaGargoyle
     static readonly Vector2 Piedi = new Vector2(0.5f, 8f / Lato);
 
     // Durata di ogni fotogramma in millisecondi, come in Design/Riferimenti/gargoyle_animazioni/lavoro/monta.py.
-    static readonly (string nome, bool ciclo, int[] tempi)[] Animazioni =
+    static readonly (string nome, bool ciclo, int[] tempi)[] Tempi =
     {
         ("Statua", false, new[] { 1000 }),
         ("Risveglio", false, new[] { 60, 60, 60, 70, 90, 70, 60, 60 }),
@@ -40,30 +40,12 @@ public static class PreparaGargoyle
     [MenuItem("Rogue2D/Prepara gargoyle")]
     public static void Prepara()
     {
-        const string percorsoController = "Assets/Animations/Gargoyle.controller";
-        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(percorsoController);
-        if (controller == null)
-            controller = AnimatorController.CreateAnimatorControllerAtPath(percorsoController);
-        var stati = controller.layers[0].stateMachine;
-
-        foreach (var (nome, ciclo, tempi) in Animazioni)
-        {
-            Taglia($"Assets/Sprites/Gargoyle_{nome}.png", $"Gargoyle_{nome}", tempi.Length);
-            AnimationClip clip = Clip(nome, ciclo, tempi);
-            AnimatorState stato = stati.states.Select(s => s.state).FirstOrDefault(s => s.name == nome);
-            if (stato == null)
-                stato = stati.AddState(nome);
-            stato.motion = clip;
-            if (nome == "Statua")
-                stati.defaultState = stato;
-        }
-        EditorUtility.SetDirty(controller);
-        AssetDatabase.SaveAssets();
+        AnimatorController controller = Animazioni("Gargoyle", Tempi, Piedi);
 
         const string percorsoPrefab = "Assets/Prefabs/Gargoyle.prefab";
         GameObject gargoyle = PrefabUtility.LoadPrefabContents(percorsoPrefab);
         gargoyle.GetComponent<Animator>().runtimeAnimatorController = controller;
-        gargoyle.GetComponent<SpriteRenderer>().sprite = Sprites("Statua")[0];
+        gargoyle.GetComponent<SpriteRenderer>().sprite = Sprites("Gargoyle", "Statua")[0];
         // Come da statua; poi lo adatta Gargoyle secondo la posa.
         var corpo = gargoyle.GetComponent<BoxCollider2D>();
         corpo.offset = new Vector2(0.2f, 0.8f);
@@ -84,12 +66,37 @@ public static class PreparaGargoyle
         PrefabUtility.UnloadPrefabContents(gargoyle);
     }
 
-    static Sprite[] Sprites(string nome) => AssetDatabase.LoadAllAssetsAtPath($"Assets/Sprites/Gargoyle_{nome}.png").OfType<Sprite>()
+    /// <summary>Taglia le strisce "chi"_*.png e ne fa animazioni e stati del controller, il primo è quello iniziale. Quello che c'è già resta lo stesso oggetto.</summary>
+    internal static AnimatorController Animazioni(string chi, (string nome, bool ciclo, int[] tempi)[] elenco, Vector2 piedi)
+    {
+        string percorsoController = $"Assets/Animations/{chi}.controller";
+        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(percorsoController);
+        if (controller == null)
+            controller = AnimatorController.CreateAnimatorControllerAtPath(percorsoController);
+        var stati = controller.layers[0].stateMachine;
+
+        foreach (var (nome, ciclo, tempi) in elenco)
+        {
+            Taglia($"Assets/Sprites/{chi}_{nome}.png", $"{chi}_{nome}", tempi.Length, piedi);
+            AnimationClip clip = Clip(chi, nome, ciclo, tempi);
+            AnimatorState stato = stati.states.Select(s => s.state).FirstOrDefault(s => s.name == nome);
+            if (stato == null)
+                stato = stati.AddState(nome);
+            stato.motion = clip;
+            if (nome == elenco[0].nome)
+                stati.defaultState = stato;
+        }
+        EditorUtility.SetDirty(controller);
+        AssetDatabase.SaveAssets();
+        return controller;
+    }
+
+    internal static Sprite[] Sprites(string chi, string nome) => AssetDatabase.LoadAllAssetsAtPath($"Assets/Sprites/{chi}_{nome}.png").OfType<Sprite>()
         .OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
 
-    static AnimationClip Clip(string nome, bool ciclo, int[] tempi)
+    static AnimationClip Clip(string chi, string nome, bool ciclo, int[] tempi)
     {
-        string percorso = $"Assets/Animations/Gargoyle_{nome}.anim";
+        string percorso = $"Assets/Animations/{chi}_{nome}.anim";
         var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(percorso);
         if (clip == null)
         {
@@ -98,7 +105,7 @@ public static class PreparaGargoyle
         }
         clip.frameRate = 100f;
 
-        Sprite[] sprites = Sprites(nome);
+        Sprite[] sprites = Sprites(chi, nome);
         var chiavi = new ObjectReferenceKeyframe[tempi.Length + 1];
         float inizio = 0f;
         for (int i = 0; i < tempi.Length; i++)
@@ -117,7 +124,7 @@ public static class PreparaGargoyle
         return clip;
     }
 
-    static void Taglia(string percorso, string nome, int fotogrammi)
+    static void Taglia(string percorso, string nome, int fotogrammi, Vector2 piedi)
     {
         var importatore = (TextureImporter)AssetImporter.GetAtPath(percorso);
         importatore.textureType = TextureImporterType.Sprite;
@@ -145,7 +152,7 @@ public static class PreparaGargoyle
                 spriteID = vecchio != null ? vecchio.spriteID : GUID.Generate(),
                 rect = new Rect(i * Lato, 0f, Lato, Lato),
                 alignment = SpriteAlignment.Custom,
-                pivot = Piedi,
+                pivot = piedi,
             };
         }
         dati.SetSpriteRects(nuovi);

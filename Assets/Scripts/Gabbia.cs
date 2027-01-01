@@ -33,9 +33,7 @@ public class Gabbia : MonoBehaviour, IColpibile
         if (--restano > 0)
             return;
         Mostra(true);
-        StatoPartita.CompanionLibero = true;
-        StatoPartita.CompanionVita = Companion.VitaMassima;
-        Companion.Accompagna(prigioniero.transform.position);
+        Companion.Libera(prigioniero.transform.position);
     }
 
     void Mostra(bool aperta)
