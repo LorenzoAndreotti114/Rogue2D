@@ -25,7 +25,8 @@ public class Companion : MonoBehaviour
     [SerializeField, Min(5f), Tooltip("Se è più lontano di così gli riappare vicino (unità).")] float distanzaMassima = 20f;
 
     [Header("Attacco")]
-    [SerializeField, Min(0f), Tooltip("Distanza a cui va a cercare un nemico (unità).")] float tiro = 5.5f;
+    [SerializeField, Min(0f), Tooltip("Distanza a cui va a cercare un nemico (unità).")] float tiro = 7f;
+    [SerializeField, Min(0f), Tooltip("Strada più lunga che fa per girare intorno a muri e piattaforme e raggiungerlo (unità).")] float giroMassimo = 14f;
     [SerializeField, Tooltip("Attesa minima e massima tra due attacchi: ogni volta ne sceglie una (secondi).")] Vector2 attesa = new Vector2(2.5f, 4f);
     [SerializeField, Min(1f), Tooltip("Con una sola tacca è più prudente: l'attesa si allunga di tanto.")] float prudenza = 1.8f;
     [SerializeField, Min(0f), Tooltip("Lunghezza dello scatto con cui graffia (unità).")] float scatto = 1.2f;
@@ -53,6 +54,7 @@ public class Companion : MonoBehaviour
     const float DistanzaColpo = 1f;         // tra lui e il nemico, a fine scatto
     const float DurataMassimaAvvicinamento = 1.2f;
     const float PassoScia = 0.3f;
+    const float Cella = 0.5f;               // passo con cui cerca la strada intorno agli ostacoli
     const float AttesaBloccato = 1.5f;      // se non trova la strada per tanto, riappare vicino
     const float Gravita = 40f;
     const float AttesaScomparsa = 2f, DurataScomparsa = 0.6f, DurataComparsa = 0.3f;
@@ -63,6 +65,9 @@ public class Companion : MonoBehaviour
     public static Companion Attuale { get; private set; }
 
     readonly List<Vector2> scia = new List<Vector2>();      // strada del cavaliere ancora da fare, dal punto più vecchio
+    readonly List<Vector2> giro = new List<Vector2>();      // curve da fare per raggiungere la preda, se non è in linea retta
+    readonly Dictionary<Vector2Int, Vector2Int> visitate = new Dictionary<Vector2Int, Vector2Int>();
+    readonly Queue<Vector2Int> daVisitare = new Queue<Vector2Int>();
     readonly List<Collider2D> toccati = new List<Collider2D>();
     readonly HashSet<IColpibile> giaColpiti = new HashSet<IColpibile>();
 
@@ -81,6 +86,7 @@ public class Companion : MonoBehaviour
     Collider2D preda;
     INemico nemico;
     float verso = 1f;           // lato verso cui attacca
+    float tempoMassimo;         // per raggiungere la preda
     float caduta;               // velocità verso il basso
     float aTerraDa;             // da quando è steso, dopo essere caduto
     bool atterrato;
@@ -358,37 +364,144 @@ public class Companion : MonoBehaviour
         // Ricontrolla qualche volta al secondo, non a ogni fotogramma.
         prossimoAttacco = Time.time + 0.15f;
         Physics2D.OverlapCircle(centro, tiro, ContactFilter2D.noFilter, toccati);
-        float vicino = float.PositiveInfinity;
+        toccati.RemoveAll(t => !t.TryGetComponent(out INemico candidato) || !candidato.Vivo || candidato.Dormiente);
+        toccati.Sort((a, b) => (Petto(a) - centro).sqrMagnitude.CompareTo((Petto(b) - centro).sqrMagnitude));
+
+        // Prima chi raggiunge in linea retta, poi chi sta su un altro livello.
+        giro.Clear();
+        foreach (Collider2D toccato in toccati)
+            if (StradaLibera(centro, Petto(toccato)))
+            {
+                Punta(toccato, Petto(toccato).x < centro.x ? -1f : 1f);
+                return;
+            }
         foreach (Collider2D toccato in toccati)
         {
-            if (!toccato.TryGetComponent(out INemico candidato) || !candidato.Vivo || candidato.Dormiente)
+            float lato = Petto(toccato).x < centro.x ? -1f : 1f;
+            if (TrovaGiro(Posizione(toccato, lato)))
+                Punta(toccato, lato);
+            else if (TrovaGiro(Posizione(toccato, -lato)))
+                Punta(toccato, -lato);
+            else
                 continue;
-            Vector2 scarto = (Vector2)toccato.bounds.center - centro;
-            if (scarto.sqrMagnitude >= vicino || !StradaLibera(toccato.bounds.center))
-                continue;
-            vicino = scarto.sqrMagnitude;
-            preda = toccato;
-            nemico = candidato;
-        }
-        if (float.IsInfinity(vicino))
             return;
-        verso = preda.bounds.center.x < centro.x ? -1f : 1f;
+        }
+        // Cercare la strada costa di più: se nessuno è raggiungibile riprova con calma.
+        if (toccati.Count > 0)
+            prossimoAttacco = Time.time + 0.4f;
+    }
+
+    // All'altezza del petto, ma mai così in basso da dover strisciare a terra, per esempio contro un cane.
+    static Vector2 Petto(Collider2D bersaglio)
+    {
+        Bounds b = bersaglio.bounds;
+        return new Vector2(b.center.x, Mathf.Max(b.center.y, b.min.y + AltezzaCentro));
+    }
+
+    // Da dove parte lo scatto per colpirlo guardando da quel lato.
+    Vector2 Posizione(Collider2D bersaglio, float lato) =>
+        Petto(bersaglio) - Vector2.right * (lato * (DistanzaColpo + scatto));
+
+    void Punta(Collider2D bersaglio, float lato)
+    {
+        preda = bersaglio;
+        nemico = bersaglio.GetComponent<INemico>();
+        verso = lato;
+        tempoMassimo = DurataMassimaAvvicinamento;
+        if (giro.Count > 0)
+        {
+            // Al ritorno rifà le stesse curve al contrario, poi riprende la strada del cavaliere.
+            scia.Insert(0, centro);
+            Vector2 prima = centro;
+            foreach (Vector2 curva in giro)
+            {
+                scia.Insert(0, curva);
+                tempoMassimo += (curva - prima).magnitude / velocitaVolo;
+                prima = curva;
+            }
+        }
         Passa(Stato.Avvicina);
+    }
+
+    // La strada più breve fino a lì passando solo dove c'è posto per lui. Falso se non c'è o è troppo lunga.
+    bool TrovaGiro(Vector2 meta)
+    {
+        giro.Clear();
+        if (!CeSta(meta))
+            return false;
+        Vector2 origine = centro;
+        int massimo = Mathf.FloorToInt(giroMassimo / Cella);
+        visitate.Clear();
+        daVisitare.Clear();
+        visitate[Vector2Int.zero] = Vector2Int.zero;
+        daVisitare.Enqueue(Vector2Int.zero);
+        // Le celle si visitano in ordine di distanza: a ogni giro di coda si fa un passo in più.
+        for (int passi = 0; passi <= massimo && daVisitare.Count > 0; passi++)
+            for (int restano = daVisitare.Count; restano > 0; restano--)
+            {
+                Vector2Int cella = daVisitare.Dequeue();
+                Vector2 punto = origine + (Vector2)cella * Cella;
+                if ((punto - meta).sqrMagnitude <= Cella * Cella && StradaLibera(punto, meta))
+                {
+                    Raddrizza(origine, cella, meta);
+                    return true;
+                }
+                Visita(cella, Vector2Int.right, origine);
+                Visita(cella, Vector2Int.left, origine);
+                Visita(cella, Vector2Int.up, origine);
+                Visita(cella, Vector2Int.down, origine);
+            }
+        return false;
+    }
+
+    void Visita(Vector2Int da, Vector2Int passo, Vector2 origine)
+    {
+        Vector2Int cella = da + passo;
+        if (!visitate.ContainsKey(cella) && StradaLibera(origine + (Vector2)da * Cella, origine + (Vector2)cella * Cella))
+        {
+            visitate[cella] = da;
+            daVisitare.Enqueue(cella);
+        }
+    }
+
+    // Dalle celle alle sole curve che servono.
+    void Raddrizza(Vector2 origine, Vector2Int ultima, Vector2 meta)
+    {
+        giro.Add(meta);
+        for (Vector2Int cella = ultima; cella != Vector2Int.zero; cella = visitate[cella])
+            giro.Add(origine + (Vector2)cella * Cella);
+        giro.Reverse();
+        Vector2 da = origine;
+        for (int i = 0; i < giro.Count; i++)
+        {
+            while (i + 1 < giro.Count && StradaLibera(da, giro[i + 1]))
+                giro.RemoveAt(i);
+            da = giro[i];
+        }
     }
 
     // Prende posizione davanti al nemico, alla distanza dello scatto.
     void Avvicinati(float dt)
     {
         Mostra("Volo");
-        if (preda == null || !nemico.Vivo || nemico.Dormiente || morte.InCorso || tempo >= DurataMassimaAvvicinamento)
+        if (preda == null || !nemico.Vivo || nemico.Dormiente || morte.InCorso || tempo >= tempoMassimo)
         {
             prossimoAttacco = Time.time + 1f;
             Torna();
             return;
         }
+        if (giro.Count > 0)
+        {
+            Vector2 prima = centro;
+            centro = Vector2.MoveTowards(centro, giro[0], velocitaVolo * dt);
+            if (Mathf.Abs(centro.x - prima.x) > 0.3f * velocitaVolo * dt)
+                disegno.flipX = centro.x < prima.x;
+            if (centro == giro[0])
+                giro.RemoveAt(0);
+            return;
+        }
         disegno.flipX = verso < 0f;
-        Vector2 meta = (Vector2)preda.bounds.center - Vector2.right * (verso * (DistanzaColpo + scatto));
-        Vector2 manca = meta - centro;
+        Vector2 manca = Posizione(preda, verso) - centro;
         Muovi(Vector2.ClampMagnitude(manca, velocitaVolo * dt));
         // Se il nemico gli è già addosso non arretra: graffia subito.
         bool addosso = Mathf.Abs(manca.y) < 0.4f && manca.x * verso < 0.3f;
@@ -513,11 +626,17 @@ public class Companion : MonoBehaviour
         return Mathf.Clamp(muro.distance - margine, 0f, massimo);
     }
 
-    bool StradaLibera(Vector2 meta)
+    static readonly Vector2 Sagoma = new Vector2(0.7f, 1.3f);
+
+    bool CeSta(Vector2 punto) => !Physics2D.OverlapBox(punto, Sagoma, 0f, terreno);
+
+    bool StradaLibera(Vector2 meta) => StradaLibera(centro, meta);
+
+    bool StradaLibera(Vector2 da, Vector2 a)
     {
-        Vector2 strada = meta - centro;
+        Vector2 strada = a - da;
         float lunga = strada.magnitude;
-        return lunga < 0.01f || !Physics2D.BoxCast(centro, new Vector2(0.7f, 1.3f), 0f, strada / lunga, lunga, terreno);
+        return lunga < 0.01f || !Physics2D.BoxCast(da, Sagoma, 0f, strada / lunga, lunga, terreno);
     }
 
     // Un asse alla volta: contro un muro scivola lungo il bordo.

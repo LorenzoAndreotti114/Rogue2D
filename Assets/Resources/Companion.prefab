@@ -133,7 +133,8 @@ MonoBehaviour:
   velocitaVolo: 9
   velocitaRecupero: 16
   distanzaMassima: 20
-  tiro: 5.5
+  tiro: 7
+  giroMassimo: 14
   attesa: {x: 2.5, y: 4}
   prudenza: 1.8
   scatto: 1.2

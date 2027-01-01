@@ -132,3 +132,5 @@ Rifatti con Pixellab, due versioni ciascuno, in `Riferimenti/cucciolo_animazioni
 Scelti attacco 2 (artigli) e danno 2 (forte).
 
 Sì, metterlo in Unity: animazioni e comportamento come proposti; distanze e tempi li regoliamo dopo la prova.
+
+Dopo la prova: il companion deve attaccare da solo anche se non sono sullo stesso livello del nemico, per esempio col primo arciere appena si entra in torre.
